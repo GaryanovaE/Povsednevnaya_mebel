@@ -125,23 +125,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     dialog::backdrop {
       background-color: rgba(38, 36, 34, 0.55);
     }
-    .soviet-wallpaper {
+        .soviet-wallpaper {
       background-color: #FAF8F5 !important;
-      background-image: url("data:image/svg+xml,\
-        <svg xmlns='http://w3.org' width='80' height='160' viewBox='0 0 80 160'>\
-          <path d='M20 0 C 35 40, 35 40, 20 80 C 5 120, 5 120, 20 160' fill='none' stroke='%238B9B8E' stroke-width='1.6' stroke-opacity='0.40'/>\
-          <path d='M60 0 C 45 40, 45 40, 60 80 C 75 120, 75 120, 60 160' fill='none' stroke='%238B9B8E' stroke-width='1.6' stroke-opacity='0.40'/>\
-          <path d='M24 0 C 39 40, 39 40, 24 80 C 9 120, 9 120, 24 160' fill='none' stroke='%23BA1A1A' stroke-width='0.9' stroke-opacity='0.22'/>\
-          <path d='M56 0 C 41 40, 41 40, 56 80 C 71 120, 71 120, 56 160' fill='none' stroke='%23BA1A1A' stroke-width='0.9' stroke-opacity='0.22'/>\
-          <circle cx='40' cy='40' r='2.3' fill='%23BA1A1A' fill-opacity='0.34'/>\
-          <circle cx='0' cy='120' r='2.3' fill='%23BA1A1A' fill-opacity='0.34'/>\
-          <circle cx='80' cy='120' r='2.3' fill='%23BA1A1A' fill-opacity='0.34'/>\
-          <circle cx='40' cy='40' r='5' fill='none' stroke='%238B9B8E' stroke-width='0.8' stroke-opacity='0.30'/>\
-          <circle cx='0' cy='120' r='5' fill='none' stroke='%238B9B8E' stroke-width='0.8' stroke-opacity='0.30'/>\
-          <circle cx='80' cy='120' r='5' fill='none' stroke='%238B9B8E' stroke-width='0.8' stroke-opacity='0.30'/>\
-        </svg>") !important;
       background-repeat: repeat !important;
-      background-size: 80px 160px !important;
     }
   </style>
 </head>
@@ -1502,6 +1488,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
   </script>
+<script>
+  (function() {
+    const c = document.createElement('canvas');
+    c.width = 80;
+    c.height = 160;
+    const ctx = c.getContext('2d');
+
+    // Тёплый кремовый фон
+    ctx.fillStyle = '#FAF8F5';
+    ctx.fillRect(0, 0, 80, 160);
+
+    // Шалфейные сходящиеся и расходящиеся волны
+    ctx.strokeStyle = 'rgba(139, 155, 142, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(20, 0);
+    ctx.bezierCurveTo(35, 40, 35, 40, 20, 80);
+    ctx.bezierCurveTo(5, 120, 5, 120, 20, 160);
+    ctx.moveTo(60, 0);
+    ctx.bezierCurveTo(45, 40, 45, 40, 60, 80);
+    ctx.bezierCurveTo(75, 120, 75, 120, 60, 160);
+    ctx.stroke();
+
+    // Тонкая приглушённая вишнёво-красная параллельная нить
+    ctx.strokeStyle = 'rgba(186, 26, 26, 0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(24, 0);
+    ctx.bezierCurveTo(39, 40, 39, 40, 24, 80);
+    ctx.bezierCurveTo(9, 120, 9, 120, 24, 160);
+    ctx.moveTo(56, 0);
+    ctx.bezierCurveTo(41, 40, 41, 40, 56, 80);
+    ctx.bezierCurveTo(71, 120, 71, 120, 56, 160);
+    ctx.stroke();
+
+    // Вишнёвые акценты и шалфейные колечки в центрах
+    [[40, 40], [0, 120], [80, 120]].forEach(([x, y]) => {
+      ctx.fillStyle = 'rgba(186, 26, 26, 0.35)';
+      ctx.beginPath();
+      ctx.arc(x, y, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(139, 155, 142, 0.35)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    document.body.style.backgroundImage = `url(${c.toDataURL('image/png')})`;
+  })();
+</script>
 
 
 </body></html>
