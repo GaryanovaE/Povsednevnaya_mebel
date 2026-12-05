@@ -108,15 +108,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&amp;family=Manrope:wght@400;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .wavy-wallpaper {
-      background-color: #FAF8F5;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='360' viewBox='0 0 240 360' fill='none'%3E%3Cpath d='M48 0C72 90 24 180 48 270C60 315 60 340 48 360' stroke='%238B9B8E' stroke-opacity='0.18' stroke-width='18' stroke-linecap='round'/%3E%3Cpath d='M168 0C144 90 192 180 168 270C156 315 156 340 168 360' stroke='%23BA1A1A' stroke-opacity='0.06' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 240px 360px;
-    }
   </style>
 </head>
-<body style="background-color: #FAF8F5;" class="text-light-on-surface font-body antialiased">
+<body class="text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Sticky Header -->
@@ -295,7 +289,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     ctx.bezierCurveTo(209, 270, 209, 270, 174, 360);
     ctx.stroke();
 
-    document.body.style.backgroundImage = `url(${c.toDataURL('image/png')})`;
+        document.body.style.setProperty('background-image', `url(${c.toDataURL('image/png')})`, 'important');
+    document.body.style.setProperty('background-repeat', 'repeat', 'important');
+
   })();
 </script>
 </body>
