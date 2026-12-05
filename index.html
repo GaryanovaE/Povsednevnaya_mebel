@@ -125,13 +125,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     dialog::backdrop {
       background-color: rgba(38, 36, 34, 0.55);
     }
-                .soviet-wallpaper {
+    .soviet-wallpaper {
       background-color: #FAF8F5 !important;
-      background-image: 
-        repeating-linear-gradient(90deg, rgba(200, 157, 124, 0.14) 0px, rgba(200, 157, 124, 0.14) 2px, transparent 2px, transparent 48px),
-        repeating-linear-gradient(0deg, rgba(139, 155, 142, 0.10) 0px, rgba(139, 155, 142, 0.10) 1px, transparent 1px, transparent 48px),
-        radial-gradient(rgba(200, 157, 124, 0.25) 1.5px, transparent 1.5px) !important;
-      background-size: 48px 48px, 48px 48px, 24px 24px !important;
+      background-image: url("data:image/svg+xml,\
+        <svg xmlns='http://w3.org' width='80' height='160' viewBox='0 0 80 160'>\
+          <path d='M20 0 C 35 40, 35 40, 20 80 C 5 120, 5 120, 20 160' fill='none' stroke='%238B9B8E' stroke-width='1.6' stroke-opacity='0.40'/>\
+          <path d='M60 0 C 45 40, 45 40, 60 80 C 75 120, 75 120, 60 160' fill='none' stroke='%238B9B8E' stroke-width='1.6' stroke-opacity='0.40'/>\
+          <path d='M24 0 C 39 40, 39 40, 24 80 C 9 120, 9 120, 24 160' fill='none' stroke='%23BA1A1A' stroke-width='0.9' stroke-opacity='0.22'/>\
+          <path d='M56 0 C 41 40, 41 40, 56 80 C 71 120, 71 120, 56 160' fill='none' stroke='%23BA1A1A' stroke-width='0.9' stroke-opacity='0.22'/>\
+          <circle cx='40' cy='40' r='2.3' fill='%23BA1A1A' fill-opacity='0.34'/>\
+          <circle cx='0' cy='120' r='2.3' fill='%23BA1A1A' fill-opacity='0.34'/>\
+          <circle cx='80' cy='120' r='2.3' fill='%23BA1A1A' fill-opacity='0.34'/>\
+          <circle cx='40' cy='40' r='5' fill='none' stroke='%238B9B8E' stroke-width='0.8' stroke-opacity='0.30'/>\
+          <circle cx='0' cy='120' r='5' fill='none' stroke='%238B9B8E' stroke-width='0.8' stroke-opacity='0.30'/>\
+          <circle cx='80' cy='120' r='5' fill='none' stroke='%238B9B8E' stroke-width='0.8' stroke-opacity='0.30'/>\
+        </svg>") !important;
+      background-repeat: repeat !important;
+      background-size: 80px 160px !important;
     }
   </style>
 </head>
