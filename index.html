@@ -134,13 +134,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-4">
         <a href="#hero" class="flex items-center gap-2.5 shrink-0">
-          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">carpenter</span>
-          </span>
-          <span class="flex flex-col">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">Повседневная мебель</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Мебель на заказ</span>
-          </span>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0"><rect x="1.5" y="1.5" width="37" height="37" rx="18.5" fill="#FAF8F5" stroke="#C89D7C" stroke-width="2.2"></rect><circle cx="20" cy="20" r="14" stroke="#EFECE6" stroke-width="1.8"></circle><path d="M14 16C14 14.3431 15.3431 13 17 13H23C24.6569 13 26 14.3431 26 16V22H14V16Z" fill="#C89D7C"></path><path d="M11.5 19.5V23.5C11.5 24.3284 12.1716 25 13 25H27C27.8284 25 28.5 24.3284 28.5 23.5V19.5M14.5 25V28.5M25.5 25V28.5" stroke="#262422" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none uppercase">ПОВСЕДНЕВНАЯ МЕБЕЛЬ</span>
         </a>
 
         <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6 xl:gap-8">
@@ -153,7 +148,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <a href="max://chat?phone=79063566117" aria-label="Написать в мессенджер MAX" class="inline-flex items-center shrink-0">
-            <img src="Max full dark.png" alt="MAX" class="h-7 w-auto object-contain">
+            <img src="дарк.png" alt="MAX" class="h-7 w-auto object-contain">
           </a>
           <a href="tel:+79063566117" class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface tabular-nums hover:text-light-secondary transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
@@ -182,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- 2. Hero Section (Full-width with blurred darkened background & centered overlaid content) -->
       <section id="hero" class="relative w-full overflow-hidden min-h-[440px] lg:min-h-[540px] flex items-center justify-center">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyKyRuG0A5c14RG37Y6AnnvKErP7BU1GfG90zPdhEgWOcs4SmsYRjAnSN_99n65ki1D7OZzBYWuhT_xYNuy0so53isX2rh3WRS7eopZ4AaO-pT-VKxytg0ffNEK_SzcolNx_kbz-AQcAzwaf5RK1szbBind-_cIqHOKNhwAYfN8u46vdOsTPypSZIqkYC8iFs7PRdI5tx6D-XZ-U7twk7rwcX88vLsUkJ3BxM4vPB01wmmY8KPSw" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="14c881db60e1ce80===../../images/hero_interior.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyfcYK9d93o2Tk-tqUV8KsoQFqqlBhVZqC8ZOHnYmfXDvCryR1hyVywwdxsYsw5lUcdwpORrHI7J3HDAO26Qvv5_78iGP1Jh4WMLMQQBLpRS09-TrDDhlQPQng6dg7USWQT4-RWdLwaWYMFuLitfmHes5eyG4opWGmULpbJqWiw6HltU_HUajCA-6No-EP8uGVblpf8yn1ALu37tQPud5zpSIXW9u-3vE9J4IeiTEkctFSCG7ifA" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="2fddcdbbce6666bc===../../images/hero_interior.jpg">
         <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
         <div class="relative z-10 w-full max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg flex flex-col items-center text-center gap-gutter-md">
           <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-footer text-balance max-w-3xl">
@@ -237,7 +232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 2: Стулья -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] bg-light-surface overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbmk_I_urcq-pyp2YGWjcz5_Ac-QBbdLf5wTk1jYVi3HirrW0eXfFpMCwEm1l5JYH5fD0p14tVVZCpievo12tiQ3XoKFvWL6-TKchh3bFlYJZ5aDUx9rtvirvIMPEKCw4j3BurAUZMTdu3tC12Y3OrG4OEDh5AMSw7xuUNf19MiWkcC_F5JBgwDhcvdHkRV8JocRpuUO74AU_zzGzfMiTMSOCgexQV_M2xYr-dY-JNiwEcfsY2z202mIfr1M_M" alt="Деревянный стул на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="45340d74781c1de4===../../images/studio_cat_02_chairs.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhzFt5FGBTDeJVbhxcEV8cPp2-mlrxBTASXFotoXS_MJS5bHYPxgxZXY54K-DZpjOwsa9y1RROSe9GX8qIFk4D0wSC47UrLj_PLqN10Z7J4RJ8lS-2ASyFF0GU32iPmcIcPWAjQqK5s5YiQoJU16PoioX2IdEj8M5tFTOA9UX_wumwNd6suupV6qyEHIetv_KNBWpsjSjjG9h08PP0BOE_Feq-VDi0FsiXzSavp711_Vx7QoOF8VjRLsF1GC_E" alt="Деревянный стул на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="e84df30615590876===../../images/studio_cat_02_chairs.jpg">
             </div>
             <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -258,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 3: Комоды -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] bg-light-surface overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRf6KeMRNOS9YyAGe05zGsJmxRgewF_R8UM6YrhwTAcU7h6a8Zcm5xcU9O0K-BEBC4IaRglA-bdnP432cDH6UyhfpvYG6VfVQMzFlffis6fQCfu5KBcyalRzYtlD7OvcXrI6huf2yu8bX9u-zhej63l1dWCuX0UyWLx_bRwCglyOz6tYkQ7AyVUGWDOGkuf6ilkQSlpCDLgRPFVHFJ8k1pogHQX0goH4m_Ft7iBSR4hFHS0TJJ142yO_86Wiu4V4A" alt="Деревянный комод на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="102125caace5fb66===../../images/studio_cat_03_dressers.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuT3U9Z2ltWFUpT8L58i2zahRbFgdxs2pzGmrM-DTtuDWzdyttHyMri2xjbI7tFiDkiZB06dg57J2OMdDwPV586rchIpYOC6Bf9e44BFQ2P2Njt-kgyB5D5wZT6Fqh3YFwQI7WWXzdpKgs5ASOZXUlg7gwH3xIieKftSCzIYoReFrHVstKc1GdTFRJxbK1ECpYgXDNWE8dq9LVksLTwOLQAQ_PtZWleoIXnq-qXHWLd1fRK26d1FMo9bmb-N8uXpc" alt="Деревянный комод на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="f2bc71f51e50ee11===../../images/studio_cat_03_dressers.jpg">
             </div>
             <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -279,7 +274,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 4: Приставные лестницы -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] bg-light-surface overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6hAVYt6f8pQ279GgUt6XMysbvcHvG3oP1toIg4-dtsmXqnO1gyniYVUV7QjZ1l5xWwhdtujsPqaEuuW-oQoUbnGobh4fMeVaPkL0CUdQbYoBiB0NyI3jPbe1aGLGS4U4F1J9V3OU4Smr4Jc-63iuh0SE_YRHDilLl_sdh2m0_HJhcn4tX_dSvTYrY8hEymZdWh8dDt4aBMCm2J4ma_WHtrw6CL2F19N2GBmNi6wR35ndUZ3g9W9PVKA05dfICkw" alt="Приставная деревянная лестница на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="96497049551de45f===../../images/studio_cat_04_ladders.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCocxcT0tgezLJfCXKLzmJ4bo74Lr1v3reet9GgBp-3aOQ5Fa6D-Aei_6w-dwsZE2dth_eDumaPs82kD7HNUVfHPb8jZc_Gq34kQRywRwo5whyaTC47tfy_Z7fi6GtzsZMzdlhJsUkE7z3bX4tKvjVc0zrtF81LSmgeoZtdILCAss56Fi_F0agVMZRoKC2nvXRnylC1sHn3IU5QeRqMT_i3hn_djL8D2I2bRQeAwAybDfNGuPxM5kmuvasvK_vs5Q" alt="Приставная деревянная лестница на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="f163a733e79444ce===../../images/studio_cat_04_ladders.jpg">
             </div>
             <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -321,7 +316,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 6: Тумбы ТВ -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] bg-light-surface overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD36IjqaF54mEQZmifAj7HIzsCaoC-iVcxYFoDecEP4dKwp6J5Km3wFapYixmLETY7KXD0YxQ6PnhBI6GSkyzekfMuU6njBaaP_st6ilKzimE0-9nD4Q9Hta-6fYq2dzEYJNXEKXvGf3ReOSoyynnlRC-TMH0t70PFXzLBjHbZhKOryDjh-YJnFi6sFA8gAz4ymoW5hbcdOc5pAJIkuzXfCYlR9pVtARSkTz02VV8fib-gL-ibItL4TAA" alt="Тумба ТВ из массива на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="a3cb9c5293f2d546===../../images/studio_cat_06_tv.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkd9MhogwjO8sd5sn284TBdwduJGW5i0PbaSJ4WsgizwLLvm_lRnumio5yC3u0XYZYKixFQIIguAb0l-q6kTyfUd_tQIw0ZGDc7RcKH6J-YrETMNkOpjrF3_telXluDhBjlOR2tmKgaeY6MiExz-8q2uhGeJ9vbySuCCJuS0gFOdflNu7dDhYJGgkE4Y1Qpv2i988IS06G48X4xO6hqjz7NlWTVP8M94yHn3PTAeh_YhAsyft55gmOmA" alt="Тумба ТВ из массива на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="4f43845bd653a99e===../../images/studio_cat_06_tv.jpg">
             </div>
             <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -342,7 +337,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 7: Прихожие -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] bg-light-surface overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1XWjSvXku_MXRdCT-miyNDamNDirmrq4u-YV4rHCvbuF70QfB53f_Sx-AtrX-u1oE8G4qzjRBIokXHvgVxwGYWYqzLL_yviUUXfiJkYwSoujRagnfmNsthWU1PE96TCAh7RvQielXKMA1MKBd1V1mPFGkQVOVj0M-0cfR9KC_56BCin0_ddmdxAxKFadUohnISS6X-7HRnok3aMYORkvoorRDQtvDN6wk8bVKfXArC2JbUsymOpoV4qgDTDbrKA" alt="Мебель для прихожей на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="60cba69e54901346===../../images/studio_cat_07_hallway.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoi_b6nDDjYv7U27QwusOwRcjxaB1NV2C35oUGT8kKUg69mKmMow68gzan0G9ZqX1m9xP91teSz6pRVFK1FLxlQaRmuGsry7FUCmvpejhFrANeRAkMJsRx9lqUj5-paqloy45psOvmd-SDvOccv4aF8gW6T-sEOsQHXaQKuuG_q5mtzUH8hBq2UH6pUxRo3hbWM7oThoFeHOD7az3EKESUxgMHPzBDuuDHr175E3aNhQ5HsDbIyJTpZIfCBiJyZg" alt="Мебель для прихожей на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="1c14aa134cac2bcc===../../images/studio_cat_07_hallway.jpg">
             </div>
             <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -384,7 +379,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 9: Тумбы в ванную комнату -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] bg-light-surface overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9YYmOWzE6EqPPujAAWV8x_oev6H41iBZTjO06xgayz8pqMIT-8UBnSy-m4rW5YeA-voVce3F6wJC__AB45fua-n630jmhXUYW2MvPLOg21e9bX4GaqfhdIWXRRkkiACnp4UOwR16Z8P0reSw1UtlxosoTmcVM58rYB0CGRoMnoLk0CPgqM6b88RmzCZ-Ver0V1AQvWhrsG3Ryx97cQh0fpzsu2puq2i_RywLRbRaqr3Ys_vwaEXpSCesOETYzVvA" alt="Тумба в ванную комнату из защищённого дерева на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="7d919689dc2c2834===../../images/studio_cat_09_bathroom.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBc6wmbPSYU_XpAf3TUWo6mavDyapfa4d7fkwC2B_PzzepYlIdorAr-cAxq7ZaX-mw6RmjSXbkwfF0bGjAWEhdcevo3j2SVewAScC7yA-hPsvrht1PsI8R7fSdRlZc_8jCMrPgLkBRhrL_pWptXGCvWzB7D0v2reuIV_SvWINbxcpnadSgH_rFO2SK_44R7TchaCgigChcu71mfufpHZtpYvPXosSjMM92NboMCDa_s0EnlEXcbCssUgLuEVtdE2vE" alt="Тумба в ванную комнату из защищённого дерева на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="c6af49928a4988bd===../../images/studio_cat_09_bathroom.jpg">
             </div>
             <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -405,7 +400,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 10: Другое (centered in 4th row on desktop) -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-start-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] bg-light-surface overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUWex-L3B8V6JTPpTDboN1beyvScpIxoQCa71eQ5bLxb0pnMOmI885urwHOuGn3SmG6hXnwhjKgD6zhf5pQX9HHzAsHuuSLeXzF_gPJGJS_KezxfocCarr3QFO8EO9AeV_FP78389w-MI9yOG3DS84cbKra4TZeJICGFpFJH38ut_fHbAE5IplSYkjPKhH-iryPWGE7jIyoXTHAEeN2zS_tZUaZH06zu4VOVYcOab70UOs_-nR0CtfZxcQTwc" alt="Индивидуальные проекты и образцы дерева на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="bdbbeed6064b362a===../../images/studio_cat_10_custom.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1t8UlLb3BBKnAmBS3V7erJponimVZ9h8BI8aGejT0mlVHyWb5FXGK6gAwhoFaXdXXJjEkz52ugVYVgw0KO-orlCljRferaW3745yUD9QyBG73CAdSO43pLsf_uLpoF9XN503AGuGh8BAN3-iJCVtnWiHgEms_iorrVsqiteOvnOMU9FbM0K5RCHVAj5ya2ADQdR0v2kP_xZkfH-iXvk2w5gTN5vkGVHhfyAvqeGcAv798iWdpadpzsJqzhzQ" alt="Индивидуальные проекты и образцы дерева на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="1ce62cdf2cf4969d===../../images/studio_cat_10_custom.jpg">
             </div>
             <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
@@ -434,22 +429,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-sm sm:gap-gutter-md">
           <button type="button" onclick="openLightboxFromWorks(0)" aria-label="Открыть фото: обеденный стол со скамьёй" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAln76D3A0gLb6Goq1jlNksHc7dTg9Aveag2VNxqJSgRiB53Ik8J_FUzR3ZRVcZZSnwcODQRMwYMPpUi07t6KzcclYZaRGY0l_-_DK0CeMUlQyKjDKzhIumY-VgschEb5up0ZJ6rrpezvf7No91ByVjQ-27kQ8cYFq8y2D4h8yrAPMG2mghQkkhuPEuZIpter0WzBFjdiT1B6proo1C4r08zqyPwpKbN2WOhTM5mo47" alt="Выполненный заказ: обеденный стол со скамьёй" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="d2c9aa159bfc32d7===../../images/work_01.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-t8DaNx6oFV_3S-kKXyRYj5X12oqHNHt5OhwWP8lzjhnZryiQa7aFk4nwCeLFeiyUGBwK6sdElHqtSx2pPQeM6M6qRgG9Ghw1twdVNqAICK06SbiYzq_07z3Lev4aINdf7_BLHKQv3eOZlDuwxZl_LzYUTS_-FDhexYy-xuW4r7fyy5EahINhIQKqlvzuzfahlToNVoUfQjrtJgsvgEhM4lXJVQDyirl-aJ_whUA4" alt="Выполненный заказ: обеденный стол со скамьёй" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="f693e2abc99ffb3e===../../images/work_01.jpg">
           </button>
           <button type="button" onclick="openLightboxFromWorks(1)" aria-label="Открыть фото: письменный стол у окна" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRq3Dv9BloGYJ2OfcmiUO7stogMu2ZtJlFFfq9PxV3O4oVFeEIYEJHFvWu6BKANH96tGjpZRp7E1cDm2moQWh415-HcRr9ljZGcP_1QomUOQKDfOS1cP1whuTn_pS9J-qU-AjRiCTSMQAxIZMmHzS4Nn2mMk8xMTq87gOHbHqxpzyCec5prjx8GfEBf-mbvrRXN5NkdEezY7ZKSlTzDc82Lexrea8sWWKnxARyzmUZGg" alt="Выполненный заказ: письменный стол у окна" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="8209414277b863f5===../../images/work_02.jpg">
           </button>
           <button type="button" onclick="openLightboxFromWorks(2)" aria-label="Открыть фото: деревянный комод в спальне" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPvsAQCDt5Wi2wNTywLI1jau0akkajo2KkZ4v2jYSGL_5js6wVzGwVfXVhH5U4b3L3HTloSfR_2AlCeHN8uhVhjX-B6LY16a6sQ-XIcvVgoGNXXY3TS8__UzgMas1lFrNWUtlVCExh9TMiRk8KIzwQKljfUqKV9AQLakYA9llEW698YYCwbx9OBaMWMjjzkvmbQIVxpIp7hQ00UflPRAo7NbVYpuhj7rZMqTqKNueO4w" alt="Выполненный заказ: деревянный комод в спальне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="c74b3d4116f83898===../../images/work_03.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzxn2P-Ft0oiSdQyfSGS96bxRglA6qjW1o4qDyfAHJAFrWuyYRwd2bFH4ObL0chx_wTvX7yRaXi6fYTBPrkkkQgqerhcZCifZ5bxfpBvK0WCa4zVLRVnZxRTYx7Jl-f4lwFS2j5zk-5xmerIoG6u3Jh4VpH_C1npxw7Er_c0HIkUauYHXLBBtw2czf-Aodnwq8ke1ftSLnPrFEPh0MZE-3otbNMffRDZCm9DoIjkgGwg" alt="Выполненный заказ: деревянный комод в спальне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="cbe381604fdbe58e===../../images/work_03.jpg">
           </button>
           <button type="button" onclick="openLightboxFromWorks(3)" aria-label="Открыть фото: круглый стол со стульями" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAE5kZac1ZW6wgNPTGGHaZ4X00ESj6wU5t7ZnqFg4i_WSgWPciv8_isr66jtEf2qd6jVigCsd7xB6GCc5FrZVlSs49H7ajGeQuLUomQi0zF7g9KgHew5NlriBNnjXNnNogURHOXuKcOrD4oiIL5m5zm_lQh_ub6ghC8TfrsF1U3mDeotumib2Jmug2FpEqysZBFuOW3ptcaCi34I29AZFrdvdt_H3MpAHEPf-VGfPU70w" alt="Выполненный заказ: круглый стол со стульями" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="511d47bbb929800e===../../images/work_04.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnQTPk8riBRtRVMjF6epiuMInw96aaNvH9-Usbs9OE53J358twngPZx5Q1JRyIq-59YeoI4NicWSAdo29SVY1F82PxBuJHN8Khdxjp1hJXbKHwkD0scoYTM7kG_cTGGhcqmBFgzKKT7wgkX4L47PGH2tmJCPJThUqC28gcEA52LaUPtf0nAS3ZJhGVsV6vKoVTHGC-718qUA1rQ_SECMZA-KLU0cVZcfrwdtDIqpQl9g" alt="Выполненный заказ: круглый стол со стульями" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="ec6a5244d79cba81===../../images/work_04.jpg">
           </button>
           <button type="button" onclick="openLightboxFromWorks(4)" aria-label="Открыть фото: дубовые ступени лестницы" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrB616O5Bd2BwZaVhAOvCKDjbVuwo4dPnXIzlFI4xRpYskA8h3oojy5fk8H49y2X1bQwhl_7SgyVNAMc21snFyfWg2Sae-lMLEKFTVsyYdjEnbQdlipC2nxwepX463z0fzMW6SLRtJ8_JePsZQ9K1b7og42DkOU8m--7Hgg5VvggfOT0r49TtyowaVLvm4PLubfpsqgqyUF7hAkafA8HboJEFBQF0_hRQFTANDuXxaZR" alt="Выполненный заказ: дубовые ступени лестницы" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="75d56d6a31721853===../../images/work_05.jpg">
           </button>
           <button type="button" onclick="openLightboxFromWorks(5)" aria-label="Открыть фото: напольное зеркало в раме" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxYANUv3EFzYLVFPcaYdU7w_V3JEW157M4jinXglRAvXYfC1y2GuyM63yZ6pR5Cm2RjOBsfcSIIQm0s-NrSj9RwJrjdEvSfaSM421tCKytmUrtslrRY8Q3hxwsFqcEObmpMtXP-SW7SDUmfsZwgocOPSfZB04T5NefMocO6LjT1NpoOiE4qUzEDhZ6aN-ZmB3TkxYY3BamGwolf785Ehk1blqzo3oTC5CrUK4pkdXu" alt="Выполненный заказ: напольное зеркало в раме" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="848c9bad00040357===../../images/work_06.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaAvu-ObazZpSB81198F0rP8b725DHcchlajx444Z8zK63gBLxqG8Z1Cl7VZ7X5KElnKMXBpvHJ6btBmn9pyp851NKrKM7rbn6nqXB1EKxN55SqLebvdJ8F-mv92WU4q559N8lHgfwnJaSa61NvqSzUkUS8XDJ4Re0UMHzB1BPfdvoPtc0daqeUeDhOZ3C2CwO2ZABgdx5wH3CEtK-T_NAiWCQQFX3HNdkYWdR-dj6" alt="Выполненный заказ: напольное зеркало в раме" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="a89d461e3d1d61f5===../../images/work_06.jpg">
           </button>
           <button type="button" onclick="openLightboxFromWorks(6)" aria-label="Открыть фото: тумба под телевизор" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3gXQD2dLTygNv_KGsZw9jg4W4PoG8Qgk-rE44-dZM1rrwqlFuEmwc4KdSFJIShXoWgpAWGiXz5vg5JgkeirPSpmRRxDvqe4KfcsDuYuNd8P464EBclma7P1cujuURpL5JdXTgvfvKQXjP-i_z8iCbBD-xiLAbkQnDn3AomlO-X_uW9S-HEz0D0ZPhOcaXZG2w2EEQjxHQxzmVMXRbe8DaYdhbgDwGzc1YElaVo4h8" alt="Выполненный заказ: тумба под телевизор" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="eb4045c0fe4c082d===../../images/work_07.jpg">
@@ -461,7 +456,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrBt5uzQBhQXGWFO8bEA5tMuVTcQRJX6euaL54lcDdVCBMjshoSvMdgn2jFcH_Ay7Q6-tORDzNVcvsnmSA27BqB0DJMdJPnRoUYC326ubHboV0Uxeu4-KRtbDmrtoMa50M2B0jVGPKnMcyg0gPIRi_g1fO77GWAA8kZdo9MazQ-TJHPUao-iOnhFE2Thrf0puMqV-gnyPy6ksQXzKYaqbqNy-rDbsYi9FfMTM-BVroaj" alt="Выполненный заказ: обувница-скамья в прихожей" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="c7e13050712d0d17===../../images/work_09.jpg">
           </button>
           <button type="button" onclick="openLightboxFromWorks(9)" aria-label="Открыть фото: овальный журнальный столик" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdJbqnFWbZ2_XTF330K-NPQ9p20NQ6Gjsn4U5UGhUztbxqMfH6_NN3pUB_necAvdV-VQFvRnR-_T-OeQ-dbrKUQD_WYCc4rJ4Qu4jUl97Flcun5d5XXw-FQ8Qm_od6Q-AZ6963oKTVxOH1pmKKtbzHu5xSMGVc8RUdLo2QSzQNOPaM4FjNicHb8ROrWuOpk_JNsYww956VNivXo5kphFmKr9Qap87i-oT9HZAVYgeNpg" alt="Выполненный заказ: овальный журнальный столик" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="67995d64c433651e===../../images/work_10.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrASIHVcDyoGNzUeDEDWDIBvIxodTiXJPAhc4T9nOz9z9VHaVMmpu2u58SVMzeZyAZ3CSxdvGPFGTDh_noscRuB086I_azyO_VVK6LoGXsqRbe2NiBNMxT4NYjZ6viLxBNRRQDyencfZ5-ePwvsUU6FRlFVPjQnWQV9O8M1Lr6mkVk-O7vmdYu1mmuzSRP0lkjiZJJZiool7dk-mKwuV4KCap-CNd8lMWvb41otJ6rEQ" alt="Выполненный заказ: овальный журнальный столик" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="39db314771df36f5===../../images/work_10.jpg">
           </button>
         </div>
 
@@ -594,7 +589,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex overflow-x-auto snap-x snap-mandatory gap-gutter-md pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 items-stretch">
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              «Заказывали обеденный стол 160×85 см из дуба. Мастер посоветовал удобную толщину столешницы, через 5 дней стол уже стоял у нас на кухне. Цена вышла заметно ниже, чем в мебельных центрах»
+              «Заказывали обеденный стол 160×85 см из дуба — мастер посоветовал удобную толщину столешницы, через 5 дней стол уже стоял у нас на кухне, а цена вышла заметно ниже, чем в мебельных центрах»
             </p>
             <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
               <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Елена Соколова</h3>
@@ -604,7 +599,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              «Нужен был узкий комод в спальню ровно 92 см шириной — в обычных магазинах такого не найти. Сделали аккуратно, ящики ходят мягко, никакого запаха лака»
+              «Нужен был узкий комод в спальню ровно 92 см шириной — в обычных магазинах такого не найти, а здесь сделали аккуратно, ящики ходят мягко, никакого запаха лака»
             </p>
             <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
               <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Дмитрий Орлов</h3>
@@ -614,7 +609,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              «Брали четыре стула и зеркало в прихожую в одном оттенке светлого дуба. Всё привезли в обрешётке в Тулу за 4 дня, дерево очень приятное на ощупь»
+              «Брали четыре стула и зеркало в прихожую в одном оттенке светлого дуба — всё привезли в обрешётке в Тулу за 4 дня, дерево очень приятное на ощупь»
             </p>
             <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
               <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Анна Кириллова</h3>
@@ -627,7 +622,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 8. Individual Calculation Banner -->
       <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <div class="relative rounded-xl overflow-hidden border border-light-outline-variant">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV7G_vwk-VbJH4tyTmFJW3X-0nv-KW8BY6gpFfp-67HbC2EFUH0rxuIGjify4xGy1s1iQY34UiCBPtkGDJcicS34EBFrcUna4XbPZZI5aml5Bjp4XTxATNQyJ5Li7Mf_0ByIznejV_lD-eK4IBZNxGugiEv-Pl_BDH0SSiLlwiiboacq9hsF9GZlRmDmWuJibAMS1EWMghI1W25DDqu3mEM-QfZB4rjUqjFAKxvXQG6X4zWIKQcE7C" alt="Столярная мастерская" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="7c5befc163c448e0===../../images/banner_workshop.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIPPdQgtrcCE0APXJQjcSklUKhM-f-WVcdiP9jTrbPTFqHEyNMh75VWMr-i9eBDpQ063e4BBWfCBUvTu0HIJjLvLzJz0DYBDFjvxM1H43LOuhCIsJpbe11pICCvB2b3_fgPvhuxmKal-DlO-2XqRM9JBngQr9fzFAI7c6IfIPabMb3kFRM1qeHgD5xx3iZYYYVK-NhCjNwTXNGzKLX2pbFEwg-F3mmOcWrAANNjH9Vu-W9QGjhMDXU" alt="Столярная мастерская" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="430e086e3c6982f8===../../images/banner_workshop.jpg">
           <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
           <div class="relative z-10 px-5 py-10 sm:px-10 sm:py-14 flex flex-col items-center text-center gap-gutter-md">
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-footer text-balance max-w-2xl">
@@ -663,7 +658,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Большинство заказов — столы, стулья, зеркала и комоды — мы изготавливаем за 3–7 рабочих дней. Сложные лестницы занимают до 10–14 дней</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Большинство заказов — столы, стулья, зеркала и комоды — мы изготавливаем за 3–7 рабочих дней, а сложные лестницы занимают до 10–14 дней</p>
               </div>
             </details>
 
@@ -673,7 +668,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Основу составляют камерно-сушеный дуб, ясень, бук и сосна, а также качественный мебельный щит. Поможем подобрать породу под ваш бюджет</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Основу составляют камерно-сушеный дуб, ясень, бук и сосна, а также качественный мебельный щит — поможем подобрать породу под ваш бюджет</p>
               </div>
             </details>
 
@@ -683,7 +678,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Да, это наш основной профиль. Пришлите размеры ниши или понравившееся фото — мы подготовим чертёж и подгоним габариты до миллиметра</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Да, это наш основной профиль — пришлите размеры ниши или понравившееся фото, и мы подготовим чертёж и подгоним габариты до миллиметра</p>
               </div>
             </details>
 
@@ -693,7 +688,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мы даём официальную гарантию 24 месяца на конструкцию, склейку и фурнитуру. Все изделия покрываются влагостойким маслом или матовым лаком</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мы даём официальную гарантию 24 месяца на конструкцию, склейку и фурнитуру — все изделия покрываются влагостойким маслом или матовым лаком</p>
               </div>
             </details>
 
@@ -703,7 +698,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">По Москве и МО доставляем своим транспортом с оплатой по QR-коду, картой или наличными при получении. В регионы отправляем надёжно упакованный груз через ТК</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">По Москве и МО доставляем своим транспортом с оплатой по QR-коду, картой или наличными при получении, а в регионы отправляем надёжно упакованный груз через ТК</p>
               </div>
             </details>
           </div>
@@ -746,17 +741,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </span>
             </div>
 
-            <div class="relative rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-[24px] text-light-secondary" aria-hidden="true">map</span>
-                <div class="flex flex-col">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Интерактивная карта проезда</span>
-                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">55.8689° N, 38.4419° E</span>
-                </div>
-              </div>
-              <button type="button" onclick="openCalcModal(&#39;Визит в мастерскую&#39;)" class="inline-flex items-center gap-1.5 bg-light-surface-container text-light-on-surface border border-light-outline-variant px-3.5 py-2 rounded-md font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer shrink-0">
-                <span>Построить маршрут</span>
-              </button>
+            <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest h-[220px] w-full">
+              <iframe src="https://yandex.ru/map-widget/v1/?text=г.%20Ногинск,%20Набережная%2060-летия%20Октября,%20д.%202&amp;z=16" width="100%" height="100%" frameborder="0" loading="lazy" title="Карта проезда: г. Ногинск, Набережная 60-летия Октября, д. 2"></iframe>
             </div>
           </div>
         </div>
@@ -769,7 +755,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
           <div class="flex flex-col gap-2">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-footer">Повседневная мебель</span>
+            <div class="flex items-center gap-2.5">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0"><rect x="1.5" y="1.5" width="37" height="37" rx="18.5" fill="#2E2B28" stroke="#C89D7C" stroke-width="2.2"></rect><circle cx="20" cy="20" r="14" stroke="#FAF8F5" stroke-opacity="0.15" stroke-width="1.8"></circle><path d="M14 16C14 14.3431 15.3431 13 17 13H23C24.6569 13 26 14.3431 26 16V22H14V16Z" fill="#C89D7C"></path><path d="M11.5 19.5V23.5C11.5 24.3284 12.1716 25 13 25H27C27.8284 25 28.5 24.3284 28.5 23.5V19.5M14.5 25V28.5M25.5 25V28.5" stroke="#FAF8F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-footer uppercase">ПОВСЕДНЕВНАЯ МЕБЕЛЬ</span>
+            </div>
             <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">Изготовление повседневной мебели из массива на заказ за 3–7 дней</p>
           </div>
 
@@ -800,7 +789,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="pt-gutter-md border-t border-light-outline/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="flex flex-col gap-1">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted">© 2026 Повседневная мебель. Все права защищены</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted">© 2026 ПОВСЕДНЕВНАЯ МЕБЕЛЬ — Все права защищены</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted">Информация на сайте не является публичной офертой</span>
           </div>
           <a href="Privacy.html" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-footer-muted underline hover:text-on-footer">Политика конфиденциальности</a>
@@ -893,7 +882,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbmk_I_urcq-pyp2YGWjcz5_Ac-QBbdLf5wTk1jYVi3HirrW0eXfFpMCwEm1l5JYH5fD0p14tVVZCpievo12tiQ3XoKFvWL6-TKchh3bFlYJZ5aDUx9rtvirvIMPEKCw4j3BurAUZMTdu3tC12Y3OrG4OEDh5AMSw7xuUNf19MiWkcC_F5JBgwDhcvdHkRV8JocRpuUO74AU_zzGzfMiTMSOCgexQV_M2xYr-dY-JNiwEcfsY2z202mIfr1M_M" alt="Стулья" class="w-full h-full object-cover" data-stitch-original-src="45340d74781c1de4===../../images/studio_cat_02_chairs.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhzFt5FGBTDeJVbhxcEV8cPp2-mlrxBTASXFotoXS_MJS5bHYPxgxZXY54K-DZpjOwsa9y1RROSe9GX8qIFk4D0wSC47UrLj_PLqN10Z7J4RJ8lS-2ASyFF0GU32iPmcIcPWAjQqK5s5YiQoJU16PoioX2IdEj8M5tFTOA9UX_wumwNd6suupV6qyEHIetv_KNBWpsjSjjG9h08PP0BOE_Feq-VDi0FsiXzSavp711_Vx7QoOF8VjRLsF1GC_E" alt="Стулья" class="w-full h-full object-cover" data-stitch-original-src="e84df30615590876===../../images/studio_cat_02_chairs.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Стулья</span>
@@ -903,7 +892,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRf6KeMRNOS9YyAGe05zGsJmxRgewF_R8UM6YrhwTAcU7h6a8Zcm5xcU9O0K-BEBC4IaRglA-bdnP432cDH6UyhfpvYG6VfVQMzFlffis6fQCfu5KBcyalRzYtlD7OvcXrI6huf2yu8bX9u-zhej63l1dWCuX0UyWLx_bRwCglyOz6tYkQ7AyVUGWDOGkuf6ilkQSlpCDLgRPFVHFJ8k1pogHQX0goH4m_Ft7iBSR4hFHS0TJJ142yO_86Wiu4V4A" alt="Комоды" class="w-full h-full object-cover" data-stitch-original-src="102125caace5fb66===../../images/studio_cat_03_dressers.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuT3U9Z2ltWFUpT8L58i2zahRbFgdxs2pzGmrM-DTtuDWzdyttHyMri2xjbI7tFiDkiZB06dg57J2OMdDwPV586rchIpYOC6Bf9e44BFQ2P2Njt-kgyB5D5wZT6Fqh3YFwQI7WWXzdpKgs5ASOZXUlg7gwH3xIieKftSCzIYoReFrHVstKc1GdTFRJxbK1ECpYgXDNWE8dq9LVksLTwOLQAQ_PtZWleoIXnq-qXHWLd1fRK26d1FMo9bmb-N8uXpc" alt="Комоды" class="w-full h-full object-cover" data-stitch-original-src="f2bc71f51e50ee11===../../images/studio_cat_03_dressers.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Комоды</span>
@@ -913,7 +902,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6hAVYt6f8pQ279GgUt6XMysbvcHvG3oP1toIg4-dtsmXqnO1gyniYVUV7QjZ1l5xWwhdtujsPqaEuuW-oQoUbnGobh4fMeVaPkL0CUdQbYoBiB0NyI3jPbe1aGLGS4U4F1J9V3OU4Smr4Jc-63iuh0SE_YRHDilLl_sdh2m0_HJhcn4tX_dSvTYrY8hEymZdWh8dDt4aBMCm2J4ma_WHtrw6CL2F19N2GBmNi6wR35ndUZ3g9W9PVKA05dfICkw" alt="Приставные лестницы" class="w-full h-full object-cover" data-stitch-original-src="96497049551de45f===../../images/studio_cat_04_ladders.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCocxcT0tgezLJfCXKLzmJ4bo74Lr1v3reet9GgBp-3aOQ5Fa6D-Aei_6w-dwsZE2dth_eDumaPs82kD7HNUVfHPb8jZc_Gq34kQRywRwo5whyaTC47tfy_Z7fi6GtzsZMzdlhJsUkE7z3bX4tKvjVc0zrtF81LSmgeoZtdILCAss56Fi_F0agVMZRoKC2nvXRnylC1sHn3IU5QeRqMT_i3hn_djL8D2I2bRQeAwAybDfNGuPxM5kmuvasvK_vs5Q" alt="Приставные лестницы" class="w-full h-full object-cover" data-stitch-original-src="f163a733e79444ce===../../images/studio_cat_04_ladders.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Приставные лестницы</span>
@@ -933,7 +922,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD36IjqaF54mEQZmifAj7HIzsCaoC-iVcxYFoDecEP4dKwp6J5Km3wFapYixmLETY7KXD0YxQ6PnhBI6GSkyzekfMuU6njBaaP_st6ilKzimE0-9nD4Q9Hta-6fYq2dzEYJNXEKXvGf3ReOSoyynnlRC-TMH0t70PFXzLBjHbZhKOryDjh-YJnFi6sFA8gAz4ymoW5hbcdOc5pAJIkuzXfCYlR9pVtARSkTz02VV8fib-gL-ibItL4TAA" alt="Тумбы ТВ" class="w-full h-full object-cover" data-stitch-original-src="a3cb9c5293f2d546===../../images/studio_cat_06_tv.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkd9MhogwjO8sd5sn284TBdwduJGW5i0PbaSJ4WsgizwLLvm_lRnumio5yC3u0XYZYKixFQIIguAb0l-q6kTyfUd_tQIw0ZGDc7RcKH6J-YrETMNkOpjrF3_telXluDhBjlOR2tmKgaeY6MiExz-8q2uhGeJ9vbySuCCJuS0gFOdflNu7dDhYJGgkE4Y1Qpv2i988IS06G48X4xO6hqjz7NlWTVP8M94yHn3PTAeh_YhAsyft55gmOmA" alt="Тумбы ТВ" class="w-full h-full object-cover" data-stitch-original-src="4f43845bd653a99e===../../images/studio_cat_06_tv.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Тумбы ТВ</span>
@@ -943,7 +932,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1XWjSvXku_MXRdCT-miyNDamNDirmrq4u-YV4rHCvbuF70QfB53f_Sx-AtrX-u1oE8G4qzjRBIokXHvgVxwGYWYqzLL_yviUUXfiJkYwSoujRagnfmNsthWU1PE96TCAh7RvQielXKMA1MKBd1V1mPFGkQVOVj0M-0cfR9KC_56BCin0_ddmdxAxKFadUohnISS6X-7HRnok3aMYORkvoorRDQtvDN6wk8bVKfXArC2JbUsymOpoV4qgDTDbrKA" alt="Прихожие" class="w-full h-full object-cover" data-stitch-original-src="60cba69e54901346===../../images/studio_cat_07_hallway.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoi_b6nDDjYv7U27QwusOwRcjxaB1NV2C35oUGT8kKUg69mKmMow68gzan0G9ZqX1m9xP91teSz6pRVFK1FLxlQaRmuGsry7FUCmvpejhFrANeRAkMJsRx9lqUj5-paqloy45psOvmd-SDvOccv4aF8gW6T-sEOsQHXaQKuuG_q5mtzUH8hBq2UH6pUxRo3hbWM7oThoFeHOD7az3EKESUxgMHPzBDuuDHr175E3aNhQ5HsDbIyJTpZIfCBiJyZg" alt="Прихожие" class="w-full h-full object-cover" data-stitch-original-src="1c14aa134cac2bcc===../../images/studio_cat_07_hallway.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Прихожие</span>
@@ -963,7 +952,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9YYmOWzE6EqPPujAAWV8x_oev6H41iBZTjO06xgayz8pqMIT-8UBnSy-m4rW5YeA-voVce3F6wJC__AB45fua-n630jmhXUYW2MvPLOg21e9bX4GaqfhdIWXRRkkiACnp4UOwR16Z8P0reSw1UtlxosoTmcVM58rYB0CGRoMnoLk0CPgqM6b88RmzCZ-Ver0V1AQvWhrsG3Ryx97cQh0fpzsu2puq2i_RywLRbRaqr3Ys_vwaEXpSCesOETYzVvA" alt="Тумбы в ванную комнату" class="w-full h-full object-cover" data-stitch-original-src="7d919689dc2c2834===../../images/studio_cat_09_bathroom.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBc6wmbPSYU_XpAf3TUWo6mavDyapfa4d7fkwC2B_PzzepYlIdorAr-cAxq7ZaX-mw6RmjSXbkwfF0bGjAWEhdcevo3j2SVewAScC7yA-hPsvrht1PsI8R7fSdRlZc_8jCMrPgLkBRhrL_pWptXGCvWzB7D0v2reuIV_SvWINbxcpnadSgH_rFO2SK_44R7TchaCgigChcu71mfufpHZtpYvPXosSjMM92NboMCDa_s0EnlEXcbCssUgLuEVtdE2vE" alt="Тумбы в ванную комнату" class="w-full h-full object-cover" data-stitch-original-src="c6af49928a4988bd===../../images/studio_cat_09_bathroom.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Тумбы в ванную</span>
@@ -973,7 +962,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUWex-L3B8V6JTPpTDboN1beyvScpIxoQCa71eQ5bLxb0pnMOmI885urwHOuGn3SmG6hXnwhjKgD6zhf5pQX9HHzAsHuuSLeXzF_gPJGJS_KezxfocCarr3QFO8EO9AeV_FP78389w-MI9yOG3DS84cbKra4TZeJICGFpFJH38ut_fHbAE5IplSYkjPKhH-iryPWGE7jIyoXTHAEeN2zS_tZUaZH06zu4VOVYcOab70UOs_-nR0CtfZxcQTwc" alt="Другое" class="w-full h-full object-cover" data-stitch-original-src="bdbbeed6064b362a===../../images/studio_cat_10_custom.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1t8UlLb3BBKnAmBS3V7erJponimVZ9h8BI8aGejT0mlVHyWb5FXGK6gAwhoFaXdXXJjEkz52ugVYVgw0KO-orlCljRferaW3745yUD9QyBG73CAdSO43pLsf_uLpoF9XN503AGuGh8BAN3-iJCVtnWiHgEms_iorrVsqiteOvnOMU9FbM0K5RCHVAj5ya2ADQdR0v2kP_xZkfH-iXvk2w5gTN5vkGVHhfyAvqeGcAv798iWdpadpzsJqzhzQ" alt="Другое" class="w-full h-full object-cover" data-stitch-original-src="1ce62cdf2cf4969d===../../images/studio_cat_10_custom.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Другое</span>
@@ -989,8 +978,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Step 2 -->
       <div id="quiz-step-2" class="hidden flex-col gap-3">
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Укажите примерные размеры (если уже знаете):</p>
-        <input type="text" placeholder="Например: стол 150×80 см, высота 75 см" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Есть ли примерные размеры?</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+            <input type="radio" name="hasDimensions" value="yes" onchange="toggleQuizDimensions(true)" class="text-light-secondary focus:ring-light-secondary">
+            <span class="font-label text-label-sm text-light-on-surface">Да</span>
+          </label>
+          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+            <input type="radio" name="hasDimensions" value="no" checked onchange="toggleQuizDimensions(false)" class="text-light-secondary focus:ring-light-secondary">
+            <span class="font-label text-label-sm text-light-on-surface">Нет</span>
+          </label>
+        </div>
+        <div id="quiz-dimensions-wrap" class="hidden flex-col gap-1">
+          <textarea id="quiz-dimensions-input" rows="3" placeholder="Например: ширина 160 см, глубина 80 см, высота 75 см" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"></textarea>
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="goToQuizStep(1)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
           <button type="button" onclick="goToQuizStep(3)" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Далее</button>
@@ -999,23 +1000,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Step 3 -->
       <div id="quiz-step-3" class="hidden flex-col gap-3">
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Какой материал и оттенок предпочтительнее?</p>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
-            <input type="radio" name="wood" value="Дуб" checked class="text-light-secondary">
-            <span class="font-label text-label-sm">Светлый дуб</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Срочный ли заказ?</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="border border-light-outline-variant rounded-md px-3 py-3 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+            <input type="radio" name="urgency" value="asap" checked class="text-light-secondary focus:ring-light-secondary">
+            <span class="font-label text-label-sm text-light-on-surface">Как можно скорее</span>
           </label>
-          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
-            <input type="radio" name="wood" value="Ясень" class="text-light-secondary">
-            <span class="font-label text-label-sm">Тёплый ясень</span>
-          </label>
-          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
-            <input type="radio" name="wood" value="Сосна" class="text-light-secondary">
-            <span class="font-label text-label-sm">Сосна (эконом)</span>
-          </label>
-          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
-            <input type="radio" name="wood" value="Совет" class="text-light-secondary">
-            <span class="font-label text-label-sm">Нужен совет</span>
+          <label class="border border-light-outline-variant rounded-md px-3 py-3 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+            <input type="radio" name="urgency" value="wait" class="text-light-secondary focus:ring-light-secondary">
+            <span class="font-label text-label-sm text-light-on-surface">Есть время подождать</span>
           </label>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
@@ -1029,19 +1022,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Куда отправить расчёт и сроки?</p>
         <input type="text" required placeholder="Ваше имя" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface">
         <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface tabular-nums">
+        <fieldset class="flex flex-col gap-1.5">
+          <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mb-1">Как удобнее связаться?</legend>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+              <input type="radio" name="quizContactMethod" value="call" checked class="text-light-secondary focus:ring-light-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Позвонить</span>
+            </label>
+            <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+              <input type="radio" name="quizContactMethod" value="messenger" class="text-light-secondary focus:ring-light-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Написать в мессенджер</span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Фото или эскиз (необязательно)</span>
+          <input type="file" accept="image/*,.pdf" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-label-sm text-light-on-surface file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-light-surface-container file:text-light-on-surface file:font-label file:text-label-sm cursor-pointer">
+        </label>
         <label class="flex items-start gap-2 cursor-pointer pt-1">
           <input type="checkbox" required checked class="mt-0.5 rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Соглашаюсь с <a href="Privacy.html" target="_blank" rel="noopener noreferrer" class="underline text-light-on-surface hover:text-light-secondary">Политикой конфиденциальности</a> и обработкой данных</span>
         </label>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="goToQuizStep(3)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
-          <button type="submit" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Получить расчёт</button>
+          <button type="submit" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Узнать стоимость</button>
         </div>
       </form>
 
       <div id="quiz-done" class="hidden py-4 text-center flex flex-col items-center gap-3">
         <span class="material-symbols-outlined text-[36px] text-success" aria-hidden="true">check_circle</span>
-        <p class="font-title text-title-md text-light-on-surface">Спасибо! Расчёт уже в работе</p>
+        <p class="font-title text-title-md text-light-on-surface">Спасибо за заявку — мы уже начали считать стоимость и свяжемся с Вами в течение нескольких часов</p>
         <button type="button" onclick="closeModal(&#39;modal-quiz&#39;)" class="bg-light-primary text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Закрыть</button>
       </div>
     </div>
@@ -1077,7 +1087,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[24px] sm:text-[28px]" aria-hidden="true">chevron_left</span>
         </button>
 
-        <img id="lightbox-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAln76D3A0gLb6Goq1jlNksHc7dTg9Aveag2VNxqJSgRiB53Ik8J_FUzR3ZRVcZZSnwcODQRMwYMPpUi07t6KzcclYZaRGY0l_-_DK0CeMUlQyKjDKzhIumY-VgschEb5up0ZJ6rrpezvf7No91ByVjQ-27kQ8cYFq8y2D4h8yrAPMG2mghQkkhuPEuZIpter0WzBFjdiT1B6proo1C4r08zqyPwpKbN2WOhTM5mo47" alt class="max-h-[768px] max-w-[84vw] sm:max-w-[80vw] object-contain rounded-md" data-stitch-original-src="d2c9aa159bfc32d7===../../images/work_01.jpg" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+        <img id="lightbox-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA-t8DaNx6oFV_3S-kKXyRYj5X12oqHNHt5OhwWP8lzjhnZryiQa7aFk4nwCeLFeiyUGBwK6sdElHqtSx2pPQeM6M6qRgG9Ghw1twdVNqAICK06SbiYzq_07z3Lev4aINdf7_BLHKQv3eOZlDuwxZl_LzYUTS_-FDhexYy-xuW4r7fyy5EahINhIQKqlvzuzfahlToNVoUfQjrtJgsvgEhM4lXJVQDyirl-aJ_whUA4" alt class="max-h-[768px] max-w-[84vw] sm:max-w-[80vw] object-contain rounded-md" data-stitch-original-src="f693e2abc99ffb3e===../../images/work_01.jpg" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
 
         <button type="button" id="lightbox-next" onclick="nextLightboxSlide()" aria-label="Следующее фото" class="absolute right-1 sm:right-3 z-10 inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-light-scrim/60 border border-light-outline/40 text-on-footer hover:bg-light-scrim/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
           <span class="material-symbols-outlined text-[24px] sm:text-[28px]" aria-hidden="true">chevron_right</span>
@@ -1148,7 +1158,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </dialog>
 
-  <script data-stitch-original-script="d2c9aa159bfc32d7===../../images/work_01.jpg|||8209414277b863f5===../../images/work_02.jpg|||c74b3d4116f83898===../../images/work_03.jpg|||511d47bbb929800e===../../images/work_04.jpg|||75d56d6a31721853===../../images/work_05.jpg|||848c9bad00040357===../../images/work_06.jpg|||eb4045c0fe4c082d===../../images/work_07.jpg|||9edbab5370d2a08d===../../images/work_08.jpg|||c7e13050712d0d17===../../images/work_09.jpg|||67995d64c433651e===../../images/work_10.jpg|||c63cb994752fb5f7===../../images/cat_tables.jpg|||2121f215cd99f7c2===../../images/cat_chairs.jpg|||3e5e0177d1c98093===../../images/cat_dressers.jpg|||96497049551de45f===../../images/studio_cat_04_ladders.jpg|||c5599f4c4b1b2af7===../../images/cat_mirrors.jpg|||a3cb9c5293f2d546===../../images/studio_cat_06_tv.jpg|||60cba69e54901346===../../images/studio_cat_07_hallway.jpg|||5336dd3bdfe12934===../../images/studio_cat_08_wardrobe.jpg|||7d919689dc2c2834===../../images/studio_cat_09_bathroom.jpg|||bdbbeed6064b362a===../../images/studio_cat_10_custom.jpg">
+  <script data-stitch-original-script="f693e2abc99ffb3e===../../images/work_01.jpg|||8209414277b863f5===../../images/work_02.jpg|||cbe381604fdbe58e===../../images/work_03.jpg|||ec6a5244d79cba81===../../images/work_04.jpg|||75d56d6a31721853===../../images/work_05.jpg|||a89d461e3d1d61f5===../../images/work_06.jpg|||eb4045c0fe4c082d===../../images/work_07.jpg|||9edbab5370d2a08d===../../images/work_08.jpg|||c7e13050712d0d17===../../images/work_09.jpg|||39db314771df36f5===../../images/work_10.jpg|||c63cb994752fb5f7===../../images/cat_tables.jpg|||632539c6249c2ea5===../../images/cat_chairs.jpg|||efc4a740327b8a9e===../../images/cat_dressers.jpg|||f163a733e79444ce===../../images/studio_cat_04_ladders.jpg|||80b16396a95e58ba===../../images/cat_mirrors.jpg|||4f43845bd653a99e===../../images/studio_cat_06_tv.jpg|||1c14aa134cac2bcc===../../images/studio_cat_07_hallway.jpg|||5336dd3bdfe12934===../../images/studio_cat_08_wardrobe.jpg|||c6af49928a4988bd===../../images/studio_cat_09_bathroom.jpg|||1ce62cdf2cf4969d===../../images/studio_cat_10_custom.jpg">
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
@@ -1179,30 +1189,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     ];
 
     const WORKS_PREVIEW = [
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAln76D3A0gLb6Goq1jlNksHc7dTg9Aveag2VNxqJSgRiB53Ik8J_FUzR3ZRVcZZSnwcODQRMwYMPpUi07t6KzcclYZaRGY0l_-_DK0CeMUlQyKjDKzhIumY-VgschEb5up0ZJ6rrpezvf7No91ByVjQ-27kQ8cYFq8y2D4h8yrAPMG2mghQkkhuPEuZIpter0WzBFjdiT1B6proo1C4r08zqyPwpKbN2WOhTM5mo47', caption: 'Обеденный стол со скамьёй из дуба', category: 'Столы' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrA-t8DaNx6oFV_3S-kKXyRYj5X12oqHNHt5OhwWP8lzjhnZryiQa7aFk4nwCeLFeiyUGBwK6sdElHqtSx2pPQeM6M6qRgG9Ghw1twdVNqAICK06SbiYzq_07z3Lev4aINdf7_BLHKQv3eOZlDuwxZl_LzYUTS_-FDhexYy-xuW4r7fyy5EahINhIQKqlvzuzfahlToNVoUfQjrtJgsvgEhM4lXJVQDyirl-aJ_whUA4', caption: 'Обеденный стол со скамьёй из дуба', category: 'Столы' },
       { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBRq3Dv9BloGYJ2OfcmiUO7stogMu2ZtJlFFfq9PxV3O4oVFeEIYEJHFvWu6BKANH96tGjpZRp7E1cDm2moQWh415-HcRr9ljZGcP_1QomUOQKDfOS1cP1whuTn_pS9J-qU-AjRiCTSMQAxIZMmHzS4Nn2mMk8xMTq87gOHbHqxpzyCec5prjx8GfEBf-mbvrRXN5NkdEezY7ZKSlTzDc82Lexrea8sWWKnxARyzmUZGg', caption: 'Письменный стол у окна по индивидуальным размерам', category: 'Столы' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDPvsAQCDt5Wi2wNTywLI1jau0akkajo2KkZ4v2jYSGL_5js6wVzGwVfXVhH5U4b3L3HTloSfR_2AlCeHN8uhVhjX-B6LY16a6sQ-XIcvVgoGNXXY3TS8__UzgMas1lFrNWUtlVCExh9TMiRk8KIzwQKljfUqKV9AQLakYA9llEW698YYCwbx9OBaMWMjjzkvmbQIVxpIp7hQ00UflPRAo7NbVYpuhj7rZMqTqKNueO4w', caption: 'Деревянный комод в спальню с плавными ящиками', category: 'Комоды' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAE5kZac1ZW6wgNPTGGHaZ4X00ESj6wU5t7ZnqFg4i_WSgWPciv8_isr66jtEf2qd6jVigCsd7xB6GCc5FrZVlSs49H7ajGeQuLUomQi0zF7g9KgHew5NlriBNnjXNnNogURHOXuKcOrD4oiIL5m5zm_lQh_ub6ghC8TfrsF1U3mDeotumib2Jmug2FpEqysZBFuOW3ptcaCi34I29AZFrdvdt_H3MpAHEPf-VGfPU70w', caption: 'Круглый обеденный стол со стульями', category: 'Стулья' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCzxn2P-Ft0oiSdQyfSGS96bxRglA6qjW1o4qDyfAHJAFrWuyYRwd2bFH4ObL0chx_wTvX7yRaXi6fYTBPrkkkQgqerhcZCifZ5bxfpBvK0WCa4zVLRVnZxRTYx7Jl-f4lwFS2j5zk-5xmerIoG6u3Jh4VpH_C1npxw7Er_c0HIkUauYHXLBBtw2czf-Aodnwq8ke1ftSLnPrFEPh0MZE-3otbNMffRDZCm9DoIjkgGwg', caption: 'Деревянный комод в спальню с плавными ящиками', category: 'Комоды' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDnQTPk8riBRtRVMjF6epiuMInw96aaNvH9-Usbs9OE53J358twngPZx5Q1JRyIq-59YeoI4NicWSAdo29SVY1F82PxBuJHN8Khdxjp1hJXbKHwkD0scoYTM7kG_cTGGhcqmBFgzKKT7wgkX4L47PGH2tmJCPJThUqC28gcEA52LaUPtf0nAS3ZJhGVsV6vKoVTHGC-718qUA1rQ_SECMZA-KLU0cVZcfrwdtDIqpQl9g', caption: 'Круглый обеденный стол со стульями', category: 'Стулья' },
       { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB616O5Bd2BwZaVhAOvCKDjbVuwo4dPnXIzlFI4xRpYskA8h3oojy5fk8H49y2X1bQwhl_7SgyVNAMc21snFyfWg2Sae-lMLEKFTVsyYdjEnbQdlipC2nxwepX463z0fzMW6SLRtJ8_JePsZQ9K1b7og42DkOU8m--7Hgg5VvggfOT0r49TtyowaVLvm4PLubfpsqgqyUF7hAkafA8HboJEFBQF0_hRQFTANDuXxaZR', caption: 'Дубовые ступени и приставная конструкция', category: 'Приставные лестницы' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCxYANUv3EFzYLVFPcaYdU7w_V3JEW157M4jinXglRAvXYfC1y2GuyM63yZ6pR5Cm2RjOBsfcSIIQm0s-NrSj9RwJrjdEvSfaSM421tCKytmUrtslrRY8Q3hxwsFqcEObmpMtXP-SW7SDUmfsZwgocOPSfZB04T5NefMocO6LjT1NpoOiE4qUzEDhZ6aN-ZmB3TkxYY3BamGwolf785Ehk1blqzo3oTC5CrUK4pkdXu', caption: 'Напольное зеркало в широкой деревянной раме', category: 'Зеркала' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBaAvu-ObazZpSB81198F0rP8b725DHcchlajx444Z8zK63gBLxqG8Z1Cl7VZ7X5KElnKMXBpvHJ6btBmn9pyp851NKrKM7rbn6nqXB1EKxN55SqLebvdJ8F-mv92WU4q559N8lHgfwnJaSa61NvqSzUkUS8XDJ4Re0UMHzB1BPfdvoPtc0daqeUeDhOZ3C2CwO2ZABgdx5wH3CEtK-T_NAiWCQQFX3HNdkYWdR-dj6', caption: 'Напольное зеркало в широкой деревянной раме', category: 'Зеркала' },
       { src: 'https://lh3.googleusercontent.com/aida/ALJJyrA3gXQD2dLTygNv_KGsZw9jg4W4PoG8Qgk-rE44-dZM1rrwqlFuEmwc4KdSFJIShXoWgpAWGiXz5vg5JgkeirPSpmRRxDvqe4KfcsDuYuNd8P464EBclma7P1cujuURpL5JdXTgvfvKQXjP-i_z8iCbBD-xiLAbkQnDn3AomlO-X_uW9S-HEz0D0ZPhOcaXZG2w2EEQjxHQxzmVMXRbe8DaYdhbgDwGzc1YElaVo4h8', caption: 'Тумба под телевизор из массива ясеня', category: 'Тумбы ТВ' },
       { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAKBp3ZSfqMifAHT_rB9p9AJRiSuZYsZXTs8mKaVa5d3iEMn99RhS_OaFtQMEXsFaq-4S1jraUjFc06xoCVR5koeek6PyB9Gv9VRQvYw-YuIyIZmbowL155TMLTdbPised3aPyxp2mMBwqoiGRm7mCMky1I9ljbVI9x3Sg4AVdVFOXRBngTP8vBsHIvCJchUPNuzz1jqFArjnjPx187UqmQbnoZvkxbdGUf6TkgJJPlag', caption: 'Барный стол с высокими табуретами', category: 'Стулья' },
       { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBt5uzQBhQXGWFO8bEA5tMuVTcQRJX6euaL54lcDdVCBMjshoSvMdgn2jFcH_Ay7Q6-tORDzNVcvsnmSA27BqB0DJMdJPnRoUYC326ubHboV0Uxeu4-KRtbDmrtoMa50M2B0jVGPKnMcyg0gPIRi_g1fO77GWAA8kZdo9MazQ-TJHPUao-iOnhFE2Thrf0puMqV-gnyPy6ksQXzKYaqbqNy-rDbsYi9FfMTM-BVroaj', caption: 'Обувница-скамья в компактную прихожую', category: 'Прихожие' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBdJbqnFWbZ2_XTF330K-NPQ9p20NQ6Gjsn4U5UGhUztbxqMfH6_NN3pUB_necAvdV-VQFvRnR-_T-OeQ-dbrKUQD_WYCc4rJ4Qu4jUl97Flcun5d5XXw-FQ8Qm_od6Q-AZ6963oKTVxOH1pmKKtbzHu5xSMGVc8RUdLo2QSzQNOPaM4FjNicHb8ROrWuOpk_JNsYww956VNivXo5kphFmKr9Qap87i-oT9HZAVYgeNpg', caption: 'Овальный журнальный столик из светлого дуба', category: 'Столы' }
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDrASIHVcDyoGNzUeDEDWDIBvIxodTiXJPAhc4T9nOz9z9VHaVMmpu2u58SVMzeZyAZ3CSxdvGPFGTDh_noscRuB086I_azyO_VVK6LoGXsqRbe2NiBNMxT4NYjZ6viLxBNRRQDyencfZ5-ePwvsUU6FRlFVPjQnWQV9O8M1Lr6mkVk-O7vmdYu1mmuzSRP0lkjiZJJZiool7dk-mKwuV4KCap-CNd8lMWvb41otJ6rEQ', caption: 'Овальный журнальный столик из светлого дуба', category: 'Столы' }
     ];
 
     const ALL_GALLERY_WORKS = [
       ...WORKS_PREVIEW,
       { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC8BrAfgcCOv_TpFbbtpARv-kSANfKFa9Df7rYKuYEXtGlF98V9-jXVTmh1vMhIccH4RRJ9IIeLS_QdC3lWN2z-F4O3moC8uMNU8Ymls99ZzAv4vdvkHlJdXLQfGm0nHp8OamgrvaUXnIfYoeocbFjfZGpqrNc1C3K99zytk82FohfnjN4LFwlwH4Sp7188gnsiB1h9rnNv4Ch-zk__X4IZllOK-qfzdlK0ChGOsYttr_RAIQ', caption: 'Обеденный стол 180×90 см под маслом', category: 'Столы' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDRbCCnZwjFKlyovr0BNdIbHCi1PmKCRBfz3CJhF05E6MhR8AfShyU6xilDAx5zqU4Yoj2xmccAMRRqDPLM_DUpm8VuO8IRNlDTCk55FZX4zAqCfYrNmCkwT8f1ndl5CjETJs3c9fwbIxfiVwsimdcY--5FNM8mmqNI-x2712FvvU-Lm9ypJLygUDo7CBcB3C2nO9bp4RbpYtdOwioGcNu71ITz872fNLLvY9rY31sM77hp', caption: 'Комплект стульев из массива бука', category: 'Стулья' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDvpqHdK8Adx_bSVwfjlNyIb5HQ2_7PocM4TPsLauFUuAIACuydrP5Tr2ohEQV0Sj_fH75-Q9aPq4I513gTL-vrz6daUnR-NYqVYYpEfPTaXUd20-gTJGNqo0od1hZ-m9qHhNeecyf4cT9EQbe7ZL3Ha8D8YtzEqW04j8yc71DRticsFuGl7OPDt5SZRHjxNLgGvFwLGXsJDG8hWEx17qO01x3EcI6ufsW9rsFORRN5g8ZVmWNe', caption: 'Комод на 6 ящиков в скандинавском стиле', category: 'Комоды' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB6hAVYt6f8pQ279GgUt6XMysbvcHvG3oP1toIg4-dtsmXqnO1gyniYVUV7QjZ1l5xWwhdtujsPqaEuuW-oQoUbnGobh4fMeVaPkL0CUdQbYoBiB0NyI3jPbe1aGLGS4U4F1J9V3OU4Smr4Jc-63iuh0SE_YRHDilLl_sdh2m0_HJhcn4tX_dSvTYrY8hEymZdWh8dDt4aBMCm2J4ma_WHtrw6CL2F19N2GBmNi6wR35ndUZ3g9W9PVKA05dfICkw', caption: 'Приставная лестница для гардеробной и библиотеки', category: 'Приставные лестницы' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDBf1WefpCRIRtW22gnWAjqJyq22BAH38ghXyZ6SkY3eaGSeP5uuM0A_oyXMRG7hp-ijsVrckW-wssDS0dlBs3aTGR57GSYJi4m9jsyaFfC99wyh3TJ2i0NhwMX7qLw7DA4j34y1cRQPUx4p2a_fYb4MdgpzrV8ehWIbbsKAlbEOqFOs6eqsxVmb72aHFwMZ3ol806QykJyWS75TJvzTWgs6CdjCZWGotooVYMusvrQ6cL1EA', caption: 'Настенное зеркало в дубовой раме', category: 'Зеркала' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrD36IjqaF54mEQZmifAj7HIzsCaoC-iVcxYFoDecEP4dKwp6J5Km3wFapYixmLETY7KXD0YxQ6PnhBI6GSkyzekfMuU6njBaaP_st6ilKzimE0-9nD4Q9Hta-6fYq2dzEYJNXEKXvGf3ReOSoyynnlRC-TMH0t70PFXzLBjHbZhKOryDjh-YJnFi6sFA8gAz4ymoW5hbcdOc5pAJIkuzXfCYlR9pVtARSkTz02VV8fib-gL-ibItL4TAA', caption: 'Подвесная тумба ТВ с нишей для техники', category: 'Тумбы ТВ' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrD1XWjSvXku_MXRdCT-miyNDamNDirmrq4u-YV4rHCvbuF70QfB53f_Sx-AtrX-u1oE8G4qzjRBIokXHvgVxwGYWYqzLL_yviUUXfiJkYwSoujRagnfmNsthWU1PE96TCAh7RvQielXKMA1MKBd1V1mPFGkQVOVj0M-0cfR9KC_56BCin0_ddmdxAxKFadUohnISS6X-7HRnok3aMYORkvoorRDQtvDN6wk8bVKfXArC2JbUsymOpoV4qgDTDbrKA', caption: 'Прихожая с рейками и обувницей', category: 'Прихожие' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCM52hqVzI9-OE_dz3GeBqRWEJWU0ekBB2uhQLurd0G6oxXaGVftvAxYjuITIU3zTgOYukkt4pYf2GOrA-FB58EAzXpacyuAQGnZltVbN8tIPlXTI0kpFHjJj-Yyjb6_2XmTnt3Sz2cxOUICOG8OpVTBnfGl9nda3Gxh26qSyxKOPdKwEdGA_xFTX99WHcvW9Y7bxXng6rqLPCnV-7Az8X1TuLwyDbu74y1BtBDnifInEsM', caption: 'Комплект стульев из массива бука', category: 'Стулья' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCI3EcYGs6VHwlBR4zYzYwsinXf9-4E6x0J4TdYQUR4Cg8Xvevtohx-9atQP5LeJa_ygcOuSufIXm0dj3gkOkSxck_nlEFAcwjXTJrwOKJ4ktY_slXuCvWOrRoXNcRPSkOCytHoR4zmhdcowiIOFyTyvNUnjK4JuCwrUuPgDU-rMUGRGtFKX-XIMxrbwRnGJPtqs714yvprVoAOZLmDAwDl65nXfzGBEirn1TGqcTyqzMPrg_mR', caption: 'Комод на 6 ящиков в скандинавском стиле', category: 'Комоды' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCocxcT0tgezLJfCXKLzmJ4bo74Lr1v3reet9GgBp-3aOQ5Fa6D-Aei_6w-dwsZE2dth_eDumaPs82kD7HNUVfHPb8jZc_Gq34kQRywRwo5whyaTC47tfy_Z7fi6GtzsZMzdlhJsUkE7z3bX4tKvjVc0zrtF81LSmgeoZtdILCAss56Fi_F0agVMZRoKC2nvXRnylC1sHn3IU5QeRqMT_i3hn_djL8D2I2bRQeAwAybDfNGuPxM5kmuvasvK_vs5Q', caption: 'Приставная лестница для гардеробной и библиотеки', category: 'Приставные лестницы' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCAmT4XUtT8uW_FXGStAOfrfLFziFEJ3fPFeI4s79kSxogFCmmm1P58RSxJNu31iN7G8aGzfPTQvAKkt6TzeARpurvt1nG5cGXceZrT2E51W-MPJ2tGJzezDaryt3ItwwNmFvYCAvmZkrX7bUxkla0TlU488aYG-DEcB_stsCCzDAHYleBVUcJ8DM6_XjQEmZ1lEKWA1m3L7vVKifHqRGeDs5NZii9npSEmQ2U59GM2XO8j1w', caption: 'Настенное зеркало в дубовой раме', category: 'Зеркала' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCkd9MhogwjO8sd5sn284TBdwduJGW5i0PbaSJ4WsgizwLLvm_lRnumio5yC3u0XYZYKixFQIIguAb0l-q6kTyfUd_tQIw0ZGDc7RcKH6J-YrETMNkOpjrF3_telXluDhBjlOR2tmKgaeY6MiExz-8q2uhGeJ9vbySuCCJuS0gFOdflNu7dDhYJGgkE4Y1Qpv2i988IS06G48X4xO6hqjz7NlWTVP8M94yHn3PTAeh_YhAsyft55gmOmA', caption: 'Подвесная тумба ТВ с нишей для техники', category: 'Тумбы ТВ' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDoi_b6nDDjYv7U27QwusOwRcjxaB1NV2C35oUGT8kKUg69mKmMow68gzan0G9ZqX1m9xP91teSz6pRVFK1FLxlQaRmuGsry7FUCmvpejhFrANeRAkMJsRx9lqUj5-paqloy45psOvmd-SDvOccv4aF8gW6T-sEOsQHXaQKuuG_q5mtzUH8hBq2UH6pUxRo3hbWM7oThoFeHOD7az3EKESUxgMHPzBDuuDHr175E3aNhQ5HsDbIyJTpZIfCBiJyZg', caption: 'Прихожая с рейками и обувницей', category: 'Прихожие' },
       { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBpX5XHshZDHcfHCBmCqVkMg6mDWQMbQp2Tx9h-EEegzEqUVD6cvlnb3GmCxhJzffq_h07eMQiqRWhTYr7s4ICRm89mXwIZxMfqDOa1cZgGjzjjFDOYvax3ankPxHBhENL0XNUupyVvy5Grio44uIoYln3gsq_7KtRCUG1FwI8PLd6ayDCTNO1SAYIJE4VlpPloqt8RbqGqnQnqYZfXwNI87BNAWF9jh7iUO0VTyGP9wOsrhv7F9uxcuccPqyQ5iw', caption: 'Открытая гардеробная система со штангой', category: 'Гардеробные' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB9YYmOWzE6EqPPujAAWV8x_oev6H41iBZTjO06xgayz8pqMIT-8UBnSy-m4rW5YeA-voVce3F6wJC__AB45fua-n630jmhXUYW2MvPLOg21e9bX4GaqfhdIWXRRkkiACnp4UOwR16Z8P0reSw1UtlxosoTmcVM58rYB0CGRoMnoLk0CPgqM6b88RmzCZ-Ver0V1AQvWhrsG3Ryx97cQh0fpzsu2puq2i_RywLRbRaqr3Ys_vwaEXpSCesOETYzVvA', caption: 'Влагостойкая тумба под раковину', category: 'Тумбы в ванную комнату' },
-      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCUWex-L3B8V6JTPpTDboN1beyvScpIxoQCa71eQ5bLxb0pnMOmI885urwHOuGn3SmG6hXnwhjKgD6zhf5pQX9HHzAsHuuSLeXzF_gPJGJS_KezxfocCarr3QFO8EO9AeV_FP78389w-MI9yOG3DS84cbKra4TZeJICGFpFJH38ut_fHbAE5IplSYkjPKhH-iryPWGE7jIyoXTHAEeN2zS_tZUaZH06zu4VOVYcOab70UOs_-nR0CtfZxcQTwc', caption: 'Индивидуальный стеллаж по эскизу заказчика', category: 'Другое' }
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBc6wmbPSYU_XpAf3TUWo6mavDyapfa4d7fkwC2B_PzzepYlIdorAr-cAxq7ZaX-mw6RmjSXbkwfF0bGjAWEhdcevo3j2SVewAScC7yA-hPsvrht1PsI8R7fSdRlZc_8jCMrPgLkBRhrL_pWptXGCvWzB7D0v2reuIV_SvWINbxcpnadSgH_rFO2SK_44R7TchaCgigChcu71mfufpHZtpYvPXosSjMM92NboMCDa_s0EnlEXcbCssUgLuEVtdE2vE', caption: 'Влагостойкая тумба под раковину', category: 'Тумбы в ванную комнату' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrA1t8UlLb3BBKnAmBS3V7erJponimVZ9h8BI8aGejT0mlVHyWb5FXGK6gAwhoFaXdXXJjEkz52ugVYVgw0KO-orlCljRferaW3745yUD9QyBG73CAdSO43pLsf_uLpoF9XN503AGuGh8BAN3-iJCVtnWiHgEms_iorrVsqiteOvnOMU9FbM0K5RCHVAj5ya2ADQdR0v2kP_xZkfH-iXvk2w5gTN5vkGVHhfyAvqeGcAv798iWdpadpzsJqzhzQ', caption: 'Индивидуальный стеллаж по эскизу заказчика', category: 'Другое' }
     ];
 
     let activeGalleryCategory = 'Все';
@@ -1387,11 +1397,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
     }
 
+    function toggleQuizDimensions(show) {
+      const wrap = document.getElementById('quiz-dimensions-wrap');
+      if (!wrap) return;
+      if (show) {
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+      } else {
+        wrap.classList.add('hidden');
+        wrap.classList.remove('flex');
+      }
+    }
+
     function openQuizModal() {
       const dialog = document.getElementById('modal-quiz');
       goToQuizStep(1);
       const doneEl = document.getElementById('quiz-done');
       if (doneEl) doneEl.classList.add('hidden');
+      const noRadio = document.querySelector('input[name="hasDimensions"][value="no"]');
+      if (noRadio) noRadio.checked = true;
+      toggleQuizDimensions(false);
       if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
     }
 
