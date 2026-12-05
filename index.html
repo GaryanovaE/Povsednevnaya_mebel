@@ -1,195 +1,976 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мебель на заказ — скоро</title>
-<style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html, body {
-    height: 100%;
-    background: #ffffff;
-    font-family: 'Georgia', 'Times New Roman', serif;
-    overflow: hidden;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: clamp(24px, 6vh, 60px) 20px 0;
-    position: relative;
-  }
-
-  /* ---------- Табличка (выпуклая) ---------- */
-  .sign {
-    position: relative;
-    z-index: 2;
-    max-width: min(640px, 88vw);
-    padding: clamp(26px, 4.5vw, 44px) clamp(30px, 6vw, 64px);
-    text-align: center;
-
-    /* Основной фон таблички — кремовый градиент */
-    background:
-      linear-gradient(145deg, #ffffff 0%, #f6efe2 40%, #e9dcc4 100%);
-
-    /* Скошенные края — эффект объёма */
-    border-radius: 18px;
-
-    /* Многослойные тени создают выпуклость */
-    box-shadow:
-      /* верхний светлый блик */
-      inset 0 2px 3px rgba(255, 255, 255, 0.95),
-      inset 0 -3px 6px rgba(120, 90, 40, 0.18),
-      /* внешняя объёмная тень */
-      0 10px 24px rgba(90, 70, 40, 0.18),
-      0 4px 8px rgba(90, 70, 40, 0.12),
-      /* тонкая золотистая окантовка */
-      0 0 0 1px rgba(180, 150, 95, 0.55),
-      0 0 0 2px rgba(255, 255, 255, 0.6);
-
-    transform: translateY(0);
-    transition: transform 0.45s ease, box-shadow 0.45s ease;
-  }
-
-  /* Внутренняя рамка (декор) */
-  .sign::before {
-    content: '';
-    position: absolute;
-    inset: 7px;
-    border: 1px solid rgba(170, 140, 80, 0.3);
-    border-radius: 12px;
-    pointer-events: none;
-  }
-
-  /* Блик сверху — усиливает выпуклость */
-  .sign::after {
-    content: '';
-    position: absolute;
-    top: 8px;
-    left: 12%;
-    width: 76%;
-    height: 26%;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    border-radius: 50%;
-    filter: blur(4px);
-    pointer-events: none;
-    opacity: 0.9;
-  }
-
-  .sign-text {
-    position: relative;
-    z-index: 1;
-    font-size: clamp(16px, 2.3vw, 22px);
-    line-height: 1.6;
-    color: #5a4524;
-    letter-spacing: 0.3px;
-    text-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.85),
-      0 -1px 0 rgba(160, 130, 80, 0.15);
-  }
-
-  .sign-text strong {
-    display: block;
-    font-size: clamp(20px, 3.2vw, 30px);
-    color: #3a2a10;
-    margin-bottom: clamp(10px, 1.8vw, 16px);
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.9),
-      0 -1px 0 rgba(150, 120, 70, 0.2);
-  }
-
-  /* ---------- Картинка мебели ---------- */
-  .furniture {
-    position: relative;
-    z-index: 1;
-    margin-top: auto;               /* прижимаем к низу */
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    width: 100%;
-    padding-bottom: 0;
-  }
-
-  .furniture img {
-    display: block;
-    width: auto;
-    height: clamp(220px, 46vh, 520px);
-    max-width: 92vw;
-    object-fit: contain;
-
-    /* лёгкая тень под комодом */
-    filter:
-      drop-shadow(0 18px 22px rgba(90, 70, 40, 0.18))
-      drop-shadow(0 6px 10px rgba(90, 70, 40, 0.10));
-
-    /* запрет перетаскивания */
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-
-  /* ---------- Адаптив ---------- */
-  @media (max-width: 640px) {
-    body {
-      padding-top: clamp(20px, 5vh, 40px);
+<!DOCTYPE html><html lang="ru" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мастерская Уюта — Мебель на заказ за 3–7 дней</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#FAF8F5',
+        'soft-sand': '#EFECE6',
+        'warm-oak': '#C89D7C',
+        'dark-charcoal': '#262422',
+        'sage-muted': '#8B9B8E',
+        'footer-charcoal': '#2E2B28',
+        'on-footer': '#FAF8F5',
+        'footer-muted': '#C8C6C4',
+        'success': '#3F6A4B',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#C89D7C',
+        'light-on-primary': '#262422',
+        'light-primary-container': '#F0DFD4',
+        'light-on-primary-container': '#382E27',
+        'light-secondary': '#6D5B4D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFECE6',
+        'light-on-secondary-container': '#262422',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#262422',
+        'light-surface': '#FAF8F5',
+        'light-on-surface': '#262422',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFECE6',
+        'light-surface-container-high': '#E6E1D9',
+        'light-on-surface-variant': '#50453D',
+        'light-outline': '#82756C',
+        'light-outline-variant': '#D4C3B9',
+        'light-inverse-surface': '#2E2B28',
+        'light-inverse-on-surface': '#FAF8F5',
+        'light-scrim': '#262422',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Ubuntu"', 'sans-serif'],
+        'headline': ['"Ubuntu"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&amp;family=Manrope:wght@400;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
-    .sign {
-      padding: clamp(22px, 5vw, 32px) clamp(24px, 6vw, 40px);
+    dialog::backdrop {
+      background-color: rgba(38, 36, 34, 0.55);
     }
-    .furniture img {
-      height: clamp(180px, 40vh, 340px);
-    }
-  }
-
-  @media (max-height: 620px) and (orientation: landscape) {
-    body {
-      padding-top: 16px;
-    }
-    .sign-text {
-      font-size: 14px;
-    }
-    .sign-text strong {
-      font-size: 18px;
-    }
-    .furniture img {
-      height: clamp(140px, 44vh, 260px);
-    }
-  }
-
-  @media (min-width: 1500px) {
-    .furniture img {
-      height: clamp(400px, 52vh, 620px);
-    }
-  }
-</style>
+  </style>
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-  <!-- Выпуклая табличка -->
-  <div class="sign">
-    <div class="sign-text">
-      <strong>Здесь будет мебель на заказ</strong>
-      Мы уже готовим для вас что-то уютное и красивое.<br>
-      Скоро увидимся!
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-4">
+        <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">carpenter</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">Мастерская Уюта</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Мебель на заказ</span>
+          </span>
+        </a>
+
+        <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6">
+          <a href="#catalog" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Каталог</a>
+          <a href="#works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Наши работы</a>
+          <a href="#delivery" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Доставка и оплата</a>
+          <a href="#reviews" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Отзывы</a>
+          <a href="#contacts" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Контакты</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <a href="#contacts" aria-label="Написать в мессенджер MAX" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">MAX</span>
+          </a>
+          <a href="tel:+74951234567" class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface tabular-nums hover:text-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">+7 (495) 123-45-67</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-3">
+        <nav aria-label="Мобильная навигация" class="flex flex-col gap-2">
+          <a href="#catalog" class="py-1.5 font-label text-label-lg text-light-on-surface">Каталог</a>
+          <a href="#works" class="py-1.5 font-label text-label-lg text-light-on-surface">Наши работы</a>
+          <a href="#delivery" class="py-1.5 font-label text-label-lg text-light-on-surface">Доставка и оплата</a>
+          <a href="#reviews" class="py-1.5 font-label text-label-lg text-light-on-surface">Отзывы</a>
+          <a href="#contacts" class="py-1.5 font-label text-label-lg text-light-on-surface">Контакты</a>
+          <a href="tel:+74951234567" class="py-1.5 font-label text-label-lg text-light-secondary tabular-nums">+7 (495) 123-45-67</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero Section (Compact on mobile so image + headline + both buttons fit in initial viewport) -->
+      <section id="hero" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg pt-gutter-md pb-section-sm lg:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-gutter-sm sm:gap-gutter-md">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Мебель на заказ за 3–7 дней напрямую из мастерской
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Столы, стулья, комоды, лестницы и зеркала из натурального дерева по вашим размерам — честная цена без наценок маркетплейсов.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-1">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuizModal()" class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openCalcModal(&#39;Консультация мастера&#39;)" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-lg">Заказать звонок</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container aspect-[16/10] lg:aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjtr7APiOZxQ8iH0YyDlZp0FdDOKB8-zU418Idhzf4IKjNwKN4YQ6YhfHAF9EltGcqEs-cNFzF-bW_xeKK3DZpyhX2b-NDYEKQ4RZaxVP1wKxskKa4g9ZO6g2Thurym4_TDsBQmPF8A1q2U5W6KYLjWNSRXCXowV8LyjQfdOHjLzDR4klYkE55SpCFOn-bZDgGNjDyrJgqbmVLIcXM_ZlOqwDRCb5GAHf1Kq5y1d7w88wQaboA1Q" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Product Categories (5 Cards) -->
+      <section id="catalog" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <div class="flex flex-col gap-2 mb-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Что мы делаем</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Выберите категорию, чтобы узнать ориентировочную цену под ваши размеры.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-gutter-md items-stretch">
+          <!-- Card 1: Столы -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJmxHdWK9vp6u9PdE1IZ_07HFizBcDR-4KH_HKE8WUlpjhZmhAK9J5GzOBw7Hy1LME8Ph7imV-Q3JH7qKrXWf5OjhfUp0dsgdL4yZ23Fn8nhu_oCLxKCuIeSc13SC_M4xuDD6Huu9k5ZFtPzlqvtOVoTP-NiDR03rktMbr36GKvr8alHj9F_pV_zoE0aeOoCzwxGmY2ErEySvY7LaE8VSeye0IPDCc7dgu65DdL0cdAixC-A" alt="Обеденный стол из массива дуба" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Столы</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 12 900 руб.</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Обеденные, письменные и журнальные столы из массива с износостойким покрытием.</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Столы&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2: Стулья -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEoNgqE2S-VqbRfzOAgbSrXCsXprl15DMMpI1HkxLEfIOzrYmE4ePJQsEBPTw2YIIWPKSBosKSkHKUMkSRjaTIq18HTxoKPWOlo1GpR1ArgYUmcbMym94Gd9csfSjI0V-zLuX3Y95C4uN13TNPeKJw3fgs6quNJXiBJhaDLMi9BKvkheIZfqpz9UwS40nKPhhXYum2Xfoe5mkhKda5DOLXP31CAhC6rp2PmFrJtO1Xjrsn" alt="Деревянные стулья с мягким сиденьем" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Стулья</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 4 500 руб.</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Удобные стулья и табуреты для кухни и гостиной в скандинавском стиле.</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Стулья&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3: Комоды -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGlllkQxTsdhi_NMDZ6ffN4lgOeAiY7C8dQDZbKM6L-b93WfJ4ewWE1b2Ul1MUg-jbiF-3b3jd6gyYbqi3ijTw8FdahTav3S6OJIEYkD22uCas6n2RaQ5Yy-V0E2LxkWN7X0E9dkg4m46DWL8pCV7eaCzDeFuL_SwnVxNwqGjE2mLafsWbxQcNr9D_Z0mevhbg4_j1qdD96ouUJxnjZigoBI2xAj85r-aRYW-6EHm0hKzt0i7m" alt="Деревянный комод в скандинавском стиле" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Комоды</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 18 500 руб.</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Вместительные комоды и тумбы с плавными направляющими под вашу планировку.</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Комоды&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4: Лестницы -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVgEwNbDf7OGOsKHGuAeq8TKzh-T99yBHQ8FfoNLBjf3coYTp0OGFV3OpwUyTYd4SPXn0J-2-TPDwZWONZTdItC35AtCiZzkfprprEwPaKQKBBkaoxcEr-iDOTlpkJYOhQprJrRpr8awU5chLtY5uYxsEGp2EhrUakHYeevjonslAKMGkbTD4LwY82Epmr7G-t3vqPw2G0fRyxBHM-_iTDsY0WohmdFMLDg9fmgUYHT6tPfQ" alt="Деревянная лестница из массива дуба" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Лестницы</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 35 000 руб.</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ступени, площадки и поручни из дуба и ясеня с точной подгонкой.</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Лестницы&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 5: Зеркала -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDW6wz284bcGxd32xB3I44dyp0o7z2hzgAtZ6SFBklxufPXJ2hmPnzyd-zpvc3mkhC8RcAdE2VrqKmTzjhNTbw8OPkQtZGDLxkP0sEhKyKUyPdTAtmGAz79zMBbPzA0lroSJkh_uTF3T4wcgo2u6CPCeMaCYYCf_2e0_qbPnxOWQ_fD_f0BwNmEcsAywYCYUrnE2eHHTMlgeUnMDrpNzi-SpZVR7mUdNUXnsV3Oqfzoci5XcA" alt="Настенное зеркало в раме из натурального дуба" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Зеркала</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 6 800 руб.</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Настенные и напольные зеркала в деревянной раме любого оттенка.</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Зеркала&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Our Works (10 square photos without captions: 2x5 on mobile, 5x2 on desktop) -->
+      <section id="works" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <div class="flex flex-col gap-2 mb-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Наши работы</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Реальные изделия в квартирах и домах наших заказчиков.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-sm sm:gap-gutter-md">
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6aeFlUsbE4B58I9NMi0ccbVKbbl1RJFv4xnFOUWCTx93J0or7KzkUnEb0_jRtSF2nup30z94IgLQx0dtGOEZO650a5ey1_nDfrpmTzNIBBJEn16eTLcu5KALQD7mlFFRTXv5vCXcK6CeEiL2Cnj85Q_V_nfz9fG66tXdasPynYJHB20XueRfY4XtB9rF01u7t6D54vijZp-G9td8O8MH2CIK_IuHTKoZdmvq071lu" alt="Выполненный заказ: обеденный стол со скамьёй" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6I329XAb1Of7cm9DzVo7cX14rVLyrSEdbePReY6NshxMDH9jOFKrGayLNfM8qFSEjZQoq8mB-MSXuGcBqsJmzWCANboqV65uHt5AkcoJvsdxkybsfHPc8gmdVZf57ib7P28xAVnx9iMYNQPG-1ETFDTqJc9THfL6Gojvsrgs0hJaudfG1SkK5OCAqmwQeol7VZxVYD-illxvUoos0eA8hO6yOi03pSbkCjdEyFlgX9A" alt="Выполненный заказ: письменный стол у окна" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdxEppCGeJf4Ro-2qPR0tNnOS_ZuELYJFPakGlGG8bF0CLipamkJnTTUy_MorchI2ckpn0T_P2-5xvG_qU1xmW30hcHlsToFJlmLOGsW-sHFh-NgDoGlpEkTvCveOHIoowGeqco01Fheu_rfUmZFCAI03qB8ChdCCWFOxf5v_i5f48Gnj6oFhB8EjCs7YTXpXemENBK0-VZzt08002qgSfLcdtG0DdboTRG6V6vaS36A" alt="Выполненный заказ: деревянный комод в спальне" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeb5n7z5_eLKKaT51K79nNkMtRrZAMgEeIASK86bJvZ61e98kRmEpMJNwPPNc2hlfKzNm7oslHxk57h-8YiEWoUjoLi3v-Qu0qaGCFyo0hcoTgOYg0gy-PQOrURgvVQTKdWTTRaGP9AsdzMPF2Xztz34ONwJqhGtfJPGwiffuSbSyqRjj_N8NH8ZsWhZmnPK9xm41kZoBijJxLrJ9m1n9RRwZbLSwdYF2C4edd60AlIQ" alt="Выполненный заказ: круглый стол со стульями" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCE7KOnQS-y6GGx-jensmyzL5ek2hWC_sgacsI71lQT1OAX-MVEfY8bTSFE2svQ5VJQm2cterpUpUD9tdnT_XP9ahNzHBLmTPQeUyOc1wsaratoK6g0h9_60_-cxV8LYSfwRzYDH1DbRVRsrWyHczI6KKGdOjupJ7L1lPOuH30wngHlUoAYsZ4qoCBcBZHIRlGPzQP76rShhmMylvbF7r_oW9wNN2T-N9_hH7Qb35Uu" alt="Выполненный заказ: дубовые ступени лестницы" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQ5GfNtGH2iH5ine3cEAwlq0dKZlO1K6ESZEpKf8ZX1gPLHLiU7EzsnaZIrRpC5aOIATHiR3CvFmfXfcaM2dbTBx5ml1iIZFCU-jeBpPbA9Bc-kQRGVoEoJfhdyku1JHCB77UkKScQg22OG2orO9nEYc32OZOCQ6FvPrTi4wn5NmD16naT2SQ-yS8u5b7XetWzkiF9wSxK_tLZW5Pvxtao0Zce2n-6phksYTjtTajW" alt="Выполненный заказ: напольное зеркало в раме" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHDN_OrToEjL6n4DGIOxAknD_qrA2AwlDKaRwkVUIg9PVcFEBDBe26f5reYoak2hVCkxCH5xIUBWaSstAZELAWMNCMq22FtZHvnJiPACbQmPBXCfzj4m3ovosgTdlgAEQSoV3BLSoIGUnfRwZaHCOOVFXNb84lFf1L4WLaKMUS4wI7HJkVIOb_eNr_OD3Gg_SsrQ7EIXKFFxaIC0tvJ0VUZRpIHAAYFNVSHjUvg5sB" alt="Выполненный заказ: тумба под телевизор" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6-Y54Si8eYNPPHLiOSTe3Hy-SQG42WvYruQWkZ9zaP54L1hD25Htl7QF4R_kOmPgY_CaEYjdxUpiFa7BlTdhG7aAlYgFRlL-oWakeoBRg8vXBFus6wSswa7ZUCDIM-pluOZZhO2edTiXRzQFsqZhlIMYFeWM7-dWtZzu4IeBN1ZDZiQoa8WDi0LmCVPFAhY6F4SGAZPAr7EX3lEFgfB7iReNfMmBcMdMz_nuGqsFCfQ" alt="Выполненный заказ: барный стол с табуретами" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfPrJ27srLx3_2J4SypjthOoEhSJ6dytHQfOglB_NXIRHgNtiNHQ1LkgXEmuhkSUT6nL4gRIMMZLifLT39G8GOHzkb3q177wam56xOyPzt29SGF1Vu96DHSJEtTImA0lfpIO5eHbVYQl8DIyCMFBbjJtpPky7R5xwafudL9FCoSu_cdjFxY6cEToGJCALI5IUYyTRpVsXspyd5WFVD1ywl9TKd1qOWeULSFv5QopyF" alt="Выполненный заказ: обувница-скамья в прихожей" class="w-full h-full object-cover">
+          </div>
+          <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_DGhghS1vhDYMdHOviZFBUISrvWx3mx69nYDJzNQ4zaRbzUZwJropzgEnSbbBDPCDPcBnKSqPlAFXlDlzgwZxAgkxfXRRtGNn1ZFrKxXD9jDbgyHeM1tSN_CD4BhLsP9eKTHaqhogrlHRADixEeV85u0QRFgjQBJpeqNh7D-JtIFLHNBfnmeCF3sp15XfnZi047c4YQUxPx9PNykDpW9UUcNjLCb_8e6qYrFbsUgc4A" alt="Выполненный заказ: овальный журнальный столик" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <div class="mt-gutter-lg flex justify-center">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openQuizModal()" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Смотреть все работы</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Why Trust Us (4 clean icon cards) -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-lg">Почему нам доверяют</h2>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-md items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
+            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Прямые цены</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Работаем напрямую из цеха — без комиссий маркетплейсов и салонов.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
+            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Срок 3–7 дней</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Не держим вас в ожидании месяцами: типовые заказы готовы за неделю.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
+            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">В наличии и под заказ</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Популярные модели можно забрать сразу или адаптировать под ваш размер.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
+            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Эко-материалы</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Используем сухой массив дерева и безопасные масла без запаха.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. How It Works, Payment & Delivery (Compact Combined Block) -->
+      <section id="delivery" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <div class="bg-light-surface-container border border-light-outline-variant rounded-xl p-5 sm:p-8 flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-md">Как мы работаем, оплата и доставка</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-md">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">edit_note</span>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Заявка</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Оставляете размеры или фото идеи.</span>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">calculate</span>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Простой расчёт</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Называем точную цену и срок за 15 минут.</span>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">verified</span>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Оплата после</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Вносите оплату после согласования эскиза.</span>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">local_shipping</span>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. Доставка</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Бережно привозим и собираем у вас дома.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex flex-col gap-2.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Удобная оплата</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+                  <span>QR-код</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">credit_card</span>
+                  <span>Банковская карта</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance</span>
+                  <span>Безналичный расчёт</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>
+                  <span>Наличные</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Доставка и самовывоз</h3>
+              <ul class="flex flex-col gap-1.5 font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Собственная доставка по Москве и Московской области</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Отправка по всей России транспортными компаниями</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Бесплатный самовывоз прямо из мастерской</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Client Reviews (Horizontal scroll on mobile, 3-col grid on desktop) -->
+      <section id="reviews" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <div class="flex flex-col gap-2 mb-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Отзывы заказчиков</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Честные впечатления тех, кто уже обставил дом нашей мебелью.</p>
+        </div>
+
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-gutter-md pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              «Заказывали обеденный стол 160×85 см из дуба. Мастер посоветовал удобную толщину столешницы, через 5 дней стол уже стоял у нас на кухне. Цена вышла заметно ниже, чем в мебельных центрах.»
+            </p>
+            <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Елена Соколова</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Москва</span>
+            </header>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              «Нужен был узкий комод в спальню ровно 92 см шириной — в обычных магазинах такого не найти. Сделали аккуратно, ящики ходят мягко, никакого запаха лака.»
+            </p>
+            <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Дмитрий Орлов</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Химки</span>
+            </header>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              «Брали четыре стула и зеркало в прихожую в одном оттенке светлого дуба. Всё привезли в обрешётке в Тулу за 4 дня, дерево очень приятное на ощупь.»
+            </p>
+            <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Анна Кириллова</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Тула</span>
+            </header>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. Individual Calculation Banner -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <div class="relative rounded-xl overflow-hidden border border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj3LvOJrgh8yo-ykwbZ89_0_6ZmWV65cCaYb8OXrFqDin6BOiFk0UZ91PRkjp525maL4V6RTOc1taIsACVMrqOn7VqZGa5N7GQriohM1EToFbNsVsh3xl1wb569hHZyQLvC9y1FEHi-VT7zdU81TZ14dmv1VDEEH7XS-7h-ce0tQqof9UJ2tzPvziWeT8EYSwIL8PJGj2tBvmjT0VNne2OoVNvnF-3ySyFaMZmVC4ZnbAncsLgynDI" alt="Столярная мастерская" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true">
+          <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
+          <div class="relative z-10 px-5 py-10 sm:px-10 sm:py-14 flex flex-col items-center text-center gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-footer text-balance max-w-2xl">
+              Расчет стоимости мебели по вашему заказу
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted max-w-xl">
+              Оставьте имя и телефон — мастер перезвонит, уточнит размеры и назовёт точную стоимость.
+            </p>
+            <form id="banner-calc-form" class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-3 mt-1">
+              <input type="text" name="name" required placeholder="Ваше имя" aria-label="Ваше имя" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
+              <button type="submit" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-5 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+              </button>
+            </form>
+            <p id="banner-calc-success" class="hidden font-label text-label-lg text-on-footer bg-success px-4 py-2 rounded-md">
+              Спасибо! Заявка принята — мастер свяжется с вами в ближайшее время.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FAQ (5 expandable questions) -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <div class="max-w-3xl mx-auto">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-lg">Частые вопросы</h2>
+
+          <!-- COMPONENT: accordion-group -->
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-3">
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4" open>
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Сколько времени занимает изготовление мебели?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-light-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Большинство заказов — столы, стулья, зеркала и комоды — мы изготавливаем за 3–7 рабочих дней. Сложные лестницы занимают до 10–14 дней.</p>
+              </div>
+            </details>
+
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Из каких пород дерева вы работаете?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-light-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Основу составляют камерно-сушеный дуб, ясень, бук и сосна, а также качественный мебельный щит. Поможем подобрать породу под ваш бюджет.</p>
+              </div>
+            </details>
+
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Можно ли заказать мебель по индивидуальным размерам или фото?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-light-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Да, это наш основной профиль. Пришлите размеры ниши или понравившееся фото — мы подготовим чертёж и подгоним габариты до миллиметра.</p>
+              </div>
+            </details>
+
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Какая гарантия на изделия?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-light-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мы даём официальную гарантию 24 месяца на конструкцию, склейку и фурнитуру. Все изделия покрываются влагостойким маслом или матовым лаком.</p>
+              </div>
+            </details>
+
+            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Как происходит оплата и доставка в другие города?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-light-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">По Москве и МО доставляем своим транспортом с оплатой по QR-коду, картой или наличными при получении. В регионы отправляем надёжно упакованный груз через ТК.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Workshop & Map (3 small workshop photos + interactive map placeholder) -->
+      <section id="contacts" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+        <div class="flex flex-col gap-2 mb-gutter-lg">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Наша мастерская</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Приезжайте посмотреть образцы дерева и убедиться в качестве обработки.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <div class="lg:col-span-6 grid grid-cols-3 gap-gutter-sm">
+            <div class="aspect-[4/3] lg:aspect-auto lg:h-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4nDeuLnsx2HcAuaUNHBQ16Qq0sy9QFHj3QqtBBR02SzjD8inpAd1eTSx6tATHOhf3I4i0ZLqMyIz7r3PMPYSW3ktzu5gfufpxTzDx_cIqRLEvp97dG2-j_3_OUIxJQ51hkqljK4XQ81byo4RwCL4eaqLGemYfCafJw7cL14Xs3kT2A7eE0K73RfygCF92808fLJIscvyABDKGKecGcU95sLgMa0EuVLL3FkoGzu-J6NKoN9M" alt="Мастер шлифует дубовую столешницу" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-[4/3] lg:aspect-auto lg:h-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRTN-YZy-uY7cratPaThMrCjRK2kZfBjG6vLhlOu1HSVO6HMY_bq3pEJpJC1cwzqbm3BazwpCuILmRtjhLqeYs-qgVtY4w4tbjPt8nlFgjRiHeBN37RA2s_LcIeHxTaBEmKVzhDRWT6XE5AB4lj0thi52ZV43PJ2bVYralsqDDOcgfaW_TilF6_-YhBPI8YGp8xOPPY8N9ijN2Tdei52HHWgb69EVOkqRkQHT-VM-P5t_iCjw" alt="Склад сухого массива дуба и ясеня" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-[4/3] lg:aspect-auto lg:h-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxDCcYuaaxz567CnXFWDnH2LEitg8icB5vKyT7NcSyBPNxJKx4DJG83tDf0uhPsu3e4O9Adl-ZeMl4xWw8ZYgQbnbxPnE01L8xSCcmhtEYiJ_hFseK_TrfkAmFOqjvPJ5rdoXVO_CW_pj6YrCq1HIuQrIh6FHYPdTuiMe97iU0BOS49MmSlwcOZk-P-66QyI-W_dHO4YL2uC3LGFGiSjAS3oloFZju4e8WWg-HqleS5XPo_A" alt="Готовая мебель перед отправкой заказчику" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-light-surface-container border border-light-outline-variant rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 min-h-[240px]">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Адрес производства и шоурума</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">г. Москва, ул. Производственная, д. 12, стр. 3</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ежедневно с 09:00 до 20:00 (по предварительному звонку)</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+              </span>
+            </div>
+
+            <div class="relative rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[24px] text-light-secondary" aria-hidden="true">map</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Интерактивная карта проезда</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">55.6478° N, 37.4102° E</span>
+                </div>
+              </div>
+              <button type="button" onclick="openCalcModal(&#39;Визит в мастерскую&#39;)" class="inline-flex items-center gap-1.5 bg-light-surface-container text-light-on-surface border border-light-outline-variant px-3.5 py-2 rounded-md font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer shrink-0">
+                <span>Построить маршрут</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="bg-footer-charcoal text-on-footer border-t border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-footer">Мастерская Уюта</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">Изготовление повседневной мебели из массива на заказ за 3–7 дней.</p>
+          </div>
+
+          <nav aria-label="Навигация в подвале" class="flex flex-col gap-2">
+            <a href="#catalog" class="font-body text-body-md text-footer-muted hover:text-on-footer">Каталог</a>
+            <a href="#works" class="font-body text-body-md text-footer-muted hover:text-on-footer">Наши работы</a>
+            <a href="#delivery" class="font-body text-body-md text-footer-muted hover:text-on-footer">Доставка и оплата</a>
+            <a href="#reviews" class="font-body text-body-md text-footer-muted hover:text-on-footer">Отзывы</a>
+          </nav>
+
+          <div class="flex flex-col gap-2">
+            <a href="tel:+74951234567" class="font-label text-label-lg text-on-footer tabular-nums">+7 (495) 123-45-67</a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">г. Москва, ул. Производственная, д. 12, стр. 3</p>
+          </div>
+
+          <div class="flex flex-col items-start gap-3">
+            <a href="#contacts" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+              <span>Написать в MAX</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted">© 2026 Мастерская Уюта. Все права защищены.</span>
+          <a href="#privacy" onclick="event.preventDefault()" class="font-label text-label-sm text-footer-muted underline hover:text-on-footer">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal 1: Quick Category Calculation (hidden by default) -->
+  <dialog id="modal-calc" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-calc-title" class="w-[calc(100%-24px)] max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 text-light-on-surface shadow-xl m-auto">
+    <header class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+      <h2 id="modal-calc-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+        Расчет стоимости: <span id="modal-calc-category">Столы</span>
+      </h2>
+      <button type="button" onclick="closeModal(&#39;modal-calc&#39;)" aria-label="Закрыть окно" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="modal-calc-form" class="py-4 flex flex-col gap-3">
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Ваше имя</span>
+        <input type="text" required placeholder="Например, Алексей" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Телефон</span>
+        <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary tabular-nums">
+      </label>
+
+      <fieldset class="flex flex-col gap-1.5">
+        <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mb-1">Как удобнее связаться?</legend>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+            <input type="radio" name="contactMethod" value="call" checked class="text-light-secondary focus:ring-light-secondary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Позвонить</span>
+          </label>
+          <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
+            <input type="radio" name="contactMethod" value="sms" class="text-light-secondary focus:ring-light-secondary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Написать в мессенджер/СМС</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="flex items-start gap-2 cursor-pointer pt-1">
+        <input type="checkbox" required checked class="mt-0.5 rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Соглашаюсь с политикой конфиденциальности и обработкой данных</span>
+      </label>
+
+      <button type="submit" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-5 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer mt-1">
+        <span data-design-text-token="label-lg">Отправить заявку</span>
+      </button>
+    </form>
+
+    <div id="modal-calc-done" class="hidden py-6 text-center flex flex-col items-center gap-3">
+      <span class="material-symbols-outlined text-[36px] text-success" aria-hidden="true">check_circle</span>
+      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Заявка отправлена!</p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мастер свяжется с вами выбранным способом в течение 15 минут.</p>
+      <button type="button" onclick="closeModal(&#39;modal-calc&#39;)" class="bg-light-primary text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Готово</button>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Картинка комода -->
-  <div class="furniture">
-    <img src="furniture.png" alt="Мебель на заказ — скоро">
-  </div>
+  <!-- Modal 2: 4-Step Quiz Modal (hidden by default) -->
+  <dialog id="modal-quiz" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-quiz-title" class="w-[calc(100%-24px)] max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 text-light-on-surface shadow-xl m-auto">
+    <header class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+      <div class="flex items-center gap-2.5">
+        <span id="quiz-step-counter" data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums">1/4</span>
+        <h2 id="modal-quiz-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Подбор и расчёт мебели</h2>
+      </div>
+      <button type="button" onclick="closeModal(&#39;modal-quiz&#39;)" aria-label="Закрыть квиз" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
 
-</body>
-</html>
+    <div class="py-4">
+      <!-- Step 1: 5 selectable category cards with images and checkboxes -->
+      <div id="quiz-step-1" class="flex flex-col gap-3">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Выберите одну или несколько категорий:</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
+            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJmxHdWK9vp6u9PdE1IZ_07HFizBcDR-4KH_HKE8WUlpjhZmhAK9J5GzOBw7Hy1LME8Ph7imV-Q3JH7qKrXWf5OjhfUp0dsgdL4yZ23Fn8nhu_oCLxKCuIeSc13SC_M4xuDD6Huu9k5ZFtPzlqvtOVoTP-NiDR03rktMbr36GKvr8alHj9F_pV_zoE0aeOoCzwxGmY2ErEySvY7LaE8VSeye0IPDCc7dgu65DdL0cdAixC-A" alt="Столы" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Столы</span>
+              <input type="checkbox" name="quizCat" value="Столы" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+            </div>
+          </label>
+
+          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
+            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEoNgqE2S-VqbRfzOAgbSrXCsXprl15DMMpI1HkxLEfIOzrYmE4ePJQsEBPTw2YIIWPKSBosKSkHKUMkSRjaTIq18HTxoKPWOlo1GpR1ArgYUmcbMym94Gd9csfSjI0V-zLuX3Y95C4uN13TNPeKJw3fgs6quNJXiBJhaDLMi9BKvkheIZfqpz9UwS40nKPhhXYum2Xfoe5mkhKda5DOLXP31CAhC6rp2PmFrJtO1Xjrsn" alt="Стулья" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Стулья</span>
+              <input type="checkbox" name="quizCat" value="Стулья" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+            </div>
+          </label>
+
+          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
+            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGlllkQxTsdhi_NMDZ6ffN4lgOeAiY7C8dQDZbKM6L-b93WfJ4ewWE1b2Ul1MUg-jbiF-3b3jd6gyYbqi3ijTw8FdahTav3S6OJIEYkD22uCas6n2RaQ5Yy-V0E2LxkWN7X0E9dkg4m46DWL8pCV7eaCzDeFuL_SwnVxNwqGjE2mLafsWbxQcNr9D_Z0mevhbg4_j1qdD96ouUJxnjZigoBI2xAj85r-aRYW-6EHm0hKzt0i7m" alt="Комоды" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Комоды</span>
+              <input type="checkbox" name="quizCat" value="Комоды" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+            </div>
+          </label>
+
+          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
+            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVgEwNbDf7OGOsKHGuAeq8TKzh-T99yBHQ8FfoNLBjf3coYTp0OGFV3OpwUyTYd4SPXn0J-2-TPDwZWONZTdItC35AtCiZzkfprprEwPaKQKBBkaoxcEr-iDOTlpkJYOhQprJrRpr8awU5chLtY5uYxsEGp2EhrUakHYeevjonslAKMGkbTD4LwY82Epmr7G-t3vqPw2G0fRyxBHM-_iTDsY0WohmdFMLDg9fmgUYHT6tPfQ" alt="Лестницы" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Лестницы</span>
+              <input type="checkbox" name="quizCat" value="Лестницы" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+            </div>
+          </label>
+
+          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
+            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDW6wz284bcGxd32xB3I44dyp0o7z2hzgAtZ6SFBklxufPXJ2hmPnzyd-zpvc3mkhC8RcAdE2VrqKmTzjhNTbw8OPkQtZGDLxkP0sEhKyKUyPdTAtmGAz79zMBbPzA0lroSJkh_uTF3T4wcgo2u6CPCeMaCYYCf_2e0_qbPnxOWQ_fD_f0BwNmEcsAywYCYUrnE2eHHTMlgeUnMDrpNzi-SpZVR7mUdNUXnsV3Oqfzoci5XcA" alt="Зеркала" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Зеркала</span>
+              <input type="checkbox" name="quizCat" value="Зеркала" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+            </div>
+          </label>
+        </div>
+
+        <button type="button" onclick="goToQuizStep(2)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-5 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer mt-1">
+          <span data-design-text-token="label-lg">Далее</span>
+        </button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="quiz-step-2" class="hidden flex-col gap-3">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Укажите примерные размеры (если уже знаете):</p>
+        <input type="text" placeholder="Например: стол 150×80 см, высота 75 см" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface">
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="goToQuizStep(1)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
+          <button type="button" onclick="goToQuizStep(3)" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Далее</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="quiz-step-3" class="hidden flex-col gap-3">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Какой материал и оттенок предпочтительнее?</p>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
+            <input type="radio" name="wood" value="Дуб" checked class="text-light-secondary">
+            <span class="font-label text-label-sm">Светлый дуб</span>
+          </label>
+          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
+            <input type="radio" name="wood" value="Ясень" class="text-light-secondary">
+            <span class="font-label text-label-sm">Тёплый ясень</span>
+          </label>
+          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
+            <input type="radio" name="wood" value="Сосна" class="text-light-secondary">
+            <span class="font-label text-label-sm">Сосна (эконом)</span>
+          </label>
+          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container">
+            <input type="radio" name="wood" value="Совет" class="text-light-secondary">
+            <span class="font-label text-label-sm">Нужен совет</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="goToQuizStep(2)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
+          <button type="button" onclick="goToQuizStep(4)" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Далее</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <form id="quiz-step-4" class="hidden flex-col gap-3">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Куда отправить расчёт и сроки?</p>
+        <input type="text" required placeholder="Ваше имя" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface">
+        <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface tabular-nums">
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="goToQuizStep(3)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
+          <button type="submit" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Получить расчёт</button>
+        </div>
+      </form>
+
+      <div id="quiz-done" class="hidden py-4 text-center flex flex-col items-center gap-3">
+        <span class="material-symbols-outlined text-[36px] text-success" aria-hidden="true">check_circle</span>
+        <p class="font-title text-title-md text-light-on-surface">Спасибо! Расчёт уже в работе.</p>
+        <button type="button" onclick="closeModal(&#39;modal-quiz&#39;)" class="bg-light-primary text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Закрыть</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function openCalcModal(categoryName) {
+      const dialog = document.getElementById('modal-calc');
+      const catEl = document.getElementById('modal-calc-category');
+      const formEl = document.getElementById('modal-calc-form');
+      const doneEl = document.getElementById('modal-calc-done');
+      if (catEl) catEl.textContent = categoryName || 'Мебель';
+      if (formEl) formEl.classList.remove('hidden');
+      if (doneEl) doneEl.classList.add('hidden');
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+    }
+
+    function openQuizModal() {
+      const dialog = document.getElementById('modal-quiz');
+      goToQuizStep(1);
+      const doneEl = document.getElementById('quiz-done');
+      if (doneEl) doneEl.classList.add('hidden');
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+    }
+
+    function closeModal(id) {
+      const dialog = document.getElementById(id);
+      if (dialog && typeof dialog.close === 'function') dialog.close();
+    }
+
+    function goToQuizStep(step) {
+      const counter = document.getElementById('quiz-step-counter');
+      if (counter) counter.textContent = step + '/4';
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('quiz-step-' + i);
+        if (!el) continue;
+        if (i === step) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      }
+    }
+
+    const bannerForm = document.getElementById('banner-calc-form');
+    if (bannerForm) {
+      bannerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        bannerForm.classList.add('hidden');
+        document.getElementById('banner-calc-success')?.classList.remove('hidden');
+      });
+    }
+
+    const calcForm = document.getElementById('modal-calc-form');
+    if (calcForm) {
+      calcForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        calcForm.classList.add('hidden');
+        document.getElementById('modal-calc-done')?.classList.remove('hidden');
+      });
+    }
+
+    const quizForm = document.getElementById('quiz-step-4');
+    if (quizForm) {
+      quizForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        quizForm.classList.add('hidden');
+        document.getElementById('quiz-done')?.classList.remove('hidden');
+      });
+    }
+  </script>
+
+
+</body></html>
