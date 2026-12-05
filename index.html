@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="ru" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мастерская Уюта — Мебель на заказ за 3–7 дней</title>
+  <title>Повседневная мебель — Мебель на заказ за 3–7 дней</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config" data-stitch-original-src="5f0410ab8d2f7f9f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
@@ -119,6 +119,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       direction: ltr;
       vertical-align: middle;
     }
+    section[id], h1, h2 {
+      scroll-margin-top: 80px;
+    }
     dialog::backdrop {
       background-color: rgba(38, 36, 34, 0.55);
     }
@@ -135,12 +138,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">carpenter</span>
           </span>
           <span class="flex flex-col">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">Мастерская Уюта</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">Повседневная мебель</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Мебель на заказ</span>
           </span>
         </a>
 
-        <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6">
+        <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6 xl:gap-8">
           <a href="#catalog" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Каталог</a>
           <a href="#works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Наши работы</a>
           <a href="#delivery" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Доставка и оплата</a>
@@ -149,13 +152,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </nav>
 
         <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <a href="#contacts" aria-label="Написать в мессенджер MAX" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm">MAX</span>
+          <a href="max://chat?phone=79063566117" aria-label="Написать в мессенджер MAX" class="inline-flex items-center shrink-0">
+            <img src="Max full dark.png" alt="MAX" class="h-7 w-auto object-contain">
           </a>
-          <a href="tel:+74951234567" class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface tabular-nums hover:text-light-secondary transition-colors duration-state-change">
+          <a href="tel:+79063566117" class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface tabular-nums hover:text-light-secondary transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
-            <span data-design-text-token="label-lg">+7 (495) 123-45-67</span>
+            <span data-design-text-token="label-lg">+7 906 356-61-17</span>
           </a>
           <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
@@ -171,64 +173,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#delivery" class="py-1.5 font-label text-label-lg text-light-on-surface">Доставка и оплата</a>
           <a href="#reviews" class="py-1.5 font-label text-label-lg text-light-on-surface">Отзывы</a>
           <a href="#contacts" class="py-1.5 font-label text-label-lg text-light-on-surface">Контакты</a>
-          <a href="tel:+74951234567" class="py-1.5 font-label text-label-lg text-light-secondary tabular-nums">+7 (495) 123-45-67</a>
+          <a href="tel:+79063566117" class="py-1.5 font-label text-label-lg text-light-secondary tabular-nums">+7 906 356-61-17</a>
         </nav>
       </div>
     </header>
 
     <main class="flex-1">
 
-      <!-- 2. Hero Section (Compact on mobile so image + headline + both buttons fit in initial viewport) -->
-      <section id="hero" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg pt-gutter-md pb-section-sm lg:py-section-lg">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center">
-          <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-gutter-sm sm:gap-gutter-md">
-            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Мебель на заказ за 3–7 дней напрямую из мастерской
-            </h1>
-            <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-              Столы, стулья, комоды, лестницы и зеркала из натурального дерева по вашим размерам — честная цена без наценок маркетплейсов.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-1">
-              <!-- COMPONENT: button-primary -->
-              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuizModal()" class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
-                <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-              </button>
+      <!-- 2. Hero Section (Full-width with blurred darkened background & centered overlaid content) -->
+      <section id="hero" class="relative w-full overflow-hidden min-h-[440px] lg:min-h-[540px] flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyKyRuG0A5c14RG37Y6AnnvKErP7BU1GfG90zPdhEgWOcs4SmsYRjAnSN_99n65ki1D7OZzBYWuhT_xYNuy0so53isX2rh3WRS7eopZ4AaO-pT-VKxytg0ffNEK_SzcolNx_kbz-AQcAzwaf5RK1szbBind-_cIqHOKNhwAYfN8u46vdOsTPypSZIqkYC8iFs7PRdI5tx6D-XZ-U7twk7rwcX88vLsUkJ3BxM4vPB01wmmY8KPSw" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="14c881db60e1ce80===../../images/hero_interior.jpg">
+        <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
+        <div class="relative z-10 w-full max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg flex flex-col items-center text-center gap-gutter-md">
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-footer text-balance max-w-3xl">
+            Мебель на заказ за 3–7 дней напрямую из мастерской
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-on-footer text-pretty max-w-2xl">
+            Столы, стулья, комоды, лестницы и зеркала из натурального дерева по вашим размерам — честная цена без наценок маркетплейсов
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 w-full sm:w-auto">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuizModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+            </button>
 
-              <!-- COMPONENT: button-secondary -->
-              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openCalcModal(&#39;Консультация мастера&#39;)" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
-                <span data-design-text-token="label-lg">Заказать звонок</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 order-1 lg:order-2">
-            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container aspect-[16/10] lg:aspect-[4/3]">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjtr7APiOZxQ8iH0YyDlZp0FdDOKB8-zU418Idhzf4IKjNwKN4YQ6YhfHAF9EltGcqEs-cNFzF-bW_xeKK3DZpyhX2b-NDYEKQ4RZaxVP1wKxskKa4g9ZO6g2Thurym4_TDsBQmPF8A1q2U5W6KYLjWNSRXCXowV8LyjQfdOHjLzDR4klYkE55SpCFOn-bZDgGNjDyrJgqbmVLIcXM_ZlOqwDRCb5GAHf1Kq5y1d7w88wQaboA1Q" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="w-full h-full object-cover">
-            </div>
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openCalcModal(&#39;Консультация мастера&#39;)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Заказать звонок</span>
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- 3. Product Categories (5 Cards) -->
+      <!-- 3. Product Categories (10 Cards: 3x3 + 1 centered on desktop, 1 column on mobile) -->
       <section id="catalog" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <div class="flex flex-col gap-2 mb-gutter-lg">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Что мы делаем</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Выберите категорию, чтобы узнать ориентировочную цену под ваши размеры.</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-3xl">Выберите нужную группу изделий, чтобы узнать ориентировочную стоимость под ваши размеры — также принимаем заказы и на другие виды мебели по вашим эскизам</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-gutter-md items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
           <!-- Card 1: Столы -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJmxHdWK9vp6u9PdE1IZ_07HFizBcDR-4KH_HKE8WUlpjhZmhAK9J5GzOBw7Hy1LME8Ph7imV-Q3JH7qKrXWf5OjhfUp0dsgdL4yZ23Fn8nhu_oCLxKCuIeSc13SC_M4xuDD6Huu9k5ZFtPzlqvtOVoTP-NiDR03rktMbr36GKvr8alHj9F_pV_zoE0aeOoCzwxGmY2ErEySvY7LaE8VSeye0IPDCc7dgu65DdL0cdAixC-A" alt="Обеденный стол из массива дуба" class="w-full h-full object-cover">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQUx0I_HnXfRNv0I-LhqaEBaJHuM7ykFniwdL8ideiWnIz01Kb643Tv_iK236IZEgL-dRaOuv4ev62H_YD2MnfmOXKz75tGmtdw1OLaY7MlocnvVyYYiw5KZbJE5H9w4-o8VdPG2rchLDtp9Jytzs97_z8DPRMmtsjpPXev8Me2t_ibFZ0fv764ZSSxI_o458nyAfEuPh5dlwH7i2jhEEZ_1ryUa7CS4mrGI7eGDB5rFzzTapZ6A8JkQgG1dtO" alt="Стол из массива дуба на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="10638d4aadbdb16e===../../images/studio_cat_01_tables.jpg">
             </div>
-            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Столы</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 12 900 руб.</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 12 900 руб</span>
                 </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Обеденные, письменные и журнальные столы из массива с износостойким покрытием.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Обеденные, письменные и журнальные столы из массива с износостойким покрытием</p>
               </div>
               <footer>
                 <button type="button" onclick="openCalcModal(&#39;Столы&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
@@ -240,16 +236,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Card 2: Стулья -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEoNgqE2S-VqbRfzOAgbSrXCsXprl15DMMpI1HkxLEfIOzrYmE4ePJQsEBPTw2YIIWPKSBosKSkHKUMkSRjaTIq18HTxoKPWOlo1GpR1ArgYUmcbMym94Gd9csfSjI0V-zLuX3Y95C4uN13TNPeKJw3fgs6quNJXiBJhaDLMi9BKvkheIZfqpz9UwS40nKPhhXYum2Xfoe5mkhKda5DOLXP31CAhC6rp2PmFrJtO1Xjrsn" alt="Деревянные стулья с мягким сиденьем" class="w-full h-full object-cover">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbmk_I_urcq-pyp2YGWjcz5_Ac-QBbdLf5wTk1jYVi3HirrW0eXfFpMCwEm1l5JYH5fD0p14tVVZCpievo12tiQ3XoKFvWL6-TKchh3bFlYJZ5aDUx9rtvirvIMPEKCw4j3BurAUZMTdu3tC12Y3OrG4OEDh5AMSw7xuUNf19MiWkcC_F5JBgwDhcvdHkRV8JocRpuUO74AU_zzGzfMiTMSOCgexQV_M2xYr-dY-JNiwEcfsY2z202mIfr1M_M" alt="Деревянный стул на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="45340d74781c1de4===../../images/studio_cat_02_chairs.jpg">
             </div>
-            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Стулья</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 4 500 руб.</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 4 500 руб</span>
                 </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Удобные стулья и табуреты для кухни и гостиной в скандинавском стиле.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Удобные стулья и табуреты для кухни и гостиной в скандинавском стиле</p>
               </div>
               <footer>
                 <button type="button" onclick="openCalcModal(&#39;Стулья&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
@@ -261,16 +257,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Card 3: Комоды -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGlllkQxTsdhi_NMDZ6ffN4lgOeAiY7C8dQDZbKM6L-b93WfJ4ewWE1b2Ul1MUg-jbiF-3b3jd6gyYbqi3ijTw8FdahTav3S6OJIEYkD22uCas6n2RaQ5Yy-V0E2LxkWN7X0E9dkg4m46DWL8pCV7eaCzDeFuL_SwnVxNwqGjE2mLafsWbxQcNr9D_Z0mevhbg4_j1qdD96ouUJxnjZigoBI2xAj85r-aRYW-6EHm0hKzt0i7m" alt="Деревянный комод в скандинавском стиле" class="w-full h-full object-cover">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRf6KeMRNOS9YyAGe05zGsJmxRgewF_R8UM6YrhwTAcU7h6a8Zcm5xcU9O0K-BEBC4IaRglA-bdnP432cDH6UyhfpvYG6VfVQMzFlffis6fQCfu5KBcyalRzYtlD7OvcXrI6huf2yu8bX9u-zhej63l1dWCuX0UyWLx_bRwCglyOz6tYkQ7AyVUGWDOGkuf6ilkQSlpCDLgRPFVHFJ8k1pogHQX0goH4m_Ft7iBSR4hFHS0TJJ142yO_86Wiu4V4A" alt="Деревянный комод на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="102125caace5fb66===../../images/studio_cat_03_dressers.jpg">
             </div>
-            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Комоды</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 18 500 руб.</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 18 500 руб</span>
                 </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Вместительные комоды и тумбы с плавными направляющими под вашу планировку.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Вместительные комоды и тумбы с плавными направляющими под вашу планировку</p>
               </div>
               <footer>
                 <button type="button" onclick="openCalcModal(&#39;Комоды&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
@@ -280,21 +276,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </article>
 
-          <!-- Card 4: Лестницы -->
+          <!-- Card 4: Приставные лестницы -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVgEwNbDf7OGOsKHGuAeq8TKzh-T99yBHQ8FfoNLBjf3coYTp0OGFV3OpwUyTYd4SPXn0J-2-TPDwZWONZTdItC35AtCiZzkfprprEwPaKQKBBkaoxcEr-iDOTlpkJYOhQprJrRpr8awU5chLtY5uYxsEGp2EhrUakHYeevjonslAKMGkbTD4LwY82Epmr7G-t3vqPw2G0fRyxBHM-_iTDsY0WohmdFMLDg9fmgUYHT6tPfQ" alt="Деревянная лестница из массива дуба" class="w-full h-full object-cover">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6hAVYt6f8pQ279GgUt6XMysbvcHvG3oP1toIg4-dtsmXqnO1gyniYVUV7QjZ1l5xWwhdtujsPqaEuuW-oQoUbnGobh4fMeVaPkL0CUdQbYoBiB0NyI3jPbe1aGLGS4U4F1J9V3OU4Smr4Jc-63iuh0SE_YRHDilLl_sdh2m0_HJhcn4tX_dSvTYrY8hEymZdWh8dDt4aBMCm2J4ma_WHtrw6CL2F19N2GBmNi6wR35ndUZ3g9W9PVKA05dfICkw" alt="Приставная деревянная лестница на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="96497049551de45f===../../images/studio_cat_04_ladders.jpg">
             </div>
-            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Лестницы</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 35 000 руб.</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Приставные лестницы</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 8 900 руб</span>
                 </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ступени, площадки и поручни из дуба и ясеня с точной подгонкой.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Устойчивые приставные деревянные лестницы для дома, библиотеки и гардеробной</p>
               </div>
               <footer>
-                <button type="button" onclick="openCalcModal(&#39;Лестницы&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                <button type="button" onclick="openCalcModal(&#39;Приставные лестницы&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
                   <span data-design-text-token="label-lg">Рассчитать стоимость</span>
                 </button>
               </footer>
@@ -303,19 +299,124 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Card 5: Зеркала -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDW6wz284bcGxd32xB3I44dyp0o7z2hzgAtZ6SFBklxufPXJ2hmPnzyd-zpvc3mkhC8RcAdE2VrqKmTzjhNTbw8OPkQtZGDLxkP0sEhKyKUyPdTAtmGAz79zMBbPzA0lroSJkh_uTF3T4wcgo2u6CPCeMaCYYCf_2e0_qbPnxOWQ_fD_f0BwNmEcsAywYCYUrnE2eHHTMlgeUnMDrpNzi-SpZVR7mUdNUXnsV3Oqfzoci5XcA" alt="Настенное зеркало в раме из натурального дуба" class="w-full h-full object-cover">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDl9id08E4OssIFDb5xj1KxPBlMM3ljnDQB3HaAZAis1MKi0Dt0WVtgVMqtxGgSAvJCj7Lk9ycUEo_SiVHjjT6G9AK5k_NaNh9e8QjsShXUKC6AU9-eOslK4s2zwqB9XEpQKIs-SdsWwRln7dUb7s3kZacgaSUBtjmygJwg-JEIyrBW6yvqNayKel8YAy9QYwv_jMiFUc_pJNTICnIlVHZt2rUmAxxeRz4vH4BxxhYXFc1Vl1n6iVN_eBBaMm_kQ" alt="Зеркало в деревянной раме на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="d397d06710cf9d12===../../images/studio_cat_05_mirrors.jpg">
             </div>
-            <div class="p-4 lg:p-5 flex flex-col flex-1 justify-between gap-4">
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
               <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Зеркала</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 6 800 руб.</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 6 800 руб</span>
                 </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Настенные и напольные зеркала в деревянной раме любого оттенка.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Настенные и напольные зеркала в деревянной раме любого оттенка</p>
               </div>
               <footer>
                 <button type="button" onclick="openCalcModal(&#39;Зеркала&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 6: Тумбы ТВ -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD36IjqaF54mEQZmifAj7HIzsCaoC-iVcxYFoDecEP4dKwp6J5Km3wFapYixmLETY7KXD0YxQ6PnhBI6GSkyzekfMuU6njBaaP_st6ilKzimE0-9nD4Q9Hta-6fYq2dzEYJNXEKXvGf3ReOSoyynnlRC-TMH0t70PFXzLBjHbZhKOryDjh-YJnFi6sFA8gAz4ymoW5hbcdOc5pAJIkuzXfCYlR9pVtARSkTz02VV8fib-gL-ibItL4TAA" alt="Тумба ТВ из массива на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="a3cb9c5293f2d546===../../images/studio_cat_06_tv.jpg">
+            </div>
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Тумбы ТВ</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 14 500 руб</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Лаконичные напольные и подвесные тумбы под телевизор с продуманным хранением проводов и техники</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Тумбы ТВ&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 7: Прихожие -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1XWjSvXku_MXRdCT-miyNDamNDirmrq4u-YV4rHCvbuF70QfB53f_Sx-AtrX-u1oE8G4qzjRBIokXHvgVxwGYWYqzLL_yviUUXfiJkYwSoujRagnfmNsthWU1PE96TCAh7RvQielXKMA1MKBd1V1mPFGkQVOVj0M-0cfR9KC_56BCin0_ddmdxAxKFadUohnISS6X-7HRnok3aMYORkvoorRDQtvDN6wk8bVKfXArC2JbUsymOpoV4qgDTDbrKA" alt="Мебель для прихожей на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="60cba69e54901346===../../images/studio_cat_07_hallway.jpg">
+            </div>
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Прихожие</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 19 900 руб</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Функциональные вешалки, обувницы и системы хранения для компактных и просторных прихожих</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Прихожие&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 8: Гардеробные -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCs-0jbNooIiZC1YkifCy-nB8-VHdzlxCfyRfCCE-zvLMiBJbcb_iPYo-RKZrUnWFjErFW6vefsPGuCAjLcX1R5TbBU8wj9--zFb7Y-U8BOyLMPl2w57lgqRnweRc0fkf4RMBpRp-yLzDYTogeqtoXqXuMsfBdKk04uwUqpiHxXZ35pDobrYoSjH1UvWDaNxwe45d28qM0u_0xFx7gdcsXAhsbgLL1Qnn0Q8cZK8IKicrUmP8ciRHQAfBno2p8g7Q" alt="Деревянная гардеробная система на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="df7dcb26c53fdbb0===../../images/studio_cat_08_wardrobe.jpg">
+            </div>
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Гардеробные</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 24 000 руб</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Открытые и закрытые гардеробные системы с удобными полками, штангами и ящиками под ваши габариты</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Гардеробные&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 9: Тумбы в ванную комнату -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9YYmOWzE6EqPPujAAWV8x_oev6H41iBZTjO06xgayz8pqMIT-8UBnSy-m4rW5YeA-voVce3F6wJC__AB45fua-n630jmhXUYW2MvPLOg21e9bX4GaqfhdIWXRRkkiACnp4UOwR16Z8P0reSw1UtlxosoTmcVM58rYB0CGRoMnoLk0CPgqM6b88RmzCZ-Ver0V1AQvWhrsG3Ryx97cQh0fpzsu2puq2i_RywLRbRaqr3Ys_vwaEXpSCesOETYzVvA" alt="Тумба в ванную комнату из защищённого дерева на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="7d919689dc2c2834===../../images/studio_cat_09_bathroom.jpg">
+            </div>
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Тумбы в ванную комнату</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 11 500 руб</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Влагостойкие тумбы под раковину и пеналы из защищённого дерева для ванной комнаты</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Тумбы в ванную комнату&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 10: Другое (centered in 4th row on desktop) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-start-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUWex-L3B8V6JTPpTDboN1beyvScpIxoQCa71eQ5bLxb0pnMOmI885urwHOuGn3SmG6hXnwhjKgD6zhf5pQX9HHzAsHuuSLeXzF_gPJGJS_KezxfocCarr3QFO8EO9AeV_FP78389w-MI9yOG3DS84cbKra4TZeJICGFpFJH38ut_fHbAE5IplSYkjPKhH-iryPWGE7jIyoXTHAEeN2zS_tZUaZH06zu4VOVYcOab70UOs_-nR0CtfZxcQTwc" alt="Индивидуальные проекты и образцы дерева на светлом фоне" class="w-full h-full object-cover" data-stitch-original-src="bdbbeed6064b362a===../../images/studio_cat_10_custom.jpg">
+            </div>
+            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Другое</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full shrink-0">Индивидуально</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Изготовим нестандартную мебель по вашим эскизам, фото или размерам — подберём материалы и конструкцию под ваш бюджет и задачи</p>
+              </div>
+              <footer>
+                <button type="button" onclick="openCalcModal(&#39;Другое&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
                   <span data-design-text-token="label-lg">Рассчитать стоимость</span>
                 </button>
               </footer>
@@ -328,39 +429,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="works" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <div class="flex flex-col gap-2 mb-gutter-lg">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Наши работы</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Реальные изделия в квартирах и домах наших заказчиков.</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Реальные изделия в квартирах и домах наших заказчиков</p>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-sm sm:gap-gutter-md">
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6aeFlUsbE4B58I9NMi0ccbVKbbl1RJFv4xnFOUWCTx93J0or7KzkUnEb0_jRtSF2nup30z94IgLQx0dtGOEZO650a5ey1_nDfrpmTzNIBBJEn16eTLcu5KALQD7mlFFRTXv5vCXcK6CeEiL2Cnj85Q_V_nfz9fG66tXdasPynYJHB20XueRfY4XtB9rF01u7t6D54vijZp-G9td8O8MH2CIK_IuHTKoZdmvq071lu" alt="Выполненный заказ: обеденный стол со скамьёй" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAln76D3A0gLb6Goq1jlNksHc7dTg9Aveag2VNxqJSgRiB53Ik8J_FUzR3ZRVcZZSnwcODQRMwYMPpUi07t6KzcclYZaRGY0l_-_DK0CeMUlQyKjDKzhIumY-VgschEb5up0ZJ6rrpezvf7No91ByVjQ-27kQ8cYFq8y2D4h8yrAPMG2mghQkkhuPEuZIpter0WzBFjdiT1B6proo1C4r08zqyPwpKbN2WOhTM5mo47" alt="Выполненный заказ: обеденный стол со скамьёй" class="w-full h-full object-cover" data-stitch-original-src="d2c9aa159bfc32d7===../../images/work_01.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6I329XAb1Of7cm9DzVo7cX14rVLyrSEdbePReY6NshxMDH9jOFKrGayLNfM8qFSEjZQoq8mB-MSXuGcBqsJmzWCANboqV65uHt5AkcoJvsdxkybsfHPc8gmdVZf57ib7P28xAVnx9iMYNQPG-1ETFDTqJc9THfL6Gojvsrgs0hJaudfG1SkK5OCAqmwQeol7VZxVYD-illxvUoos0eA8hO6yOi03pSbkCjdEyFlgX9A" alt="Выполненный заказ: письменный стол у окна" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRq3Dv9BloGYJ2OfcmiUO7stogMu2ZtJlFFfq9PxV3O4oVFeEIYEJHFvWu6BKANH96tGjpZRp7E1cDm2moQWh415-HcRr9ljZGcP_1QomUOQKDfOS1cP1whuTn_pS9J-qU-AjRiCTSMQAxIZMmHzS4Nn2mMk8xMTq87gOHbHqxpzyCec5prjx8GfEBf-mbvrRXN5NkdEezY7ZKSlTzDc82Lexrea8sWWKnxARyzmUZGg" alt="Выполненный заказ: письменный стол у окна" class="w-full h-full object-cover" data-stitch-original-src="8209414277b863f5===../../images/work_02.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdxEppCGeJf4Ro-2qPR0tNnOS_ZuELYJFPakGlGG8bF0CLipamkJnTTUy_MorchI2ckpn0T_P2-5xvG_qU1xmW30hcHlsToFJlmLOGsW-sHFh-NgDoGlpEkTvCveOHIoowGeqco01Fheu_rfUmZFCAI03qB8ChdCCWFOxf5v_i5f48Gnj6oFhB8EjCs7YTXpXemENBK0-VZzt08002qgSfLcdtG0DdboTRG6V6vaS36A" alt="Выполненный заказ: деревянный комод в спальне" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPvsAQCDt5Wi2wNTywLI1jau0akkajo2KkZ4v2jYSGL_5js6wVzGwVfXVhH5U4b3L3HTloSfR_2AlCeHN8uhVhjX-B6LY16a6sQ-XIcvVgoGNXXY3TS8__UzgMas1lFrNWUtlVCExh9TMiRk8KIzwQKljfUqKV9AQLakYA9llEW698YYCwbx9OBaMWMjjzkvmbQIVxpIp7hQ00UflPRAo7NbVYpuhj7rZMqTqKNueO4w" alt="Выполненный заказ: деревянный комод в спальне" class="w-full h-full object-cover" data-stitch-original-src="c74b3d4116f83898===../../images/work_03.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeb5n7z5_eLKKaT51K79nNkMtRrZAMgEeIASK86bJvZ61e98kRmEpMJNwPPNc2hlfKzNm7oslHxk57h-8YiEWoUjoLi3v-Qu0qaGCFyo0hcoTgOYg0gy-PQOrURgvVQTKdWTTRaGP9AsdzMPF2Xztz34ONwJqhGtfJPGwiffuSbSyqRjj_N8NH8ZsWhZmnPK9xm41kZoBijJxLrJ9m1n9RRwZbLSwdYF2C4edd60AlIQ" alt="Выполненный заказ: круглый стол со стульями" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAE5kZac1ZW6wgNPTGGHaZ4X00ESj6wU5t7ZnqFg4i_WSgWPciv8_isr66jtEf2qd6jVigCsd7xB6GCc5FrZVlSs49H7ajGeQuLUomQi0zF7g9KgHew5NlriBNnjXNnNogURHOXuKcOrD4oiIL5m5zm_lQh_ub6ghC8TfrsF1U3mDeotumib2Jmug2FpEqysZBFuOW3ptcaCi34I29AZFrdvdt_H3MpAHEPf-VGfPU70w" alt="Выполненный заказ: круглый стол со стульями" class="w-full h-full object-cover" data-stitch-original-src="511d47bbb929800e===../../images/work_04.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCE7KOnQS-y6GGx-jensmyzL5ek2hWC_sgacsI71lQT1OAX-MVEfY8bTSFE2svQ5VJQm2cterpUpUD9tdnT_XP9ahNzHBLmTPQeUyOc1wsaratoK6g0h9_60_-cxV8LYSfwRzYDH1DbRVRsrWyHczI6KKGdOjupJ7L1lPOuH30wngHlUoAYsZ4qoCBcBZHIRlGPzQP76rShhmMylvbF7r_oW9wNN2T-N9_hH7Qb35Uu" alt="Выполненный заказ: дубовые ступени лестницы" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB616O5Bd2BwZaVhAOvCKDjbVuwo4dPnXIzlFI4xRpYskA8h3oojy5fk8H49y2X1bQwhl_7SgyVNAMc21snFyfWg2Sae-lMLEKFTVsyYdjEnbQdlipC2nxwepX463z0fzMW6SLRtJ8_JePsZQ9K1b7og42DkOU8m--7Hgg5VvggfOT0r49TtyowaVLvm4PLubfpsqgqyUF7hAkafA8HboJEFBQF0_hRQFTANDuXxaZR" alt="Выполненный заказ: дубовые ступени лестницы" class="w-full h-full object-cover" data-stitch-original-src="75d56d6a31721853===../../images/work_05.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQ5GfNtGH2iH5ine3cEAwlq0dKZlO1K6ESZEpKf8ZX1gPLHLiU7EzsnaZIrRpC5aOIATHiR3CvFmfXfcaM2dbTBx5ml1iIZFCU-jeBpPbA9Bc-kQRGVoEoJfhdyku1JHCB77UkKScQg22OG2orO9nEYc32OZOCQ6FvPrTi4wn5NmD16naT2SQ-yS8u5b7XetWzkiF9wSxK_tLZW5Pvxtao0Zce2n-6phksYTjtTajW" alt="Выполненный заказ: напольное зеркало в раме" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxYANUv3EFzYLVFPcaYdU7w_V3JEW157M4jinXglRAvXYfC1y2GuyM63yZ6pR5Cm2RjOBsfcSIIQm0s-NrSj9RwJrjdEvSfaSM421tCKytmUrtslrRY8Q3hxwsFqcEObmpMtXP-SW7SDUmfsZwgocOPSfZB04T5NefMocO6LjT1NpoOiE4qUzEDhZ6aN-ZmB3TkxYY3BamGwolf785Ehk1blqzo3oTC5CrUK4pkdXu" alt="Выполненный заказ: напольное зеркало в раме" class="w-full h-full object-cover" data-stitch-original-src="848c9bad00040357===../../images/work_06.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHDN_OrToEjL6n4DGIOxAknD_qrA2AwlDKaRwkVUIg9PVcFEBDBe26f5reYoak2hVCkxCH5xIUBWaSstAZELAWMNCMq22FtZHvnJiPACbQmPBXCfzj4m3ovosgTdlgAEQSoV3BLSoIGUnfRwZaHCOOVFXNb84lFf1L4WLaKMUS4wI7HJkVIOb_eNr_OD3Gg_SsrQ7EIXKFFxaIC0tvJ0VUZRpIHAAYFNVSHjUvg5sB" alt="Выполненный заказ: тумба под телевизор" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtjZLg16GJAnmKBy00pZDFGFD4jWWZh09Vh2zdfk9dBeg2XBcLxKpoC8U5j-k5MkHF02w1SljMuXoVbl-Ta-8V-vjCbs3uH7eghmw1ppZDFach4Ki0V0y1BEaCogVeEVwmJ5Unop2oLTeofq9o7cXta1EINhdiXFmhx4P6o39FTQtgtvan9Quqc8ja-9byKZYULjGHc_3Sm2q01tIUwCcre9jBdaeD8ZACnoUHPJG9" alt="Выполненный заказ: тумба под телевизор" class="w-full h-full object-cover" data-stitch-original-src="fe0e1ab3070d126b===../../images/work_07.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6-Y54Si8eYNPPHLiOSTe3Hy-SQG42WvYruQWkZ9zaP54L1hD25Htl7QF4R_kOmPgY_CaEYjdxUpiFa7BlTdhG7aAlYgFRlL-oWakeoBRg8vXBFus6wSswa7ZUCDIM-pluOZZhO2edTiXRzQFsqZhlIMYFeWM7-dWtZzu4IeBN1ZDZiQoa8WDi0LmCVPFAhY6F4SGAZPAr7EX3lEFgfB7iReNfMmBcMdMz_nuGqsFCfQ" alt="Выполненный заказ: барный стол с табуретами" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1KCGcbbjfFo4mGW4ySbGJQ_V9PF9Tdvn-t4Kyw7fEYunjViHUGzbznhOkXUedFOlTVNzYNjV30D_IveGnaeV-MrT6i1KQh8xd-Uh7lvLbBpQOuh_uoH7ESDD_CjQe4fRYw4sJqt6O6gdr_AT7czbDQ3zAKLO1TsH5FOL0-C5LHg8k1POfwh5qRCy5lyBewE3gcnyhISMmctcznRMKRe0ECjyeLYGnweLrJggg1ykLOA" alt="Выполненный заказ: барный стол с табуретами" class="w-full h-full object-cover" data-stitch-original-src="e594b06958c1f9be===../../images/work_08.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfPrJ27srLx3_2J4SypjthOoEhSJ6dytHQfOglB_NXIRHgNtiNHQ1LkgXEmuhkSUT6nL4gRIMMZLifLT39G8GOHzkb3q177wam56xOyPzt29SGF1Vu96DHSJEtTImA0lfpIO5eHbVYQl8DIyCMFBbjJtpPky7R5xwafudL9FCoSu_cdjFxY6cEToGJCALI5IUYyTRpVsXspyd5WFVD1ywl9TKd1qOWeULSFv5QopyF" alt="Выполненный заказ: обувница-скамья в прихожей" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBt5uzQBhQXGWFO8bEA5tMuVTcQRJX6euaL54lcDdVCBMjshoSvMdgn2jFcH_Ay7Q6-tORDzNVcvsnmSA27BqB0DJMdJPnRoUYC326ubHboV0Uxeu4-KRtbDmrtoMa50M2B0jVGPKnMcyg0gPIRi_g1fO77GWAA8kZdo9MazQ-TJHPUao-iOnhFE2Thrf0puMqV-gnyPy6ksQXzKYaqbqNy-rDbsYi9FfMTM-BVroaj" alt="Выполненный заказ: обувница-скамья в прихожей" class="w-full h-full object-cover" data-stitch-original-src="c7e13050712d0d17===../../images/work_09.jpg">
           </div>
           <div class="aspect-square rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_DGhghS1vhDYMdHOviZFBUISrvWx3mx69nYDJzNQ4zaRbzUZwJropzgEnSbbBDPCDPcBnKSqPlAFXlDlzgwZxAgkxfXRRtGNn1ZFrKxXD9jDbgyHeM1tSN_CD4BhLsP9eKTHaqhogrlHRADixEeV85u0QRFgjQBJpeqNh7D-JtIFLHNBfnmeCF3sp15XfnZi047c4YQUxPx9PNykDpW9UUcNjLCb_8e6qYrFbsUgc4A" alt="Выполненный заказ: овальный журнальный столик" class="w-full h-full object-cover">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdJbqnFWbZ2_XTF330K-NPQ9p20NQ6Gjsn4U5UGhUztbxqMfH6_NN3pUB_necAvdV-VQFvRnR-_T-OeQ-dbrKUQD_WYCc4rJ4Qu4jUl97Flcun5d5XXw-FQ8Qm_od6Q-AZ6963oKTVxOH1pmKKtbzHu5xSMGVc8RUdLo2QSzQNOPaM4FjNicHb8ROrWuOpk_JNsYww956VNivXo5kphFmKr9Qap87i-oT9HZAVYgeNpg" alt="Выполненный заказ: овальный журнальный столик" class="w-full h-full object-cover" data-stitch-original-src="67995d64c433651e===../../images/work_10.jpg">
           </div>
         </div>
 
@@ -371,41 +472,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- 5. Why Trust Us (4 clean icon cards) -->
+      <!-- 5. Why Trust Us (4 clean borderless items with green checkmarks) -->
       <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-lg">Почему нам доверяют</h2>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-md items-stretch">
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
-            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
-            </span>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-start">
+          <div class="flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-success" aria-hidden="true">check_circle</span>
             <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Прямые цены</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Работаем напрямую из цеха — без комиссий маркетплейсов и салонов.</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Работаем напрямую из цеха — без комиссий маркетплейсов и салонов</p>
           </div>
 
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
-            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
-            </span>
+          <div class="flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-success" aria-hidden="true">check_circle</span>
             <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Срок 3–7 дней</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Не держим вас в ожидании месяцами: типовые заказы готовы за неделю.</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Не держим вас в ожидании месяцами: типовые заказы готовы за неделю</p>
           </div>
 
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
-            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
-            </span>
+          <div class="flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-success" aria-hidden="true">check_circle</span>
             <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">В наличии и под заказ</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Популярные модели можно забрать сразу или адаптировать под ваш размер.</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Популярные модели можно забрать сразу или адаптировать под ваш размер</p>
           </div>
 
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-2.5 h-full">
-            <span class="w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
-            </span>
+          <div class="flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-success" aria-hidden="true">check_circle</span>
             <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Эко-материалы</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Используем сухой массив дерева и безопасные масла без запаха.</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Используем сухой массив дерева и безопасные масла без запаха</p>
           </div>
         </div>
       </section>
@@ -420,28 +513,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">edit_note</span>
                 <div class="flex flex-col gap-1">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Заявка</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Оставляете размеры или фото идеи.</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Оставляете размеры или фото идеи</span>
                 </div>
               </div>
               <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
                 <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">calculate</span>
                 <div class="flex flex-col gap-1">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Простой расчёт</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Называем точную цену и срок за 15 минут.</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Называем точную цену и срок за 15 минут</span>
                 </div>
               </div>
               <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
                 <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">verified</span>
                 <div class="flex flex-col gap-1">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Оплата после</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Вносите оплату после согласования эскиза.</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Вносите оплату после согласования эскиза</span>
                 </div>
               </div>
               <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
                 <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">local_shipping</span>
                 <div class="flex flex-col gap-1">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. Доставка</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Бережно привозим и собираем у вас дома.</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Бережно привозим и собираем у вас дома</span>
                 </div>
               </div>
             </div>
@@ -495,13 +588,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="reviews" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <div class="flex flex-col gap-2 mb-gutter-lg">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Отзывы заказчиков</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Честные впечатления тех, кто уже обставил дом нашей мебелью.</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Честные впечатления тех, кто уже обставил дом нашей мебелью</p>
         </div>
 
         <div class="flex overflow-x-auto snap-x snap-mandatory gap-gutter-md pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 items-stretch">
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              «Заказывали обеденный стол 160×85 см из дуба. Мастер посоветовал удобную толщину столешницы, через 5 дней стол уже стоял у нас на кухне. Цена вышла заметно ниже, чем в мебельных центрах.»
+              «Заказывали обеденный стол 160×85 см из дуба. Мастер посоветовал удобную толщину столешницы, через 5 дней стол уже стоял у нас на кухне. Цена вышла заметно ниже, чем в мебельных центрах»
             </p>
             <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
               <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Елена Соколова</h3>
@@ -511,7 +604,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              «Нужен был узкий комод в спальню ровно 92 см шириной — в обычных магазинах такого не найти. Сделали аккуратно, ящики ходят мягко, никакого запаха лака.»
+              «Нужен был узкий комод в спальню ровно 92 см шириной — в обычных магазинах такого не найти. Сделали аккуратно, ящики ходят мягко, никакого запаха лака»
             </p>
             <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
               <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Дмитрий Орлов</h3>
@@ -521,7 +614,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-start bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4 h-full">
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              «Брали четыре стула и зеркало в прихожую в одном оттенке светлого дуба. Всё привезли в обрешётке в Тулу за 4 дня, дерево очень приятное на ощупь.»
+              «Брали четыре стула и зеркало в прихожую в одном оттенке светлого дуба. Всё привезли в обрешётке в Тулу за 4 дня, дерево очень приятное на ощупь»
             </p>
             <header class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
               <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Анна Кириллова</h3>
@@ -534,14 +627,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 8. Individual Calculation Banner -->
       <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <div class="relative rounded-xl overflow-hidden border border-light-outline-variant">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj3LvOJrgh8yo-ykwbZ89_0_6ZmWV65cCaYb8OXrFqDin6BOiFk0UZ91PRkjp525maL4V6RTOc1taIsACVMrqOn7VqZGa5N7GQriohM1EToFbNsVsh3xl1wb569hHZyQLvC9y1FEHi-VT7zdU81TZ14dmv1VDEEH7XS-7h-ce0tQqof9UJ2tzPvziWeT8EYSwIL8PJGj2tBvmjT0VNne2OoVNvnF-3ySyFaMZmVC4ZnbAncsLgynDI" alt="Столярная мастерская" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV7G_vwk-VbJH4tyTmFJW3X-0nv-KW8BY6gpFfp-67HbC2EFUH0rxuIGjify4xGy1s1iQY34UiCBPtkGDJcicS34EBFrcUna4XbPZZI5aml5Bjp4XTxATNQyJ5Li7Mf_0ByIznejV_lD-eK4IBZNxGugiEv-Pl_BDH0SSiLlwiiboacq9hsF9GZlRmDmWuJibAMS1EWMghI1W25DDqu3mEM-QfZB4rjUqjFAKxvXQG6X4zWIKQcE7C" alt="Столярная мастерская" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="7c5befc163c448e0===../../images/banner_workshop.jpg">
           <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
           <div class="relative z-10 px-5 py-10 sm:px-10 sm:py-14 flex flex-col items-center text-center gap-gutter-md">
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-footer text-balance max-w-2xl">
               Расчет стоимости мебели по вашему заказу
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted max-w-xl">
-              Оставьте имя и телефон — мастер перезвонит, уточнит размеры и назовёт точную стоимость.
+              Оставьте имя и телефон — мастер перезвонит, уточнит размеры и назовёт точную стоимость
             </p>
             <form id="banner-calc-form" class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-3 mt-1">
               <input type="text" name="name" required placeholder="Ваше имя" aria-label="Ваше имя" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
@@ -551,7 +644,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
             </form>
             <p id="banner-calc-success" class="hidden font-label text-label-lg text-on-footer bg-success px-4 py-2 rounded-md">
-              Спасибо! Заявка принята — мастер свяжется с вами в ближайшее время.
+              Спасибо! Заявка принята — мастер свяжется с вами в ближайшее время
             </p>
           </div>
         </div>
@@ -570,7 +663,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Большинство заказов — столы, стулья, зеркала и комоды — мы изготавливаем за 3–7 рабочих дней. Сложные лестницы занимают до 10–14 дней.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Большинство заказов — столы, стулья, зеркала и комоды — мы изготавливаем за 3–7 рабочих дней. Сложные лестницы занимают до 10–14 дней</p>
               </div>
             </details>
 
@@ -580,7 +673,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Основу составляют камерно-сушеный дуб, ясень, бук и сосна, а также качественный мебельный щит. Поможем подобрать породу под ваш бюджет.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Основу составляют камерно-сушеный дуб, ясень, бук и сосна, а также качественный мебельный щит. Поможем подобрать породу под ваш бюджет</p>
               </div>
             </details>
 
@@ -590,7 +683,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Да, это наш основной профиль. Пришлите размеры ниши или понравившееся фото — мы подготовим чертёж и подгоним габариты до миллиметра.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Да, это наш основной профиль. Пришлите размеры ниши или понравившееся фото — мы подготовим чертёж и подгоним габариты до миллиметра</p>
               </div>
             </details>
 
@@ -600,7 +693,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мы даём официальную гарантию 24 месяца на конструкцию, склейку и фурнитуру. Все изделия покрываются влагостойким маслом или матовым лаком.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мы даём официальную гарантию 24 месяца на конструкцию, склейку и фурнитуру. Все изделия покрываются влагостойким маслом или матовым лаком</p>
               </div>
             </details>
 
@@ -610,7 +703,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
               </summary>
               <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">По Москве и МО доставляем своим транспортом с оплатой по QR-коду, картой или наличными при получении. В регионы отправляем надёжно упакованный груз через ТК.</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">По Москве и МО доставляем своим транспортом с оплатой по QR-коду, картой или наличными при получении. В регионы отправляем надёжно упакованный груз через ТК</p>
               </div>
             </details>
           </div>
@@ -621,19 +714,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="contacts" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <div class="flex flex-col gap-2 mb-gutter-lg">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Наша мастерская</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Приезжайте посмотреть образцы дерева и убедиться в качестве обработки.</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Приезжайте посмотреть образцы дерева и убедиться в качестве обработки</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-stretch">
           <div class="lg:col-span-6 grid grid-cols-3 gap-gutter-sm">
             <div class="aspect-[4/3] lg:aspect-auto lg:h-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4nDeuLnsx2HcAuaUNHBQ16Qq0sy9QFHj3QqtBBR02SzjD8inpAd1eTSx6tATHOhf3I4i0ZLqMyIz7r3PMPYSW3ktzu5gfufpxTzDx_cIqRLEvp97dG2-j_3_OUIxJQ51hkqljK4XQ81byo4RwCL4eaqLGemYfCafJw7cL14Xs3kT2A7eE0K73RfygCF92808fLJIscvyABDKGKecGcU95sLgMa0EuVLL3FkoGzu-J6NKoN9M" alt="Мастер шлифует дубовую столешницу" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmtVM0207haL_aG7ic8BvU3q3m0t6ED3NEmCJDWnKQf0zeOa20dns_-rJGGW3olrbsuSJwW0PnktNpjb_N1cfdc88O083DNNjF3ps1yvcSEEtt_i7AOj4PSI4D5LNwJfSsPBxm5U7b2RPSofN9Jz8MwqRJmLy54gPbUF1_qXwoEkxcAZwWXKkavzF4PwUZj0x1_-NOqcQjEVvdmodpbKjUAlIJuATpnSYcUCXBhzIzIWCqRh4" alt="Мастер шлифует дубовую столешницу" class="w-full h-full object-cover" data-stitch-original-src="8dbedc65caa5b4cb===../../images/workshop_01.jpg">
             </div>
             <div class="aspect-[4/3] lg:aspect-auto lg:h-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRTN-YZy-uY7cratPaThMrCjRK2kZfBjG6vLhlOu1HSVO6HMY_bq3pEJpJC1cwzqbm3BazwpCuILmRtjhLqeYs-qgVtY4w4tbjPt8nlFgjRiHeBN37RA2s_LcIeHxTaBEmKVzhDRWT6XE5AB4lj0thi52ZV43PJ2bVYralsqDDOcgfaW_TilF6_-YhBPI8YGp8xOPPY8N9ijN2Tdei52HHWgb69EVOkqRkQHT-VM-P5t_iCjw" alt="Склад сухого массива дуба и ясеня" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaV0yLYNZsynmHPhCQrzWDPRUjtSn2WhIYQ_cTshHx_O_YRjdzCBmSonq0NlgAcWWHnzJC2JOaddWLsnaLdK4yCkggXOHUnj-l7h7lLlxpaAhFyfLGRNL7MUFJvErlDrFVKt4zgN4J4FjTg3M_cz-0JrdjBxOWvKwaVfvSA1C9ToGNtnkFMs3eytfZ9Q30mfQpijESjMccj4s3u0mpl2SBg66nyzNbgv7dr-gfq7LJf69IzxU" alt="Склад сухого массива дуба и ясеня" class="w-full h-full object-cover" data-stitch-original-src="3c2157ca7f8dcc4b===../../images/workshop_02.jpg">
             </div>
             <div class="aspect-[4/3] lg:aspect-auto lg:h-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxDCcYuaaxz567CnXFWDnH2LEitg8icB5vKyT7NcSyBPNxJKx4DJG83tDf0uhPsu3e4O9Adl-ZeMl4xWw8ZYgQbnbxPnE01L8xSCcmhtEYiJ_hFseK_TrfkAmFOqjvPJ5rdoXVO_CW_pj6YrCq1HIuQrIh6FHYPdTuiMe97iU0BOS49MmSlwcOZk-P-66QyI-W_dHO4YL2uC3LGFGiSjAS3oloFZju4e8WWg-HqleS5XPo_A" alt="Готовая мебель перед отправкой заказчику" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzoB_zAri10RzJmVeGTsdSzIODswk_2p-Uc5re4I5v8gWH80BeQcMEfgBp0_FRAblLHaT_Llfc62NEhWhqMtZJVCC5Bvp-EY2LOMm5kNObh7MJPHqYyH-4VSH6P--TI6jRWUj40z1hLM8eof6Pw7GWaLdz-pVJM0UTQ3UrDrvopU4vrayxb7pFT4-GIGfC3zPvhRvNujSCqkPDt3m8Hd3ErIRNjzUP3DRs5JiUk-NCwBjyow" alt="Готовая мебель перед отправкой заказчику" class="w-full h-full object-cover" data-stitch-original-src="c715092000c8c29a===../../images/workshop_03.jpg">
             </div>
           </div>
 
@@ -672,8 +765,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
           <div class="flex flex-col gap-2">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-footer">Мастерская Уюта</span>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">Изготовление повседневной мебели из массива на заказ за 3–7 дней.</p>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-footer">Повседневная мебель</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">Изготовление повседневной мебели из массива на заказ за 3–7 дней</p>
           </div>
 
           <nav aria-label="Навигация в подвале" class="flex flex-col gap-2">
@@ -684,12 +777,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </nav>
 
           <div class="flex flex-col gap-2">
-            <a href="tel:+74951234567" class="font-label text-label-lg text-on-footer tabular-nums">+7 (495) 123-45-67</a>
+            <a href="tel:+79063566117" class="font-label text-label-lg text-on-footer tabular-nums">+7 906 356-61-17</a>
             <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">г. Москва, ул. Производственная, д. 12, стр. 3</p>
           </div>
 
           <div class="flex flex-col items-start gap-3">
-            <a href="#contacts" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <a href="max://chat?phone=79063566117" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
               <span>Написать в MAX</span>
             </a>
@@ -697,7 +790,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="pt-gutter-md border-t border-light-outline/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted">© 2026 Мастерская Уюта. Все права защищены.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted">© 2026 Повседневная мебель. Все права защищены</span>
           <a href="#privacy" onclick="event.preventDefault()" class="font-label text-label-sm text-footer-muted underline hover:text-on-footer">Политика конфиденциальности</a>
         </div>
       </div>
@@ -754,7 +847,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div id="modal-calc-done" class="hidden py-6 text-center flex flex-col items-center gap-3">
       <span class="material-symbols-outlined text-[36px] text-success" aria-hidden="true">check_circle</span>
       <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Заявка отправлена!</p>
-      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мастер свяжется с вами выбранным способом в течение 15 минут.</p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мастер свяжется с вами выбранным способом в течение 15 минут</p>
       <button type="button" onclick="closeModal(&#39;modal-calc&#39;)" class="bg-light-primary text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Готово</button>
     </div>
   </dialog>
@@ -778,7 +871,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJmxHdWK9vp6u9PdE1IZ_07HFizBcDR-4KH_HKE8WUlpjhZmhAK9J5GzOBw7Hy1LME8Ph7imV-Q3JH7qKrXWf5OjhfUp0dsgdL4yZ23Fn8nhu_oCLxKCuIeSc13SC_M4xuDD6Huu9k5ZFtPzlqvtOVoTP-NiDR03rktMbr36GKvr8alHj9F_pV_zoE0aeOoCzwxGmY2ErEySvY7LaE8VSeye0IPDCc7dgu65DdL0cdAixC-A" alt="Столы" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8BrAfgcCOv_TpFbbtpARv-kSANfKFa9Df7rYKuYEXtGlF98V9-jXVTmh1vMhIccH4RRJ9IIeLS_QdC3lWN2z-F4O3moC8uMNU8Ymls99ZzAv4vdvkHlJdXLQfGm0nHp8OamgrvaUXnIfYoeocbFjfZGpqrNc1C3K99zytk82FohfnjN4LFwlwH4Sp7188gnsiB1h9rnNv4Ch-zk__X4IZllOK-qfzdlK0ChGOsYttr_RAIQ" alt="Столы" class="w-full h-full object-cover" data-stitch-original-src="c63cb994752fb5f7===../../images/cat_tables.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Столы</span>
@@ -788,7 +881,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEoNgqE2S-VqbRfzOAgbSrXCsXprl15DMMpI1HkxLEfIOzrYmE4ePJQsEBPTw2YIIWPKSBosKSkHKUMkSRjaTIq18HTxoKPWOlo1GpR1ArgYUmcbMym94Gd9csfSjI0V-zLuX3Y95C4uN13TNPeKJw3fgs6quNJXiBJhaDLMi9BKvkheIZfqpz9UwS40nKPhhXYum2Xfoe5mkhKda5DOLXP31CAhC6rp2PmFrJtO1Xjrsn" alt="Стулья" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRbCCnZwjFKlyovr0BNdIbHCi1PmKCRBfz3CJhF05E6MhR8AfShyU6xilDAx5zqU4Yoj2xmccAMRRqDPLM_DUpm8VuO8IRNlDTCk55FZX4zAqCfYrNmCkwT8f1ndl5CjETJs3c9fwbIxfiVwsimdcY--5FNM8mmqNI-x2712FvvU-Lm9ypJLygUDo7CBcB3C2nO9bp4RbpYtdOwioGcNu71ITz872fNLLvY9rY31sM77hp" alt="Стулья" class="w-full h-full object-cover" data-stitch-original-src="2121f215cd99f7c2===../../images/cat_chairs.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Стулья</span>
@@ -798,7 +891,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGlllkQxTsdhi_NMDZ6ffN4lgOeAiY7C8dQDZbKM6L-b93WfJ4ewWE1b2Ul1MUg-jbiF-3b3jd6gyYbqi3ijTw8FdahTav3S6OJIEYkD22uCas6n2RaQ5Yy-V0E2LxkWN7X0E9dkg4m46DWL8pCV7eaCzDeFuL_SwnVxNwqGjE2mLafsWbxQcNr9D_Z0mevhbg4_j1qdD96ouUJxnjZigoBI2xAj85r-aRYW-6EHm0hKzt0i7m" alt="Комоды" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvpqHdK8Adx_bSVwfjlNyIb5HQ2_7PocM4TPsLauFUuAIACuydrP5Tr2ohEQV0Sj_fH75-Q9aPq4I513gTL-vrz6daUnR-NYqVYYpEfPTaXUd20-gTJGNqo0od1hZ-m9qHhNeecyf4cT9EQbe7ZL3Ha8D8YtzEqW04j8yc71DRticsFuGl7OPDt5SZRHjxNLgGvFwLGXsJDG8hWEx17qO01x3EcI6ufsW9rsFORRN5g8ZVmWNe" alt="Комоды" class="w-full h-full object-cover" data-stitch-original-src="3e5e0177d1c98093===../../images/cat_dressers.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Комоды</span>
@@ -808,7 +901,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVgEwNbDf7OGOsKHGuAeq8TKzh-T99yBHQ8FfoNLBjf3coYTp0OGFV3OpwUyTYd4SPXn0J-2-TPDwZWONZTdItC35AtCiZzkfprprEwPaKQKBBkaoxcEr-iDOTlpkJYOhQprJrRpr8awU5chLtY5uYxsEGp2EhrUakHYeevjonslAKMGkbTD4LwY82Epmr7G-t3vqPw2G0fRyxBHM-_iTDsY0WohmdFMLDg9fmgUYHT6tPfQ" alt="Лестницы" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_vE3mC0EJkVKavoOTXhso5bC49-6ETQX4XM2sdCz-ww5FjTojE7m-dqSPanRC34MiGZv3hkk5whlO7LAqg2VcBYRj3eMnic3jPyGzB_YJrt28T21vqOkG6zsFfb_wc23ukA1slFzWTh3fvo0vbP4tifBa7V8YAV9rssivy6lvClA-4z_cVqmNRRobk742Lv-LdIPatiCPfdMAvK9wg-CMQWGEy4KUyCCyw8gUDf2H04ioog" alt="Лестницы" class="w-full h-full object-cover" data-stitch-original-src="bf0a1f58903c7a77===../../images/cat_stairs.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Лестницы</span>
@@ -818,7 +911,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
             <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDW6wz284bcGxd32xB3I44dyp0o7z2hzgAtZ6SFBklxufPXJ2hmPnzyd-zpvc3mkhC8RcAdE2VrqKmTzjhNTbw8OPkQtZGDLxkP0sEhKyKUyPdTAtmGAz79zMBbPzA0lroSJkh_uTF3T4wcgo2u6CPCeMaCYYCf_2e0_qbPnxOWQ_fD_f0BwNmEcsAywYCYUrnE2eHHTMlgeUnMDrpNzi-SpZVR7mUdNUXnsV3Oqfzoci5XcA" alt="Зеркала" class="w-full h-full object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBf1WefpCRIRtW22gnWAjqJyq22BAH38ghXyZ6SkY3eaGSeP5uuM0A_oyXMRG7hp-ijsVrckW-wssDS0dlBs3aTGR57GSYJi4m9jsyaFfC99wyh3TJ2i0NhwMX7qLw7DA4j34y1cRQPUx4p2a_fYb4MdgpzrV8ehWIbbsKAlbEOqFOs6eqsxVmb72aHFwMZ3ol806QykJyWS75TJvzTWgs6CdjCZWGotooVYMusvrQ6cL1EA" alt="Зеркала" class="w-full h-full object-cover" data-stitch-original-src="c5599f4c4b1b2af7===../../images/cat_mirrors.jpg">
             </div>
             <div class="flex items-center justify-between gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Зеркала</span>
@@ -882,7 +975,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div id="quiz-done" class="hidden py-4 text-center flex flex-col items-center gap-3">
         <span class="material-symbols-outlined text-[36px] text-success" aria-hidden="true">check_circle</span>
-        <p class="font-title text-title-md text-light-on-surface">Спасибо! Расчёт уже в работе.</p>
+        <p class="font-title text-title-md text-light-on-surface">Спасибо! Расчёт уже в работе</p>
         <button type="button" onclick="closeModal(&#39;modal-quiz&#39;)" class="bg-light-primary text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Закрыть</button>
       </div>
     </div>
