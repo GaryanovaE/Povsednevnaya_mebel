@@ -768,37 +768,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <footer class="bg-footer-charcoal text-on-footer border-t border-light-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-          <div class="flex flex-col gap-2">
-            <div class="flex items-center gap-2.5">
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0"><rect x="1.5" y="1.5" width="37" height="37" rx="18.5" fill="#2E2B28" stroke="#C89D7C" stroke-width="2.2"></rect><circle cx="20" cy="20" r="14" stroke="#FAF8F5" stroke-opacity="0.15" stroke-width="1.8"></circle><path d="M14 16C14 14.3431 15.3431 13 17 13H23C24.6569 13 26 14.3431 26 16V22H14V16Z" fill="#C89D7C"></path><path d="M11.5 19.5V23.5C11.5 24.3284 12.1716 25 13 25H27C27.8284 25 28.5 24.3284 28.5 23.5V19.5M14.5 25V28.5M25.5 25V28.5" stroke="#FAF8F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <!-- 1-я колонка -->
+          <div class="flex flex-col items-center text-center gap-2">
+            <div class="flex items-center justify-center gap-2.5">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org" aria-hidden="true" class="shrink-0"><rect x="1.5" y="1.5" width="37" height="37" rx="18.5" fill="#2E2B28" stroke="#C89D7C" stroke-width="2.2"/><circle cx="20" cy="20" r="14" stroke="#FAF8F5" stroke-opacity="0.15" stroke-width="1.8"/><path d="M14 16C14 14.3431 15.3431 13 17 13H23C24.6569 13 26 14.3431 26 16V22H14V16Z" fill="#C89D7C"/><path d="M11.5 19.5V23.5C11.5 24.3284 12.1716 25 13 25H27C27.8284 25 28.5 24.3284 28.5 23.5V19.5M14.5 25V28.5M25.5 25V28.5" stroke="#FAF8F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span data-design-text-token="title-md" class="font-headline text-title-md text-on-footer uppercase">ПОВСЕДНЕВНАЯ МЕБЕЛЬ</span>
             </div>
             <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">Изготовление повседневной мебели на заказ за 3–7 дней</p>
           </div>
 
-          <nav aria-label="Навигация в подвале" class="flex flex-col gap-2">
+          <!-- 2-я колонка -->
+          <nav aria-label="Навигация в подвале" class="flex flex-col items-center text-center gap-2">
             <a href="#catalog" class="font-body text-body-md text-footer-muted hover:text-on-footer">Каталог</a>
             <a href="#works" class="font-body text-body-md text-footer-muted hover:text-on-footer">Наши работы</a>
             <a href="#delivery" class="font-body text-body-md text-footer-muted hover:text-on-footer">Доставка и оплата</a>
             <a href="#reviews" class="font-body text-body-md text-footer-muted hover:text-on-footer">Отзывы</a>
           </nav>
 
-          <div class="flex flex-col gap-2">
+          <!-- 3-я колонка -->
+          <div class="flex flex-col items-center text-center gap-2">
             <a href="tel:+79063566117" class="font-label text-label-lg text-on-footer tabular-nums">+7 906 356-61-17</a>
             <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted">г. Ногинск, Набережная 60-летия Октября, д. 2</p>
-            <div class="pt-1 flex flex-col items-start gap-1">
+            <div class="pt-1 flex flex-col items-center gap-1">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-footer">ИП ГАРЬЯНОВА ЕЛЕНА ИВАНОВНА</span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted tabular-nums">ИНН: 132000616123</span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-footer-muted tabular-nums">ОГРНИП: 321508100022601</span>
-              <button type="button" onclick="openRequisitesModal()" class="mt-1 font-label text-label-sm text-on-footer underline hover:text-footer-muted cursor-pointer text-left">Реквизиты для оплаты</button>
+              <button type="button" onclick="openRequisitesModal()" class="mt-1 font-label text-label-sm text-on-footer underline hover:text-footer-muted cursor-pointer">Реквизиты для оплаты</button>
             </div>
           </div>
 
-          <div class="flex flex-col items-start gap-3">
-            <a href="max://chat?phone=79063566117" aria-label="Написать в мессенджер MAX" class="inline-flex items-center shrink-0">
+          <!-- 4-я колонка -->
+          <div class="flex flex-col items-center text-center gap-3">
+            <a href="max://chat?phone=79063566117" aria-label="Написать в мессенджер MAX" class="inline-flex items-center justify-center shrink-0">
               <img src="white.png" alt="MAX" class="h-7 w-auto object-contain">
             </a>
+            <a href="mailto:eigaryanova@mail.ru" class="inline-flex items-center justify-center gap-1.5 font-label text-body-md text-on-footer hover:text-footer-muted transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              <span>eigaryanova@mail.ru</span>
+            </a>
           </div>
+
         </div>
 
         <div class="pt-gutter-md border-t border-light-outline/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
