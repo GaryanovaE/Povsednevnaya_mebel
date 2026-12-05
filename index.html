@@ -1491,51 +1491,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <script>
   (function() {
     const c = document.createElement('canvas');
-    c.width = 80;
-    c.height = 160;
+    c.width = 240;
+    c.height = 360;
     const ctx = c.getContext('2d');
 
-    // Тёплый кремовый фон
     ctx.fillStyle = '#FAF8F5';
-    ctx.fillRect(0, 0, 80, 160);
+    ctx.fillRect(0, 0, 240, 360);
 
-    // Шалфейные сходящиеся и расходящиеся волны
-    ctx.strokeStyle = 'rgba(139, 155, 142, 0.45)';
-    ctx.lineWidth = 1.6;
+    // Редкие плавные сходящиеся и расходящиеся волны (шалфейный оттенок, очень мягко)
+    ctx.strokeStyle = 'rgba(139, 155, 142, 0.18)';
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(20, 0);
-    ctx.bezierCurveTo(35, 40, 35, 40, 20, 80);
-    ctx.bezierCurveTo(5, 120, 5, 120, 20, 160);
     ctx.moveTo(60, 0);
-    ctx.bezierCurveTo(45, 40, 45, 40, 60, 80);
-    ctx.bezierCurveTo(75, 120, 75, 120, 60, 160);
+    ctx.bezierCurveTo(95, 90, 95, 90, 60, 180);
+    ctx.bezierCurveTo(25, 270, 25, 270, 60, 360);
+
+    ctx.moveTo(180, 0);
+    ctx.bezierCurveTo(145, 90, 145, 90, 180, 180);
+    ctx.bezierCurveTo(215, 270, 215, 270, 180, 360);
     ctx.stroke();
 
-    // Тонкая приглушённая вишнёво-красная параллельная нить
-    ctx.strokeStyle = 'rgba(186, 26, 26, 0.25)';
-    ctx.lineWidth = 1;
+    // Тонкая приглушённая вишнёвая нить (едва заметный тёплый акцент)
+    ctx.strokeStyle = 'rgba(186, 26, 26, 0.10)';
+    ctx.lineWidth = 0.8;
     ctx.beginPath();
-    ctx.moveTo(24, 0);
-    ctx.bezierCurveTo(39, 40, 39, 40, 24, 80);
-    ctx.bezierCurveTo(9, 120, 9, 120, 24, 160);
-    ctx.moveTo(56, 0);
-    ctx.bezierCurveTo(41, 40, 41, 40, 56, 80);
-    ctx.bezierCurveTo(71, 120, 71, 120, 56, 160);
+    ctx.moveTo(66, 0);
+    ctx.bezierCurveTo(101, 90, 101, 90, 66, 180);
+    ctx.bezierCurveTo(31, 270, 31, 270, 66, 360);
+
+    ctx.moveTo(174, 0);
+    ctx.bezierCurveTo(139, 90, 139, 90, 174, 180);
+    ctx.bezierCurveTo(209, 270, 209, 270, 174, 360);
     ctx.stroke();
-
-    // Вишнёвые акценты и шалфейные колечки в центрах
-    [[40, 40], [0, 120], [80, 120]].forEach(([x, y]) => {
-      ctx.fillStyle = 'rgba(186, 26, 26, 0.35)';
-      ctx.beginPath();
-      ctx.arc(x, y, 2.3, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = 'rgba(139, 155, 142, 0.35)';
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      ctx.arc(x, y, 5.2, 0, Math.PI * 2);
-      ctx.stroke();
-    });
 
     document.body.style.backgroundImage = `url(${c.toDataURL('image/png')})`;
   })();
