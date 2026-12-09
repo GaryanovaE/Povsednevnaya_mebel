@@ -146,7 +146,29 @@
 </a>
 
         <!-- Десктопное меню -->
-        <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6">
+                  <!-- Кнопка Каталог с выпадающим меню как у Hoff -->
+          <div class="relative" id="catalog-dropdown-wrapper">
+            <button type="button" id="catalog-dropdown-btn" class="inline-flex items-center gap-2 bg-light-primary text-white px-4 py-2 rounded-md font-label text-label-lg font-bold hover:bg-primary-hover transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+              <span>Каталог</span>
+            </button>
+
+            <!-- Выпадающее окно каталога -->
+            <div id="catalog-mega-menu" class="hidden absolute left-0 top-[calc(100%+12px)] w-[820px] max-w-[90vw] bg-white border border-light-outline-variant rounded-xl shadow-2xl overflow-hidden z-50">
+              <div class="flex min-h-[380px] max-h-[480px]">
+                <!-- Левая колонка: список категорий -->
+                <div id="mega-menu-cats" class="w-64 bg-soft-sand border-r border-light-outline-variant py-2 overflow-y-auto shrink-0"></div>
+                <!-- Правая колонка: фото и цены -->
+                <div class="flex-1 p-5 overflow-y-auto bg-white">
+                  <div class="flex items-center justify-between mb-3 pb-2 border-b border-light-outline-variant">
+                    <h3 id="mega-menu-title" class="font-title text-title-lg text-light-on-surface">Столы</h3>
+                    <a href="#catalog" onclick="document.getElementById('catalog-mega-menu').classList.add('hidden')" class="font-label text-label-sm text-light-primary hover:underline">Смотреть все категории →</a>
+                  </div>
+                  <div id="mega-menu-grid" class="grid grid-cols-3 gap-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
           <a href="#catalog" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Каталог</a>
           <a href="#works" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Наши работы</a>
           <a href="#delivery" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Доставка и оплата</a>
