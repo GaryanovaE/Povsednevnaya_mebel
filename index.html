@@ -240,236 +240,63 @@
       </section>
 
       <!-- 3. Product Categories (10 Cards: 3x3 + 1 centered on desktop, 1 column on mobile) -->
+            <!-- 3. Product Categories (Hoff style tiles) -->
       <section id="catalog" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
         <div class="flex flex-col gap-2 mb-gutter-md md:mb-gutter-lg">
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Что мы делаем</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-3xl">Выберите нужную группу изделий, чтобы узнать ориентировочную стоимость под ваши размеры — также принимаем заказы и на другие виды мебели по вашим эскизам</p>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Что мы делаем</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-3xl">Выберите нужную группу изделий, чтобы посмотреть модели и оформить быстрый заказ</p>
         </div>
 
-        <!-- Mobile-only quick-jump category pills -->
-        <nav aria-label="Быстрый переход по категориям" class="md:hidden flex items-center gap-2 overflow-x-auto pb-3 mb-gutter-sm">
-          <a href="#cat-1" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Столы</a>
-          <a href="#cat-2" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Стулья</a>
-          <a href="#cat-3" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Комоды</a>
-          <a href="#cat-4" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Приставные лестницы</a>
-          <a href="#cat-5" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Зеркала</a>
-          <a href="#cat-6" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Тумбы ТВ</a>
-          <a href="#cat-7" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Прихожие</a>
-          <a href="#cat-8" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Гардеробные</a>
-          <a href="#cat-9" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Тумбы в ванную комнату</a>
-          <a href="#cat-10" class="shrink-0 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Другое</a>
-        </nav>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <button type="button" onclick="openQuizModal('Столы')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/stol.jpg" alt="Столы" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Столы</span>
+          </button>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
-          <!-- Card 1: Столы -->
-          <article id="cat-1" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Столы&#39;)" aria-label="Смотреть работы в категории Столы" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/stol.jpg" alt="Стол из массива дуба на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="f9dcec1c3d5b2de8===../../images/studio_cat_01_tables.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Столы</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 12 900 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Обеденные, письменные и журнальные столы с износостойким покрытием</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Столы&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Стулья')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/stul.jpg" alt="Стулья" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Стулья</span>
+          </button>
 
-          <!-- Card 2: Стулья -->
-          <article id="cat-2" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Стулья&#39;)" aria-label="Смотреть работы в категории Стулья" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/stul.jpg" alt="Деревянный стул на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="e84df30615590876===../../images/studio_cat_02_chairs.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Стулья</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 4 500 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Удобные стулья и табуреты для кухни и гостиной для любого интерьера</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Стулья&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Комоды')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/komod.jpg" alt="Комоды" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Комоды</span>
+          </button>
 
-          <!-- Card 3: Комоды -->
-          <article id="cat-3" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Комоды&#39;)" aria-label="Смотреть работы в категории Комоды" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/komod.jpg" alt="Деревянный комод на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="f2bc71f51e50ee11===../../images/studio_cat_03_dressers.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Комоды</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 18 500 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Вместительные комоды и тумбы с плавными направляющими под вашу планировку</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Комоды&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Приставные лестницы')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/lestnica.jpg" alt="Приставные лестницы" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Приставные лестницы</span>
+          </button>
 
-          <!-- Card 4: Приставные лестницы -->
-          <article id="cat-4" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Приставные лестницы&#39;)" aria-label="Смотреть работы в категории Приставные лестницы" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/lestnica.jpg" alt="Приставная деревянная лестница на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="f163a733e79444ce===../../images/studio_cat_04_ladders.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Приставные лестницы</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 8 900 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Устойчивые приставные деревянные лестницы для дома, библиотеки и гардеробной</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Приставные лестницы&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Зеркала')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/zerkalo.jpg" alt="Зеркала" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Зеркала</span>
+          </button>
 
-          <!-- Card 5: Зеркала -->
-          <article id="cat-5" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Зеркала&#39;)" aria-label="Смотреть работы в категории Зеркала" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/zerkalo.jpg" alt="Зеркало в деревянной раме на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="0737d62472eb7920===../../images/studio_cat_05_mirrors.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Зеркала</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 6 800 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Настенные и напольные зеркала в деревянной раме любого оттенка</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Зеркала&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Тумбы ТВ')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/tumbatv.jpg" alt="Тумбы ТВ" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Тумбы ТВ</span>
+          </button>
 
-          <!-- Card 6: Тумбы ТВ -->
-          <article id="cat-6" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Тумбы ТВ&#39;)" aria-label="Смотреть работы в категории Тумбы ТВ" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/tumbatv.jpg" alt="Тумба ТВ из массива на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="4f43845bd653a99e===../../images/studio_cat_06_tv.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Тумбы ТВ</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 14 500 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Лаконичные напольные и подвесные тумбы под телевизор с продуманным хранением проводов и техники</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Тумбы ТВ&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Прихожие')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/prihozhie.jpg" alt="Прихожие" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Прихожие</span>
+          </button>
 
-          <!-- Card 7: Прихожие -->
-          <article id="cat-7" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Прихожие&#39;)" aria-label="Смотреть работы в категории Прихожие" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/prihozhie.jpg" alt="Мебель для прихожей на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="1c14aa134cac2bcc===../../images/studio_cat_07_hallway.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Прихожие</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 19 900 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Функциональные вешалки, обувницы и системы хранения для компактных и просторных прихожих</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Прихожие&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Гардеробные')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/gardegobe.jpg" alt="Гардеробные" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Гардеробные</span>
+          </button>
 
-          <!-- Card 8: Гардеробные -->
-          <article id="cat-8" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Гардеробные&#39;)" aria-label="Смотреть работы в категории Гардеробные" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/gardegobe.jpg" alt="Деревянная гардеробная система на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="dc1f051e4b20f556===../../images/studio_cat_08_wardrobe.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Гардеробные</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 24 000 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Открытые и закрытые гардеробные системы с удобными полками, штангами и ящиками под ваши габариты</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Гардеробные&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Тумбы в ванную комнату')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/tumbavanna.jpg" alt="Тумбы в ванную комнату" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Тумбы в ванную комнату</span>
+          </button>
 
-          <!-- Card 9: Тумбы в ванную комнату -->
-          <article id="cat-9" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Тумбы в ванную комнату&#39;)" aria-label="Смотреть работы в категории Тумбы в ванную комнату" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/tumbavanna.jpg" alt="Тумба в ванную комнату из защищённого дерева на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="c6af49928a4988bd===../../images/studio_cat_09_bathroom.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Тумбы в ванную комнату</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums shrink-0">от 11 500 руб</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Влагостойкие тумбы под раковину и пеналы из защищённого дерева для ванной комнаты</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Тумбы в ванную комнату&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
-
-          <!-- Card 10: Другое (centered in 4th row on desktop) -->
-          <article id="cat-10" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-start-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
-            <button type="button" onclick="openGalleryModal(&#39;Другое&#39;)" aria-label="Смотреть работы в категории Другое" class="group block w-full aspect-[4/3] bg-light-surface overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <img src="katalog/inoe.png" alt="Индивидуальные проекты и образцы дерева на светлом фоне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="1ce62cdf2cf4969d===../../images/studio_cat_10_custom.jpg">
-            </button>
-            <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Другое</h3>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full shrink-0">Индивидуально</span>
-                </div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Изготовим нестандартную мебель по вашим эскизам, фото или размерам — подберём материалы и конструкцию под ваш бюджет и задачи</p>
-              </div>
-              <footer>
-                <button type="button" onclick="openCalcModal(&#39;Другое&#39;)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
-                  <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+          <button type="button" onclick="openQuizModal('Другое')" class="group relative h-40 sm:h-44 rounded-xl overflow-hidden bg-soft-sand border border-light-outline-variant text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="katalog/inoe.png" alt="Другое" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <span class="absolute top-3 left-3 right-3 font-title text-sm sm:text-base font-bold text-dark-charcoal bg-white/90 backdrop-blur-[2px] px-2.5 py-1 rounded-md w-fit max-w-[calc(100%-24px)] shadow-xs">Другое</span>
+          </button>
         </div>
       </section>
 
