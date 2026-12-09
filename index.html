@@ -196,27 +196,23 @@
 
     <main class="flex-1">
 
-      <!-- 2. Hero Section (Full-width with blurred darkened background & centered overlaid content) -->
-      <section id="hero" class="relative w-full overflow-hidden min-h-[440px] lg:min-h-[540px] flex items-center justify-center">
-        <img src="hero.jpg" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="2fddcdbbce6666bc===../../images/hero_interior.jpg">
-        <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
-        <div class="relative z-10 w-full max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg flex flex-col items-center text-center gap-gutter-md">
-          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-footer text-balance max-w-3xl">
-            Мебель под Ваш бюджет в наличии и на заказ напрямую из мастерской
-          </h1>
-          <p data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-on-footer text-pretty max-w-2xl">
-            Столы, стулья, комоды, лестницы, зеркала, тумбы, прихожие и гардеробы по вашим размерам — честная цена без наценок маркетплейсов
-          </p>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 w-full sm:w-auto">
-            <!-- COMPONENT: button-primary -->
-            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuizModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
-              <span data-design-text-token="label-lg">Рассчитать стоимость</span>
-            </button>
-
-            <!-- COMPONENT: button-secondary -->
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openCalcModal(&#39;Консультация мастера&#39;)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
-              <span data-design-text-token="label-lg">Заказать звонок</span>
-            </button>
+           <!-- 2. Hero Section -->
+      <section id="hero" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg pt-gutter-md lg:pt-gutter-lg">
+        <div class="relative w-full rounded-xl overflow-hidden border border-light-outline-variant min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center">
+          <img src="hero.jpg" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" aria-hidden="true"></div>
+          <div class="relative z-10 w-full px-6 sm:px-10 lg:px-14 py-10 lg:py-14 flex flex-col items-start text-left gap-4 max-w-2xl">
+            <h1 class="font-headline text-2xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
+              Мебель под Ваш бюджет в наличии и на заказ напрямую из мастерской
+            </h1>
+            <p class="font-body text-base sm:text-lg lg:text-[19px] leading-relaxed text-white/95">
+              Столы, стулья, комоды, лестницы, зеркала, тумбы, прихожие и гардеробы по вашим размерам — честная цена без наценок маркетплейсов
+            </p>
+            <div class="pt-2 w-full sm:w-auto">
+              <button type="button" onclick="openQuizModal()" class="w-full sm:w-auto inline-flex items-center justify-center bg-light-primary text-white px-7 py-3.5 rounded-md font-body text-base font-bold hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer shadow-sm">
+                Быстрый заказ
+              </button>
+            </div>
           </div>
         </div>
       </section>
