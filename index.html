@@ -261,79 +261,79 @@
         </div>
       </section>
 
-           <!-- 3. Product Categories (Hoff-style compact asymmetric rows) -->
-    <section id="catalog" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-6 pb-8 lg:pt-7 lg:pb-10">
+               <!-- 3. Product Categories (Hoff-style compact asymmetric rows: 5 + 4) -->
+    <section id="catalog" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-5 pb-8 lg:pt-6 lg:pb-10">
       <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-4 lg:mb-5">
         <h2 class="font-headline text-headline-lg-mobile md:text-[28px] font-bold text-light-on-surface">Что мы делаем</h2>
         <p class="font-body text-body-md text-light-on-surface-variant">Выберите группу изделий, чтобы посмотреть модели и оформить быстрый заказ</p>
       </div>
 
-      <!-- Сетка: на мобильных 2 колонки, на десктопе 2 ряда (5 + 4) с разной шириной карточек как на Hoff -->
+      <!-- Сетка: на мобильных 2 колонки, на десктопе строго 2 ряда (5 в первом + 4 во втором) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-3 sm:gap-3.5">
 
-        <!-- 1 ряд (5 карточек) -->
-        <button type="button" onclick="openQuizModal('Столы')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(19%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <!-- 1 ряд (5 карточек разной ширины) -->
+        <button type="button" onclick="openQuizModal('Столы')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(18%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Столы
           </span>
-          <img src="katalog/stol.jpg" alt="Столы" class="absolute bottom-0 right-0 w-[62%] h-[68%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/stol.jpg" alt="Столы" class="absolute bottom-0 right-0 w-[60%] h-[68%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openQuizModal('Стулья')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(17%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <button type="button" onclick="openQuizModal('Стулья')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(16%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Стулья
           </span>
-          <img src="katalog/stul.jpg" alt="Стулья" class="absolute bottom-0 right-0 w-[58%] h-[70%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/stul.jpg" alt="Стулья" class="absolute bottom-0 right-0 w-[56%] h-[70%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openQuizModal('Комоды')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(20%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <button type="button" onclick="openQuizModal('Комоды')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(19%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Комоды
           </span>
-          <img src="katalog/komod.jpg" alt="Комоды" class="absolute bottom-0 right-0 w-[62%] h-[68%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/komod.jpg" alt="Комоды" class="absolute bottom-0 right-0 w-[60%] h-[68%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openQuizModal('Приставные лестницы')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(26%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <button type="button" onclick="openQuizModal('Приставные лестницы')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(25%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Приставные лестницы
           </span>
-          <img src="katalog/lestnica.jpg" alt="Приставные лестницы" class="absolute bottom-0 right-0 w-[54%] h-[70%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/lestnica.jpg" alt="Приставные лестницы" class="absolute bottom-0 right-0 w-[52%] h-[70%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openQuizModal('Зеркала')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(18%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <button type="button" onclick="openQuizModal('Зеркала')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(17%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Зеркала
           </span>
-          <img src="katalog/zerkalo.jpg" alt="Зеркала" class="absolute bottom-0 right-0 w-[56%] h-[70%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/zerkalo.jpg" alt="Зеркала" class="absolute bottom-0 right-0 w-[54%] h-[70%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <!-- 2 ряд (4 карточки — автоматически шире первого ряда, как на Hoff) -->
-        <button type="button" onclick="openQuizModal('Тумбы ТВ')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(24%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <!-- 2 ряд (4 карточки разной ширины, без 3-го ряда) -->
+        <button type="button" onclick="openQuizModal('Тумбы ТВ')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(22%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Тумбы ТВ
           </span>
-          <img src="katalog/tumbatv.jpg" alt="Тумбы ТВ" class="absolute bottom-0 right-0 w-[62%] h-[68%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/tumbatv.jpg" alt="Тумбы ТВ" class="absolute bottom-0 right-0 w-[60%] h-[68%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openQuizModal('Прихожие')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(23%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <button type="button" onclick="openQuizModal('Прихожие')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(21%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Прихожие
           </span>
-          <img src="katalog/prihozhie.jpg" alt="Прихожие" class="absolute bottom-0 right-0 w-[58%] h-[72%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/prihozhie.jpg" alt="Прихожие" class="absolute bottom-0 right-0 w-[56%] h-[72%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openQuizModal('Гардеробные')" class="group relative h-[128px] sm:h-[144px] lg:w-[calc(25%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <button type="button" onclick="openQuizModal('Гардеробные')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(23%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Гардеробные
           </span>
-          <img src="katalog/garderobe.jpg" alt="Гардеробные" class="absolute bottom-0 right-0 w-[58%] h-[72%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/gardegobe.jpg" alt="Гардеробные" class="absolute bottom-0 right-0 w-[56%] h-[72%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openQuizModal('Тумбы в ванную комнату')" class="col-span-2 sm:col-span-1 group relative h-[128px] sm:h-[144px] lg:w-[calc(28%-11px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
-          <span class="relative z-10 block pt-3.5 pl-3.5 pr-2 font-title text-[15px] sm:text-[16px] font-bold leading-tight text-dark-charcoal group-hover:text-light-primary transition-colors">
+        <button type="button" onclick="openQuizModal('Тумбы в ванную комнату')" class="col-span-2 sm:col-span-1 group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[132px] sm:h-[148px] lg:w-[calc(28%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#EAECEF] hover:bg-[#E1E4E8] transition-colors text-left cursor-pointer">
+          <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Тумбы в ванную комнату
           </span>
-          <img src="katalog/tumbavanna.png" alt="Тумбы в ванную комнату" class="absolute bottom-0 right-0 w-[55%] h-[72%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
+          <img src="katalog/tumbavanna.png" alt="Тумбы в ванную комнату" class="absolute bottom-0 right-0 w-[52%] h-[72%] object-contain object-right-bottom mix-blend-multiply transition-transform duration-300 group-hover:scale-105">
         </button>
 
       </div>
