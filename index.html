@@ -241,7 +241,7 @@
     <main class="flex-1">
 
            <!-- 2. Hero Section -->
-      <section id="hero" class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-lg pt-gutter-md lg:pt-gutter-lg">
+      <section id="hero" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-gutter-md lg:pt-gutter-lg">
         <div class="relative w-full rounded-xl overflow-hidden border border-light-outline-variant min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center">
           <img src="hero.jpg" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
           <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" aria-hidden="true"></div>
@@ -339,55 +339,49 @@
       </div>
     </section>
 
-      <!-- 4. Our Works (10 square photos without captions: 2x5 on mobile, 5x2 on desktop) -->
-      <section id="works" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
-        <div class="flex flex-col gap-2 mb-gutter-lg">
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Наши работы</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Реальные изделия в квартирах и домах наших заказчиков</p>
-        </div>
+          <!-- 4. Our Works (8 large square photos: 2x4 on mobile, 4x2 on desktop) -->
+    <section id="works" class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
+      <div class="flex flex-col gap-2 mb-gutter-lg">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Наши работы</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Реальные изделия в квартирах и домах наших заказчиков</p>
+      </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-sm sm:gap-gutter-md">
-          <button type="button" onclick="openLightboxFromWorks(0)" aria-label="Открыть фото: обеденный стол со скамьёй" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/1.jpg" alt="Выполненный заказ: обеденный стол со скамьёй" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="f693e2abc99ffb3e===../../images/work_01.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(1)" aria-label="Открыть фото: письменный стол у окна" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/2.jpg" alt="Выполненный заказ: письменный стол у окна" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="b39feb87dc3aa823===../../images/work_02.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(2)" aria-label="Открыть фото: деревянный комод в спальне" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/3.jpg" alt="Выполненный заказ: деревянный комод в спальне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="cbe381604fdbe58e===../../images/work_03.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(3)" aria-label="Открыть фото: круглый стол со стульями" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/4.jpg" alt="Выполненный заказ: круглый стол со стульями" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="ec6a5244d79cba81===../../images/work_04.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(4)" aria-label="Открыть фото: дубовые ступени лестницы" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/5.jpg" alt="Выполненный заказ: дубовые ступени лестницы" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="fc6f8b3d9d72d812===../../images/work_05.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(5)" aria-label="Открыть фото: напольное зеркало в раме" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/6.jpg" alt="Выполненный заказ: напольное зеркало в раме" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="a89d461e3d1d61f5===../../images/work_06.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(6)" aria-label="Открыть фото: тумба под телевизор" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/7.jpg" alt="Выполненный заказ: тумба под телевизор" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="c15892e8fb7cfc28===../../images/work_07.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(7)" aria-label="Открыть фото: барный стол с табуретами" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/8.jpg" alt="Выполненный заказ: барный стол с табуретами" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="0eecb82f4f27f266===../../images/work_08.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(8)" aria-label="Открыть фото: обувница-скамья в прихожей" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/9.jpg" alt="Выполненный заказ: обувница-скамья в прихожей" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="ff96e1998c5da761===../../images/work_09.jpg">
-          </button>
-          <button type="button" onclick="openLightboxFromWorks(9)" aria-label="Открыть фото: овальный журнальный столик" class="group aspect-square rounded-md overflow-hidden bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
-            <img src="portfolio/10.jpg" alt="Выполненный заказ: овальный журнальный столик" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-stitch-original-src="39db314771df36f5===../../images/work_10.jpg">
-          </button>
-        </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+        <button type="button" onclick="openLightboxFromWorks(0)" aria-label="Открыть фото: обеденный стол со скамьёй" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/1.jpg" alt="Выполненный заказ: обеденный стол со скамьёй" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+        <button type="button" onclick="openLightboxFromWorks(1)" aria-label="Открыть фото: письменный стол у окна" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/2.jpg" alt="Выполненный заказ: письменный стол у окна" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+        <button type="button" onclick="openLightboxFromWorks(2)" aria-label="Открыть фото: деревянный комод в спальне" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/3.jpg" alt="Выполненный заказ: деревянный комод в спальне" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+        <button type="button" onclick="openLightboxFromWorks(3)" aria-label="Открыть фото: круглый стол со стульями" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/4.jpg" alt="Выполненный заказ: круглый стол со стульями" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+        <button type="button" onclick="openLightboxFromWorks(4)" aria-label="Открыть фото: дубовые ступени лестницы" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/5.jpg" alt="Выполненный заказ: дубовые ступени лестницы" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+        <button type="button" onclick="openLightboxFromWorks(5)" aria-label="Открыть фото: напольное зеркало в раме" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/6.jpg" alt="Выполненный заказ: напольное зеркало в раме" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+        <button type="button" onclick="openLightboxFromWorks(6)" aria-label="Открыть фото: тумба под телевизор" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/7.jpg" alt="Выполненный заказ: тумба под телевизор" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+        <button type="button" onclick="openLightboxFromWorks(7)" aria-label="Открыть фото: барный стол с табуретами" class="group aspect-square rounded-xl overflow-hidden bg-light-surface-container-high cursor-pointer">
+          <img src="portfolio/8.jpg" alt="Выполненный заказ: барный стол с табуретами" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+      </div>
 
-        <div class="mt-gutter-lg flex justify-center">
-          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openGalleryModal()" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 rounded-md font-body text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
-            <span data-design-text-token="label-lg">Смотреть все работы</span>
-          </button>
-        </div>
-      </section>
+      <div class="mt-gutter-lg flex justify-center">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openGalleryModal()" class="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-light-outline-variant bg-white hover:bg-soft-sand font-label text-label-lg text-light-on-surface transition-colors cursor-pointer">
+          <span data-design-text-token="label-lg">Смотреть все работы</span>
+        </button>
+      </div>
+    </section>
 
       <!-- 5. Why Trust Us (4 clean borderless items with green checkmarks) -->
-      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+      <section class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
         <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-lg">Почему нам доверяют</h2>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-start">
@@ -418,7 +412,7 @@
       </section>
 
       <!-- 6. How It Works, Payment & Delivery (Compact Combined Block) -->
-      <section id="delivery" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+      <section id="delivery" class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
         <div class="bg-light-surface-container border border-light-outline-variant rounded-xl p-5 sm:p-8 flex flex-col gap-gutter-lg">
           <div>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-md">Как мы работаем</h2>
@@ -499,7 +493,7 @@
       </section>
 
       <!-- 7. Client Reviews (Horizontal scroll on mobile, 3-col grid on desktop) -->
-      <section id="reviews" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+      <section id="reviews" class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
         <div class="flex flex-col gap-2 mb-gutter-lg">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Отзывы заказчиков</h2>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Честные впечатления тех, кто уже заказывал у нас</p>
@@ -539,7 +533,7 @@
       </section>
 
       <!-- 8. Individual Calculation Banner -->
-      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+      <section class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
         <div class="relative rounded-xl overflow-hidden border border-light-outline-variant">
           <img src="rascet.jpg" alt="Столярная мастерская" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="430e086e3c6982f8===../../images/banner_workshop.jpg">
           <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
@@ -565,7 +559,7 @@
       </section>
 
       <!-- 9. FAQ (5 expandable questions) -->
-      <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+      <section class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
         <div class="max-w-3xl mx-auto">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-lg">Частые вопросы</h2>
 
@@ -625,7 +619,7 @@
       </section>
 
       <!-- 10. Workshop & Map (3 small workshop photos + interactive map placeholder) -->
-      <section id="contacts" class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section-lg">
+      <section id="contacts" class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
         <div class="flex flex-col gap-2 mb-gutter-lg">
           <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Наша мастерская</h2>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Приезжайте посмотреть образцы дерева и убедиться в качестве обработки</p>
@@ -671,7 +665,7 @@
 
     <!-- 11. Footer -->
     <footer class="bg-footer-charcoal text-on-footer border-t border-light-outline-variant">
-      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-gutter-xl flex flex-col gap-gutter-lg">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
                     <!-- 1-я колонка -->
           <div class="flex flex-col items-center text-center gap-2">
