@@ -140,13 +140,15 @@
             <header class="sticky top-0 z-40 w-full bg-light-surface border-b border-light-outline-variant shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
       <div class="max-w-[1280px] mx-auto px-3 sm:px-6 min-h-[72px] sm:h-16 py-2 sm:py-0 flex items-center justify-between gap-2">
         <!-- Логотип и название в 2 строки на мобильном -->
-         <a href="#hero" class="flex items-center shrink-0">
+         <div class="flex items-center gap-6 lg:gap-8">
+        <a href="#hero" class="flex items-center shrink-0">
           <span class="font-title text-xl sm:text-[26px] text-light-primary font-extrabold tracking-tight leading-none" style="-webkit-text-stroke: 0.4px currentColor;">
             Повседневная мебель
           </span>
         </a>
 
         <!-- Десктопное меню -->
+          <nav class="hidden lg:flex items-center gap-6">
                   <!-- Кнопка Каталог с выпадающим меню как у Hoff -->
           <div class="relative" id="catalog-dropdown-wrapper">
             <button type="button" id="catalog-dropdown-btn" class="inline-flex items-center gap-2 bg-light-primary text-white px-4 py-2 rounded-md font-label text-label-lg font-bold hover:bg-primary-hover transition-colors cursor-pointer">
@@ -175,6 +177,7 @@
           <a href="#reviews" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Отзывы</a>
           <a href="#contacts" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Контакты</a>
         </nav>
+          </div>  
 
         <!-- Правая часть: уменьшенный логотип MAX, телефон и кнопка бургера -->
         <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
