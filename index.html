@@ -140,7 +140,7 @@
             <header class="sticky top-0 z-40 w-full bg-light-surface border-b border-light-outline-variant shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
       <div class="max-w-[1440px] mx-auto px-3 sm:px-6 min-h-[72px] sm:h-16 py-2 sm:py-0 flex items-center justify-between gap-2">
         <!-- Логотип и название в 2 строки на мобильном -->
-         <div class="flex items-center gap-6 lg:gap-8">
+         <div class="flex items-center gap-6 lg:gap-8 flex-1">
         <a href="#hero" class="flex items-center shrink-0">
           <span class="font-title text-xl sm:text-[26px] text-light-primary font-extrabold tracking-tight leading-none" style="-webkit-text-stroke: 0.4px currentColor;">
             Повседневная мебель
@@ -148,7 +148,7 @@
         </a>
 
         <!-- Десктопное меню -->
-          <nav class="hidden lg:flex items-center gap-6">
+          <nav class="hidden lg:flex items-center flex-1">
                   <!-- Кнопка Каталог с выпадающим меню как у Hoff -->
           <div class="relative" id="catalog-dropdown-wrapper">
             <button type="button" id="catalog-dropdown-btn" class="inline-flex items-center gap-2 bg-light-primary text-white px-4 py-2 rounded-md font-label text-label-lg font-bold hover:bg-primary-hover transition-colors cursor-pointer">
@@ -172,10 +172,13 @@
               </div>
             </div>
           </div>
-          <a href="#works" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Наши работы</a>
-          <a href="#delivery" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Доставка и оплата</a>
-          <a href="#reviews" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Отзывы</a>
-          <a href="#contacts" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Контакты</a>
+                 <div class="mx-auto flex items-center gap-6">
+         <a href="#works" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Наши работы</a>
+         <a href="#delivery" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Доставка и оплата</a>
+         <a href="#reviews" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Отзывы</a>
+         <a href="#contacts" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Контакты</a>
+       </div>
+
         </nav>
           </div>  
 
