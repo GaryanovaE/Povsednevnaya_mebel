@@ -624,86 +624,26 @@
 
       <!-- 8. Individual Calculation Banner -->
       <section class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
-        <div class="relative rounded-xl overflow-hidden border border-light-outline-variant">
-          <img src="rascet.jpg" alt="Столярная мастерская" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true" data-stitch-original-src="430e086e3c6982f8===../../images/banner_workshop.jpg">
-          <div class="absolute inset-0 bg-light-scrim/75" aria-hidden="true"></div>
-          <div class="relative z-10 px-5 py-10 sm:px-10 sm:py-14 flex flex-col items-center text-center gap-gutter-md">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-footer text-balance max-w-2xl">
-              Расчет стоимости мебели по вашему заказу
+               <div class="relative rounded-2xl overflow-hidden border border-light-outline-variant">
+          <img src="rascet.jpg" alt="Мастерская повседневной мебели" class="absolute inset-0 w-full h-full object-cover blur-xs scale-105" aria-hidden="true">
+          <div class="absolute inset-0 bg-black/75" aria-hidden="true"></div>
+          <div class="relative z-10 px-5 py-10 sm:px-10 sm:py-12 flex flex-col items-center text-center gap-4">
+            <h2 class="font-headline text-2xl md:text-3xl font-bold text-white max-w-2xl">
+              Поможем подобрать мебель из наличия
             </h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-footer-muted max-w-xl">
-              Оставьте имя и телефон — мастер перезвонит, уточнит размеры и назовёт точную стоимость
+            <p class="font-body text-sm sm:text-base text-white/80 max-w-xl">
+              Оставьте имя и телефон — подскажем по наличию моделей, габаритам, оттенкам и оформим быструю отгрузку
             </p>
             <form id="banner-calc-form" class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-3 mt-1">
-              <input type="text" name="name" required placeholder="Ваше имя" aria-label="Ваше имя" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
-              <button type="submit" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-5 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
-                <span data-design-text-token="label-lg">Рассчитать стоимость</span>
+              <input type="text" name="name" required placeholder="Ваше имя" aria-label="Ваше имя" class="w-full rounded-xl bg-white border border-light-outline-variant px-4 py-3 text-sm text-dark-charcoal focus:outline-none focus:border-light-primary">
+              <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон" class="w-full rounded-xl bg-white border border-light-outline-variant px-4 py-3 text-sm text-dark-charcoal focus:outline-none focus:border-light-primary">
+              <button type="submit" class="w-full inline-flex items-center justify-center bg-light-primary hover:bg-primary-hover text-white px-5 py-3 rounded-xl font-label text-sm font-bold transition-colors cursor-pointer">
+                <span>Получить консультацию</span>
               </button>
             </form>
-            <p id="banner-calc-success" class="hidden font-label text-label-lg text-on-footer bg-success px-4 py-2 rounded-md">
-              Спасибо! Заявка принята — мастер свяжется с вами в ближайшее время
+            <p id="banner-calc-success" class="hidden font-label text-sm text-white bg-success px-4 py-2 rounded-lg">
+              Спасибо! Заявка принята — свяжемся с вами в ближайшее время
             </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. FAQ (5 expandable questions) -->
-      <section class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
-        <div class="max-w-3xl mx-auto">
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-gutter-lg">Частые вопросы</h2>
-
-          <!-- COMPONENT: accordion-group -->
-          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-3">
-            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4" open>
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Сколько времени занимает изготовление мебели?</span>
-                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
-              </summary>
-              <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Большинство заказов — столы, стулья, зеркала и комоды — мы изготавливаем за 3–7 рабочих дней, а сложные лестницы занимают до 10–14 дней</p>
-              </div>
-            </details>
-
-            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Из каких пород дерева вы работаете?</span>
-                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
-              </summary>
-              <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Основу составляют камерно-сушеный дуб, ясень, бук и сосна, а также качественный мебельный щит — поможем подобрать породу под ваш бюджет</p>
-              </div>
-            </details>
-
-            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Можно ли заказать мебель по индивидуальным размерам или фото?</span>
-                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
-              </summary>
-              <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Да, это наш основной профиль — пришлите размеры ниши или понравившееся фото, и мы подготовим чертёж и подгоним габариты до миллиметра</p>
-              </div>
-            </details>
-
-            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Какая гарантия на изделия?</span>
-                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
-              </summary>
-              <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мы даём официальную гарантию 24 месяца на конструкцию, склейку и фурнитуру — все изделия покрываются влагостойким маслом или матовым лаком</p>
-              </div>
-            </details>
-
-            <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4">
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
-                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Как происходит оплата и доставка в другие города?</span>
-                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
-              </summary>
-              <div class="pt-3 mt-3 border-t border-light-outline-variant">
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">По Москве и МО доставляем своим транспортом с оплатой по QR-коду, картой или наличными при получении, а в регионы отправляем надёжно упакованный груз через ТК</p>
-              </div>
-            </details>
           </div>
         </div>
       </section>
