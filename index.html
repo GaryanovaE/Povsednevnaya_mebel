@@ -232,35 +232,39 @@
         </div>
 
         <!-- Десктопное меню по центру -->
-        <nav class="hidden lg:flex items-center">
+              <!-- Десктопное меню по центру + правая группа -->
+        <nav class="hidden lg:flex items-center flex-1 justify-between w-full">
+          <!-- Ссылки меню (слева внутри nav) -->
           <div class="flex items-center gap-6">
             <a href="#works" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Наши работы</a>
             <a href="#delivery" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Доставка и оплата</a>
             <a href="#reviews" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Отзывы</a>
             <a href="#contacts" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Контакты</a>
           </div>
-        </nav>  
 
-        <!-- Правая часть: уменьшенный логотип MAX, телефон и кнопка бургера -->
-        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0 ml-auto">
-         <a href="https://max.ru" target="_blank" rel="noopener noreferrer" aria-label="Написать в мессенджер MAX" class="inline-flex items-center justify-center px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg border border-light-outline-variant bg-soft-sand hover:border-light-primary hover:bg-light-primary-container transition-colors shadow-xs">
-          <img src="dark.png" alt="MAX" class="h-4 sm:h-5 w-auto object-contain">
-        </a>
+          <!-- Правая часть: уменьшенный логотип MAX, телефон и корзина (ПРИЖАТЫ ВПРАВО) -->
+          <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" aria-label="Написать в мессенджер MAX" class="inline-flex items-center justify-center px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg border border-light-outline-variant bg-soft-sand hover:border-light-primary hover:bg-light-primary-container transition-colors shadow-xs">
+              <img src="dark.png" alt="MAX" class="h-4 sm:h-5 w-auto object-contain">
+            </a>
 
-          <a href="tel:+79063566117" class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface tabular-nums hover:text-light-secondary transition-colors">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
-            <span>+7 906 356-61-17</span>
-          </a>
-        <!-- Кнопка Корзина -->
-        <button type="button" onclick="openCartModal()" aria-label="Открыть корзину" class="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-light-outline-variant bg-white hover:border-light-primary hover:bg-soft-sand transition-colors cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">shopping_cart</span>
-          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-white font-label text-[11px] font-bold">0</span>
+            <a href="tel:+79063566117" class="hidden sm:inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface tabular-nums hover:text-light-secondary transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span>+7 906 356-61-17</span>
+            </a>
+            
+            <!-- Кнопка Корзина -->
+            <button type="button" onclick="openCartModal()" aria-label="Открыть корзину" class="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-light-outline-variant bg-white hover:border-light-primary hover:bg-soft-sand transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">shopping_cart</span>
+              <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-white font-label text-[11px] font-bold">0</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Кнопка мобильного меню (бургер) остается снаружи nav, так как она нужна на мобильных -->
+        <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" class="lg:hidden p-2 -mr-1 rounded-lg text-light-on-surface hover:bg-light-surface-container flex items-center justify-center">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]">menu</span>
         </button>
-          <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" class="lg:hidden p-2 -mr-1 rounded-lg text-light-on-surface hover:bg-light-surface-container flex items-center justify-center">
-            <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]">menu</span>
-          </button>
-      </div>
-
       <!-- Выпадающее мобильное меню с крестиком закрытия -->
       <div id="mobile-menu" class="hidden lg:hidden bg-light-surface border-b border-light-outline-variant px-4 py-4 shadow-lg">
         <div class="hidden lg:block bg-white">
