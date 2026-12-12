@@ -1604,16 +1604,15 @@
       }
     };
 
-    let shoppingCart = new Proxy(_cartData, cartArrayHandler);
+        let _cartProxy = new Proxy(_cartData, cartArrayHandler);
     Object.defineProperty(window, 'shoppingCart', {
-      get() { return shoppingCart; },
+      get() { return _cartProxy; },
       set(val) {
         _cartData = Array.isArray(val) ? val : [];
-        shoppingCart = new Proxy(_cartData, cartArrayHandler);
+        _cartProxy = new Proxy(_cartData, cartArrayHandler);
         saveCartData();
       }
     });
-
 
     function formatPrice(num) {
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
