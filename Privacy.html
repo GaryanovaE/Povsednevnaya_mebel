@@ -42,7 +42,7 @@
         </span>
       </a>
 
-      <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface hover:bg-primary-soft text-charcoal hover:text-primary font-semibold text-sm transition-colors">
+       <a href="index.html" onclick="goBackToCart(event)" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface hover:bg-primary-soft text-charcoal hover:text-primary font-semibold text-sm transition-colors">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
         <span>На главную</span>
       </a>
@@ -183,8 +183,8 @@
     </div>
 
     <!-- Кнопка возврата снизу -->
-    <div class="mt-10 pt-6 border-t border-gray-200 flex justify-start">
-      <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-colors">
+     <div class="mt-10 pt-6 border-t border-gray-200 flex justify-start">
+      <a href="index.html" onclick="goBackToCart(event)" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-colors">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
         <span>Вернуться в каталог мебели</span>
       </a>
@@ -232,6 +232,18 @@
       </div>
     </div>
   </footer>
+  <script>
+    function goBackToCart(e) {
+      e.preventDefault();
+      // Закрываем текущую вкладку политики — браузер автоматически вернёт на вкладку с корзиной
+      window.close();
+      // Если страница была открыта не в новой вкладке и браузер не дал её закрыть — переходим на главную
+      setTimeout(function () {
+        window.location.href = 'index.html';
+      }, 150);
+    }
+  </script>
 
+  
 </body>
 </html>
