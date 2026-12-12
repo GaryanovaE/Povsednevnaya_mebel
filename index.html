@@ -826,13 +826,23 @@
           <span class="font-body text-base text-light-on-surface-variant">Итого:</span>
           <span id="cart-total-price" class="font-title text-2xl font-extrabold text-light-on-surface">0 ₽</span>
         </div>
-        <form id="cart-order-form" class="space-y-2.5">
+               <form id="cart-order-form" class="space-y-2.5">
           <input type="text" id="cart-user-name" required placeholder="Ваше имя" class="w-full px-3.5 py-2.5 rounded-lg border border-light-outline-variant bg-white text-sm focus:outline-none focus:border-light-primary">
           <input type="tel" id="cart-user-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-3.5 py-2.5 rounded-lg border border-light-outline-variant bg-white text-sm focus:outline-none focus:border-light-primary">
-          <button type="submit" class="w-full py-3 rounded-lg bg-light-primary hover:bg-primary-hover text-white font-label font-bold text-base transition-colors cursor-pointer">
+          <textarea id="cart-user-comment" rows="2" placeholder="Примечание к заказу (адрес доставки, комментарий)" class="w-full px-3.5 py-2 rounded-lg border border-light-outline-variant bg-white text-sm focus:outline-none focus:border-light-primary resize-none"></textarea>
+
+          <label class="flex items-start gap-2 pt-1 cursor-pointer select-none">
+            <input type="checkbox" id="cart-privacy-check" required class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary accent-[#FF5A00] cursor-pointer shrink-0">
+            <span class="font-body text-xs text-light-on-surface-variant leading-snug">
+              Я согласен с <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-light-primary underline hover:text-primary-hover">Политикой обработки персональных данных</a>
+            </span>
+          </label>
+
+          <button type="submit" id="cart-submit-btn" disabled class="w-full py-3 rounded-lg bg-light-primary hover:bg-primary-hover disabled:bg-light-outline disabled:opacity-60 disabled:cursor-not-allowed text-white font-label font-bold text-base transition-colors cursor-pointer">
             Оформить заказ
           </button>
         </form>
+
         <div id="cart-order-success" class="hidden p-3.5 rounded-lg bg-success/10 border border-success text-success text-sm font-semibold text-center">
           Спасибо! Заказ принят. Мы свяжемся с вами в ближайшее время.
         </div>
@@ -1904,16 +1914,81 @@ function closeCartModal() {
 const drawer = document.getElementById('cart-drawer');
 if (drawer) drawer.classList.add('hidden');
 }
-const cartForm = document.getElementById('cart-order-form');
-if (cartForm) {
-cartForm.addEventListener('submit', (e) => {
-e.preventDefault();
-shoppingCart = [];
-updateCartUI();
-const successEl = document.getElementById('cart-order-success');
-if (successEl) successEl.classList.remove('hidden');
-});
-}   
+    // =========================================================================
+    // ОТПРАВКА ЗАКАЗА ИЗ КОРЗИНЫ НА EMAIL ЧЕРЕЗ WEB3FORMS
+    // =========================================================================
+    const WEB3FORMS_KEY = '039e94ed-3e5e-4cad-ba93-3956811b8873';
+
+    const cartForm = document.getElementById('cart-order-form');
+    const privacyCheck = document.getElementById('cart-privacy-check');
+    const cartSubmitBtn = document.getElementById('cart-submit-btn');
+
+    if (privacyCheck && cartSubmitBtn) {
+      privacyCheck.addEventListener('change', () => {
+        cartSubmitBtn.disabled = !privacyCheck.checked;
+      });
+    }
+
+    if (cartForm) {
+      cartForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (shoppingCart.length === 0) return;
+        if (privacyCheck && !privacyCheck.checked) return;
+
+        const nameVal = document.getElementById('cart-user-name').value.trim();
+        const phoneVal = document.getElementById('cart-user-phone').value.trim();
+        const commentEl = document.getElementById('cart-user-comment');
+        const commentVal = commentEl ? commentEl.value.trim() : '';
+
+        const orderLines = shoppingCart.map((item, idx) =>
+          (idx + 1) + '. ' + item.title + ' (' + item.variantLabel + ') — ' + item.qty + ' шт. × ' + formatPrice(item.price)
+        ).join('\n');
+        const totalSum = shoppingCart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        if (cartSubmitBtn) {
+          cartSubmitBtn.disabled = true;
+          cartSubmitBtn.textContent = 'Отправляем заказ...';
+        }
+
+        try {
+          const response = await fetch('https://web3forms.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: 'Новый заказ с сайта «Повседневная мебель»',
+              from_name: 'Повседневная мебель',
+              'Имя покупателя': nameVal,
+              'Телефон': phoneVal,
+              'Примечание к заказу': commentVal || 'Без примечания',
+              'Состав заказа': orderLines,
+              'Итого к оплате': formatPrice(totalSum)
+            })
+          });
+
+          const result = await response.json();
+          if (!result.success) throw new Error(result.message || 'Ошибка отправки');
+
+          shoppingCart = [];
+          updateCartUI();
+          cartForm.reset();
+          if (cartSubmitBtn) cartSubmitBtn.disabled = true;
+          const successEl = document.getElementById('cart-order-success');
+          if (successEl) successEl.classList.remove('hidden');
+        } catch (err) {
+          alert('Не удалось отправить заказ автоматически. Пожалуйста, позвоните нам или напишите в MAX.');
+          if (cartSubmitBtn && privacyCheck) cartSubmitBtn.disabled = !privacyCheck.checked;
+        } finally {
+          if (cartSubmitBtn) {
+            cartSubmitBtn.textContent = 'Оформить заказ';
+          }
+        }
+      });
+    }
+   
   </script>
 <script>
   (function() {
