@@ -532,80 +532,80 @@
       </div>
     </section>
 
-                      <!-- 6. Payment, Delivery & Assembly (Photo background + clean columns with vertical dividers) -->
+                         <!-- 6. Payment, Delivery & Assembly (Lighter photo filter + generous mobile spacing) -->
     <section id="delivery" class="max-w-[1440px] mx-auto px-3 sm:px-6 py-section-sm lg:py-section-lg">
       <div class="relative rounded-2xl overflow-hidden border border-light-outline-variant">
-        <!-- Фоновое фото и затемнение для идеальной читаемости текста -->
-        <img src="rascet.jpg" alt="Мастерская повседневной мебели" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
-        <div class="absolute inset-0 bg-gradient-to-br from-black/85 via-black/78 to-black/70" aria-hidden="true"></div>
+        <!-- Осветлённое фоновое фото и мягкое затемнение -->
+        <img src="rascet.jpg" alt="Мастерская повседневной мебели" class="absolute inset-0 w-full h-full object-cover brightness-125" aria-hidden="true">
+        <div class="absolute inset-0 bg-gradient-to-br from-black/65 via-black/55 to-black/45" aria-hidden="true"></div>
 
-        <div class="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col gap-8 text-white">
+        <div class="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col gap-9 text-white">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-white">Оплата, доставка и сборка</h2>
 
-          <!-- 4 колонки с текстом и вертикальными разделителями на десктопе -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-white/20">
+          <!-- 4 колонки: на мобильном с большими отступами и линиями, на десктопе с вертикальными разделителями -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y divide-white/15 sm:divide-y-0 sm:gap-7 lg:gap-0 lg:divide-x lg:divide-white/25">
             <!-- 1. Предоплата -->
-            <div class="flex flex-col gap-2.5 lg:pr-6">
+            <div class="flex flex-col gap-2.5 pb-6 sm:pb-0 lg:pr-6">
               <div class="flex items-center gap-2.5">
                 <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">payments</span>
                 <h3 class="font-title text-[17px] font-bold text-white">Полная предоплата</h3>
               </div>
-              <p class="font-body text-body-md text-white/80 leading-relaxed">
+              <p class="font-body text-body-md text-white/90 leading-relaxed">
                 Заказ передаётся на отгрузку или доставку после полной предоплаты выбранной модели
               </p>
             </div>
 
             <!-- 2. Доставка и самовывоз -->
-            <div class="flex flex-col gap-2.5 lg:px-6">
+            <div class="flex flex-col gap-2.5 py-6 sm:py-0 lg:px-6">
               <div class="flex items-center gap-2.5">
                 <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">local_shipping</span>
                 <h3 class="font-title text-[17px] font-bold text-white">Доставка или самовывоз</h3>
               </div>
-              <p class="font-body text-body-md text-white/80 leading-relaxed">
+              <p class="font-body text-body-md text-white/90 leading-relaxed">
                 Доставка оплачивается заказчиком дополнительно: по Москве и области доставляем своими силами, по России — по тарифам транспортных компаний. Либо <strong class="text-white font-semibold">бесплатный самовывоз</strong> с производства
               </p>
             </div>
 
             <!-- 3. Сборка -->
-            <div class="flex flex-col gap-2.5 lg:px-6">
+            <div class="flex flex-col gap-2.5 py-6 sm:py-0 lg:px-6">
               <div class="flex items-center gap-2.5">
                 <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">handyman</span>
                 <h3 class="font-title text-[17px] font-bold text-white">Сборка изделий</h3>
               </div>
-              <p class="font-body text-body-md text-white/80 leading-relaxed">
+              <p class="font-body text-body-md text-white/90 leading-relaxed">
                 Мелкие изделия передаются <strong class="text-white font-semibold">в собранном виде</strong>. Крупногабаритные — для самостоятельной сборки заказчиком, инструкция для сборки прилагается
               </p>
             </div>
 
             <!-- 4. Гарантия -->
-            <div class="flex flex-col gap-2.5 lg:pl-6">
+            <div class="flex flex-col gap-2.5 pt-6 sm:pt-0 lg:pl-6">
               <div class="flex items-center gap-2.5">
                 <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">verified_user</span>
                 <h3 class="font-title text-[17px] font-bold text-white">Гарантия 1 год</h3>
               </div>
-              <p class="font-body text-body-md text-white/80 leading-relaxed">
+              <p class="font-body text-body-md text-white/90 leading-relaxed">
                 Проверяем качество и комплектность перед отправкой и предоставляем гарантию 12 месяцев
               </p>
             </div>
           </div>
 
           <!-- Способы оплаты -->
-          <div class="pt-6 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="pt-7 border-t border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span class="font-title text-sm font-bold text-white">Способы оплаты:</span>
             <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-xs border border-white/15 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
                 <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">qr_code_2</span>
                 <span>QR-код / СБП</span>
               </span>
-              <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-xs border border-white/15 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
                 <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">credit_card</span>
                 <span>Банковская карта</span>
               </span>
-              <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-xs border border-white/15 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
                 <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">account_balance</span>
                 <span>Безналичный расчёт</span>
               </span>
-              <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-xs border border-white/15 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
+              <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 rounded-xl font-label text-label-sm text-white">
                 <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">payments</span>
                 <span>Наличные (при самовывозе)</span>
               </span>
