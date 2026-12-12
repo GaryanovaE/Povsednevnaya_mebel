@@ -137,26 +137,24 @@
 
         <!-- 1. Sticky Header -->
             <header id="main-header" class="sticky top-0 z-40 w-full bg-light-surface transition-shadow duration-200">
-      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 min-h-[72px] sm:h-16 py-2 sm:py-0 flex items-center justify-between gap-2">
-        <!-- Логотип и название в 2 строки на мобильном -->
-         <div class="flex items-center gap-6 lg:gap-8 flex-1">
-        <a href="#hero" class="flex items-center shrink-0">
-          <span class="font-title text-xl sm:text-[26px] text-light-primary font-extrabold tracking-tight leading-none" style="-webkit-text-stroke: 0.4px currentColor;">
-            Повседневная мебель
-          </span>
-        </a>
+           <div class="max-w-[1440px] mx-auto px-3 sm:px-6 min-h-[72px] py-2 lg:py-3 flex items-center justify-between gap-4">
+        <!-- Левая колонка: название сверху, кнопка Каталог строго под ним у левого края -->
+        <div class="flex flex-col items-start gap-2 shrink-0">
+          <a href="#hero" onclick="closeCategoryCatalog()" class="flex items-center">
+            <span class="font-title text-xl sm:text-[26px] text-light-primary font-extrabold tracking-tight leading-none" style="-webkit-text-stroke: 0.4px currentColor;">
+              Повседневная мебель
+            </span>
+          </a>
 
-        <!-- Десктопное меню -->
-          <nav class="hidden lg:flex items-center flex-1">
-                  <!-- Кнопка Каталог с выпадающим меню как у Hoff -->
-          <div class="relative" id="catalog-dropdown-wrapper">
-            <button type="button" id="catalog-dropdown-btn" class="inline-flex items-center gap-2 bg-light-primary text-white px-4 py-2 rounded-md font-label text-label-lg font-bold hover:bg-primary-hover transition-colors cursor-pointer">
+          <!-- Кнопка Каталог с выпадающим меню на всю ширину -->
+          <div class="relative hidden lg:block" id="catalog-dropdown-wrapper">
+            <button type="button" id="catalog-dropdown-btn" class="inline-flex items-center gap-2 bg-light-primary text-white px-4 py-1.5 rounded-md font-label text-label-lg font-bold hover:bg-primary-hover transition-colors cursor-pointer">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
               <span>Каталог</span>
             </button>
 
             <!-- Выпадающее окно каталога на всю ширину -->
-            <div id="catalog-mega-menu" class="hidden fixed left-0 right-0 top-[64px] w-full bg-white border-t border-b border-light-outline-variant shadow-[0_20px_40px_rgba(0,0,0,0.12)] z-50">
+            <div id="catalog-mega-menu" class="hidden fixed left-0 right-0 top-[96px] w-full bg-white border-t border-b border-light-outline-variant shadow-[0_20px_40px_rgba(0,0,0,0.12)] z-50">
               <div class="max-w-[1440px] mx-auto px-6 py-7">
                 <div class="flex items-center justify-between mb-5 pb-3 border-b border-light-outline-variant/60">
                   <span class="font-title text-title-lg text-light-on-surface">Каталог мебели</span>
@@ -228,18 +226,20 @@
                     </div>
                     <span class="font-title text-[15px] font-bold text-light-on-surface group-hover:text-light-primary transition-colors">Тумбы в ванную комнату</span>
                   </button>
-                </div>
-              </div>
+                             </div>
             </div>
-                 <div class="mx-auto flex items-center gap-6">
-         <a href="#works" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Наши работы</a>
-         <a href="#delivery" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Доставка и оплата</a>
-         <a href="#reviews" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Отзывы</a>
-         <a href="#contacts" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Контакты</a>
-       </div>
+          </div>
+        </div>
 
-        </nav>
-          </div>  
+        <!-- Десктопное меню по центру -->
+        <nav class="hidden lg:flex items-center flex-1">
+          <div class="mx-auto flex items-center gap-6">
+            <a href="#works" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Наши работы</a>
+            <a href="#delivery" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Доставка и оплата</a>
+            <a href="#reviews" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Отзывы</a>
+            <a href="#contacts" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Контакты</a>
+          </div>
+        </nav>  
 
         <!-- Правая часть: уменьшенный логотип MAX, телефон и кнопка бургера -->
         <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
@@ -1501,7 +1501,7 @@
             label: 'Дуб натуральный / чёрный профиль',
             img: 'katalog/gardegobe.png',
             price: 34990,
-            oldPrice: 42000,
+            oldPrice: 4200с0,
             specs: { 'Размеры (Ш×Г×В)': '180×50×220 см', 'Материал полок': 'ЛДСП Egger / шпон', 'Каркас': 'Алюминиевый профиль' }
           }
         ]
@@ -1521,6 +1521,55 @@
         ]
       }
     ];
+
+        // Автоматически дополняем каждую категорию до 8 карточек-заглушек
+    // (новые товары, добавленные в SHOP_PRODUCTS выше, всегда будут первыми)
+    const CATEGORY_PLACEHOLDERS = {
+      'Столы': { img: 'katalog/stol.png', altImg: 'portfolio/1.jpg', baseTitle: 'Стол обеденный', basePrice: 16900, specs: { 'Размеры (Ш×Г×В)': '140×80×75 см', 'Материал столешницы': 'Массив дуба', 'Материал ножек': 'Металл' } },
+      'Стулья': { img: 'katalog/stul.png', altImg: 'portfolio/4.jpg', baseTitle: 'Стул дизайнерский', basePrice: 6490, specs: { 'Размеры (Ш×Г×В)': '48×52×82 см', 'Материал обивки': 'Велюр / рогожка', 'Материал ножек': 'Массив бука' } },
+      'Комоды': { img: 'portfolio/3.jpg', altImg: 'katalog/komod.png', baseTitle: 'Комод деревянный', basePrice: 21500, specs: { 'Размеры (Ш×Г×В)': '110×45×85 см', 'Материал фасада': 'МДФ / шпон дуба', 'Фурнитура': 'Доводчики плавного хода' } },
+      'Приставные лестницы': { img: 'katalog/lestnica.png', altImg: 'portfolio/5.jpg', baseTitle: 'Лестница интерьерная', basePrice: 7200, specs: { 'Размеры (Ш×Г×В)': '45×35×175 см', 'Материал': 'Массив дуба', 'Покрытие': 'Масло-воск' } },
+      'Зеркала': { img: 'katalog/zerkalo.png', altImg: 'portfolio/6.jpg', baseTitle: 'Зеркало в деревянной раме', basePrice: 10900, specs: { 'Размеры (Ш×В)': '65×170 см', 'Материал рамы': 'Массив ясеня', 'Толщина полотна': '4 мм' } },
+      'Тумбы ТВ': { img: 'katalog/tumbatv.png', altImg: 'portfolio/7.jpg', baseTitle: 'Тумба под ТВ', basePrice: 18500, specs: { 'Размеры (Ш×Г×В)': '160×40×50 см', 'Материал фасада': 'Шпон дуба / МДФ', 'Опоры': 'Металл / массив' } },
+      'Прихожие': { img: 'katalog/prihozhie.png', altImg: 'portfolio/8.jpg', baseTitle: 'Комплект в прихожую', basePrice: 24900, specs: { 'Размеры (Ш×Г×В)': '120×38×200 см', 'Материал': 'ЛДСП Egger / дуб', 'Комплектация': 'Вешалка и обувница' } },
+      'Гардеробные': { img: 'katalog/gardegobe.png', altImg: 'portfolio/3.jpg', baseTitle: 'Гардеробная система', basePrice: 32900, specs: { 'Размеры (Ш×Г×В)': '180×50×220 см', 'Материал полок': 'ЛДСП Egger', 'Каркас': 'Алюминий' } },
+      'Тумбы в ванную комнату': { img: 'katalog/tumbavanna.png', altImg: 'portfolio/1.jpg', baseTitle: 'Тумба в ванную', basePrice: 16800, specs: { 'Размеры (Ш×Г×В)': '80×45×82 см', 'Материал': 'Влагостойкий МДФ', 'Покрытие': 'Эмаль / масло' } }
+    };
+
+    const MODEL_NAMES = ['Сканди', 'Нордик', 'Лофт', 'Осло', 'Берген', 'Хортен', 'Мальмё', 'Орхус'];
+
+    ALL_SHOP_CATEGORIES.forEach((catName) => {
+      const existingCount = SHOP_PRODUCTS.filter((p) => p.category === catName).length;
+      const cfg = CATEGORY_PLACEHOLDERS[catName];
+      if (!cfg) return;
+
+      for (let i = existingCount; i < 8; i++) {
+        const modelName = MODEL_NAMES[i % MODEL_NAMES.length];
+        const price = cfg.basePrice + i * 1200;
+        const oldPrice = Math.round(price * 1.24 / 100) * 100;
+        SHOP_PRODUCTS.push({
+          id: 'auto-' + catName + '-' + i,
+          category: catName,
+          title: cfg.baseTitle + ' ' + modelName + ' (модель ' + (i + 1) + ')',
+          variants: [
+            {
+              label: 'Дуб натуральный / базовый цвет',
+              img: cfg.img,
+              price: price,
+              oldPrice: oldPrice,
+              specs: cfg.specs
+            },
+            {
+              label: 'Орех / графит',
+              img: cfg.altImg,
+              price: price + 800,
+              oldPrice: oldPrice + 1000,
+              specs: cfg.specs
+            }
+          ]
+        });
+      }
+    });
 
     const selectedVariants = {};
     let shoppingCart = [];
@@ -1542,8 +1591,14 @@
 
       const mainEl = document.querySelector('main');
       const catView = document.getElementById('category-catalog-view');
+      const footerEl = document.querySelector('footer');
       if (mainEl) mainEl.classList.add('hidden');
-      if (catView) catView.classList.remove('hidden');
+      if (catView) {
+        catView.classList.remove('hidden');
+        if (footerEl && footerEl.parentNode) {
+          footerEl.parentNode.insertBefore(catView, footerEl);
+        }
+      }
 
       renderCategoryView(categoryName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
