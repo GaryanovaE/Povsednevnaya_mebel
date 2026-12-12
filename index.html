@@ -137,24 +137,24 @@
 
         <!-- 1. Sticky Header -->
             <header id="main-header" class="sticky top-0 z-40 w-full bg-light-surface transition-shadow duration-200">
-           <div class="max-w-[1440px] mx-auto px-3 sm:px-6 min-h-[72px] py-2 lg:py-3 flex items-center justify-between gap-4">
-        <!-- Левая колонка: название сверху, кнопка Каталог строго под ним у левого края -->
-        <div class="flex flex-col items-start gap-2 shrink-0">
-          <a href="#hero" onclick="closeCategoryCatalog()" class="flex items-center">
-            <span class="font-title text-xl sm:text-[26px] text-light-primary font-extrabold tracking-tight leading-none" style="-webkit-text-stroke: 0.4px currentColor;">
+                 <div class="max-w-[1440px] mx-auto px-3 sm:px-6 min-h-[68px] py-2 flex items-center justify-between gap-4">
+        <!-- Левая группа: название и сразу рядом кнопка Каталог -->
+        <div class="flex items-center gap-4 lg:gap-5 shrink-0">
+          <a href="#hero" onclick="closeCategoryCatalog()" class="flex items-center shrink-0">
+            <span class="font-title text-xl sm:text-[25px] text-light-primary font-extrabold tracking-tight leading-none" style="-webkit-text-stroke: 0.4px currentColor;">
               Повседневная мебель
             </span>
           </a>
 
-          <!-- Кнопка Каталог с выпадающим меню на всю ширину -->
+          <!-- Кнопка Каталог -->
           <div class="relative hidden lg:block" id="catalog-dropdown-wrapper">
-            <button type="button" id="catalog-dropdown-btn" class="inline-flex items-center gap-2 bg-light-primary text-white px-4 py-1.5 rounded-md font-label text-label-lg font-bold hover:bg-primary-hover transition-colors cursor-pointer">
+            <button type="button" id="catalog-dropdown-btn" class="inline-flex items-center gap-2 bg-light-primary text-white px-4 py-2 rounded-md font-label text-label-lg font-bold hover:bg-primary-hover transition-colors cursor-pointer">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
               <span>Каталог</span>
             </button>
 
             <!-- Выпадающее окно каталога на всю ширину -->
-            <div id="catalog-mega-menu" class="hidden fixed left-0 right-0 top-[96px] w-full bg-white border-t border-b border-light-outline-variant shadow-[0_20px_40px_rgba(0,0,0,0.12)] z-50">
+            <div id="catalog-mega-menu" class="hidden fixed left-0 right-0 top-[68px] w-full bg-white border-t border-b border-light-outline-variant shadow-[0_20px_40px_rgba(0,0,0,0.12)] z-50">
               <div class="max-w-[1440px] mx-auto px-6 py-7">
                 <div class="flex items-center justify-between mb-5 pb-3 border-b border-light-outline-variant/60">
                   <span class="font-title text-title-lg text-light-on-surface">Каталог мебели</span>
