@@ -1576,7 +1576,44 @@
     });
 
     const selectedVariants = {};
-    let shoppingCart = [];
+       const CART_STORAGE_KEY = 'pm_shopping_cart_v1';
+    let _cartData = [];
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      if (saved) _cartData = JSON.parse(saved) || [];
+    } catch (e) {
+      _cartData = [];
+    }
+
+    function saveCartData() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(_cartData));
+      } catch (e) {}
+    }
+
+    const cartArrayHandler = {
+      set(target, prop, value) {
+        target[prop] = value;
+        saveCartData();
+        return true;
+      },
+      deleteProperty(target, prop) {
+        delete target[prop];
+        saveCartData();
+        return true;
+      }
+    };
+
+    let shoppingCart = new Proxy(_cartData, cartArrayHandler);
+    Object.defineProperty(window, 'shoppingCart', {
+      get() { return shoppingCart; },
+      set(val) {
+        _cartData = Array.isArray(val) ? val : [];
+        shoppingCart = new Proxy(_cartData, cartArrayHandler);
+        saveCartData();
+      }
+    });
+
 
     function formatPrice(num) {
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
@@ -2032,6 +2069,7 @@ if (drawer) drawer.classList.add('hidden');
         header.classList.toggle('shadow-[0_4px_16px_rgba(0,0,0,0.06)]', window.scrollY > 10);
       }
     });
+      if (typeof updateCartUI === 'function') updateCartUI();
   </script>
 
 
