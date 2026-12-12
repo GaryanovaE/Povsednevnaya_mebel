@@ -848,7 +848,7 @@
 
         <!-- Правая колонка: сетка карточек товаров -->
         <div class="flex-1 w-full">
-          <div id="cat-view-products" class="grid grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+          <div id="cat-view-products" class="grid grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-5">
             <!-- Заполняется скриптом -->
           </div>
         </div>
@@ -893,6 +893,59 @@
     </div>
   </div>
 
+    <!-- =====================================================================
+       ДЕТАЛЬНЫЙ ПРОСМОТР ТОВАРА (Десктоп 2 колонки / Мобильный на весь экран)
+       ===================================================================== -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center sm:p-4">
+    <div onclick="closeProductDetail()" class="fixed inset-0 bg-black/55 backdrop-blur-[1px]"></div>
+    <div class="relative z-10 w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-4xl bg-white sm:rounded-2xl shadow-2xl overflow-y-auto flex flex-col">
+      <!-- Шапка окна (на мобильном кнопка Назад, на десктопе крестик) -->
+      <div class="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-xs border-b border-light-outline-variant/60">
+        <button type="button" onclick="closeProductDetail()" class="inline-flex items-center gap-1.5 text-sm font-label font-semibold text-light-on-surface hover:text-light-primary cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          <span>Назад в каталог</span>
+        </button>
+        <button type="button" onclick="closeProductDetail()" aria-label="Закрыть" class="p-1.5 rounded-lg hover:bg-soft-sand text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Контент карточки товара -->
+      <div class="p-4 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
+        <!-- Левая колонка: большое фото + миниатюры вариантов -->
+        <div class="flex flex-col">
+          <div class="relative w-full h-72 sm:h-96 rounded-2xl bg-[#F5F6F8] p-4 sm:p-6 flex items-center justify-center overflow-hidden">
+            <span id="pd-discount-badge" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#FFE81A] text-dark-charcoal font-label text-xs font-extrabold">-20%</span>
+            <img id="pd-main-img" src="" alt="" class="max-h-full max-w-full object-contain transition-all duration-200">
+          </div>
+          <!-- Мини-фото с другими расцветками / дизайнами -->
+          <div id="pd-thumbs" class="flex items-center gap-2.5 mt-3 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Правая колонка: название, вариант, характеристики, цена, кнопка -->
+        <div class="flex flex-col">
+          <h2 id="pd-title" class="font-headline text-xl sm:text-2xl font-bold text-light-on-surface leading-snug"></h2>
+          <p id="pd-variant-label" class="font-body text-sm text-light-on-surface-variant mt-1 mb-4"></p>
+
+          <!-- Характеристики (размеры, материал) -->
+          <div id="pd-specs" class="border-t border-light-outline-variant/70 pt-3 mb-5 space-y-1"></div>
+
+          <!-- Цена -->
+          <div class="flex items-baseline gap-3 mb-5 mt-auto">
+            <span id="pd-price" class="font-title text-2xl sm:text-3xl font-extrabold text-dark-charcoal"></span>
+            <span id="pd-old-price" class="font-body text-base text-light-outline line-through"></span>
+          </div>
+
+          <!-- Кнопка В корзину -->
+          <button type="button" id="pd-add-to-cart-btn" class="w-full py-3.5 px-6 rounded-xl bg-light-primary hover:bg-primary-hover text-white font-label text-base font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[21px]">shopping_cart</span>
+            <span>В корзину</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+                 
   <!-- Modal 3: Category Photo Gallery Modal (Pure gallery, no lead forms) -->
   <dialog id="modal-gallery" aria-labelledby="modal-gallery-title" class="w-[calc(100%-24px)] max-w-5xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-6 text-light-on-surface shadow-xl m-auto">
     <header class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
@@ -1640,66 +1693,182 @@
       if (!grid) return;
       grid.innerHTML = '';
 
-      items.forEach((product) => {
-const vIdx = selectedVariants[product.id] || 0;
-const variant = product.variants[vIdx] || product.variants[0];
-const discountPct = variant.oldPrice ? Math.round((1 - variant.price / variant.oldPrice) * 100) : 0;
-const card = el('article', 'flex flex-col bg-white rounded-2xl border border-light-outline-variant/80 p-4 hover:shadow-lg transition-shadow');
-const imgBox = el('div', 'relative h-56 rounded-xl bg-[#F5F6F8] p-4 flex items-center justify-center overflow-hidden');
-const mainImg = el('img', 'max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105');
-mainImg.src = variant.img;
-mainImg.alt = product.title;
-imgBox.appendChild(mainImg);
-card.appendChild(imgBox);
-if (product.variants.length > 1) {
-const thumbsRow = el('div', 'flex items-center gap-2 mt-3 mb-2');
-product.variants.forEach((v, idx) => {
-const borderCls = idx === vIdx ? 'border-light-primary scale-105' : 'border-transparent hover:border-light-outline';
-const tBtn = el('button', 'w-10 h-10 rounded-lg p-1 bg-[#F5F6F8] border-2 transition-all cursor-pointer ' + borderCls);
-tBtn.type = 'button';
-tBtn.title = v.label;
-const tImg = el('img', 'w-full h-full object-contain');
-tImg.src = v.img;
-tImg.alt = v.label;
-tBtn.appendChild(tImg);
-tBtn.addEventListener('click', () => {
-selectedVariants[product.id] = idx;
-renderCategoryView(activeCategory);
-});
-thumbsRow.appendChild(tBtn);
-});
-card.appendChild(thumbsRow);
-} else {
-card.appendChild(el('div', 'h-3'));
-}
-const priceRow = el('div', 'flex items-center gap-2.5 mt-1');
-if (discountPct > 0) {
-priceRow.appendChild(el('span', 'px-2 py-0.5 rounded-md bg-[#FFE81A] text-dark-charcoal font-label text-xs font-extrabold', '-' + discountPct + '%'));
-}
-priceRow.appendChild(el('span', 'font-title text-xl font-extrabold text-dark-charcoal', formatPrice(variant.price)));
-if (variant.oldPrice) {
-priceRow.appendChild(el('span', 'font-body text-sm text-light-outline line-through', formatPrice(variant.oldPrice)));
-}
-card.appendChild(priceRow);
-card.appendChild(el('h3', 'font-title text-[15px] font-bold text-light-on-surface mt-2 leading-snug', product.title));
-card.appendChild(el('p', 'font-body text-xs text-light-on-surface-variant mt-0.5 mb-3', variant.label));
-const specsBox = el('div', 'mt-auto pt-2 mb-4 space-y-0.5');
-Object.entries(variant.specs).forEach(([key, val]) => {
-const row = el('div', 'flex items-baseline justify-between gap-2 text-xs py-1 border-b border-dashed border-light-outline-variant/60 last:border-none');
-row.appendChild(el('span', 'text-light-on-surface-variant shrink-0', key));
-row.appendChild(el('span', 'text-light-on-surface font-semibold text-right', val));
-specsBox.appendChild(row);
-});
-card.appendChild(specsBox);
-const cartBtn = el('button', 'w-full py-2.5 px-4 rounded-xl border-2 border-light-primary text-light-primary hover:bg-light-primary hover:text-white font-label text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer');
-cartBtn.type = 'button';
-cartBtn.appendChild(el('span', 'material-symbols-outlined text-[19px]', 'shopping_cart'));
-cartBtn.appendChild(el('span', '', 'В корзину'));
-cartBtn.addEventListener('click', () => addToCart(product.id, vIdx));
-card.appendChild(cartBtn);
-grid.appendChild(card);
-});
-}
+            items.forEach((product) => {
+        const vIdx = selectedVariants[product.id] || 0;
+        const variant = product.variants[vIdx] || product.variants[0];
+        const discountPct = variant.oldPrice ? Math.round((1 - variant.price / variant.oldPrice) * 100) : 0;
+
+        const card = el('article', 'flex flex-col bg-white rounded-2xl border border-light-outline-variant/80 p-2.5 sm:p-4 hover:shadow-lg transition-shadow');
+
+        // Фото (кликабельное: открывает детальный просмотр)
+        const imgBox = el('div', 'relative h-36 sm:h-56 rounded-xl bg-[#F5F6F8] p-2.5 sm:p-4 flex items-center justify-center overflow-hidden cursor-pointer');
+        imgBox.addEventListener('click', () => openProductDetail(product.id, activeCategory));
+
+        if (discountPct > 0) {
+          imgBox.appendChild(el('span', 'absolute top-2 right-2 sm:top-3 sm:right-3 px-1.5 sm:px-2 py-0.5 rounded-md bg-[#FFE81A] text-dark-charcoal font-label text-[11px] sm:text-xs font-extrabold', '-' + discountPct + '%'));
+        }
+
+        const mainImg = el('img', 'max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105');
+        mainImg.src = variant.img;
+        mainImg.alt = product.title;
+        imgBox.appendChild(mainImg);
+        card.appendChild(imgBox);
+
+        // Мини-фото вариантов
+        if (product.variants.length > 1) {
+          const thumbsRow = el('div', 'flex items-center gap-1.5 sm:gap-2 mt-2 sm:mt-3 mb-1.5 sm:mb-2');
+          product.variants.forEach((v, idx) => {
+            const borderCls = idx === vIdx ? 'border-light-primary scale-105' : 'border-transparent hover:border-light-outline';
+            const tBtn = el('button', 'w-7 h-7 sm:w-10 sm:h-10 rounded-lg p-0.5 sm:p-1 bg-[#F5F6F8] border-2 transition-all cursor-pointer ' + borderCls);
+            tBtn.type = 'button';
+            tBtn.title = v.label;
+            const tImg = el('img', 'w-full h-full object-contain');
+            tImg.src = v.img;
+            tImg.alt = v.label;
+            tBtn.appendChild(tImg);
+            tBtn.addEventListener('click', () => {
+              selectedVariants[product.id] = idx;
+              renderCategoryView(activeCategory);
+            });
+            thumbsRow.appendChild(tBtn);
+          });
+          card.appendChild(thumbsRow);
+        } else {
+          card.appendChild(el('div', 'h-2 sm:h-3'));
+        }
+
+        // Цена (без желтого бейджа рядом, чтобы ничего не наезжало на мобильном)
+        const priceRow = el('div', 'flex flex-wrap items-baseline gap-1.5 sm:gap-2.5 mt-0.5');
+        priceRow.appendChild(el('span', 'font-title text-base sm:text-xl font-extrabold text-dark-charcoal', formatPrice(variant.price)));
+        if (variant.oldPrice) {
+          priceRow.appendChild(el('span', 'font-body text-xs sm:text-sm text-light-outline line-through', formatPrice(variant.oldPrice)));
+        }
+        card.appendChild(priceRow);
+
+        // Название (кликабельное)
+        const titleBtn = el('h3', 'font-title text-[13px] sm:text-[15px] font-bold text-light-on-surface mt-1 sm:mt-2 leading-snug line-clamp-2 cursor-pointer hover:text-light-primary transition-colors', product.title);
+        titleBtn.addEventListener('click', () => openProductDetail(product.id, activeCategory));
+        card.appendChild(titleBtn);
+
+        // Описание варианта и характеристики (скрыты на мобильном, видны на десктопе)
+        card.appendChild(el('p', 'hidden sm:block font-body text-xs text-light-on-surface-variant mt-0.5 mb-3', variant.label));
+
+        const specsBox = el('div', 'hidden sm:block mt-auto pt-2 mb-4 space-y-0.5');
+        Object.entries(variant.specs).forEach(([key, val]) => {
+          const row = el('div', 'flex items-baseline justify-between gap-2 text-xs py-1 border-b border-dashed border-light-outline-variant/60 last:border-none');
+          row.appendChild(el('span', 'text-light-on-surface-variant shrink-0', key));
+          row.appendChild(el('span', 'text-light-on-surface font-semibold text-right', val));
+          specsBox.appendChild(row);
+        });
+        card.appendChild(specsBox);
+
+        // Нижний блок на МОБИЛЬНОМ: подпись и круглая кнопка-корзинка как на Hoff
+        const mobileFooter = el('div', 'flex sm:hidden items-center justify-between gap-1 mt-auto pt-2.5');
+        mobileFooter.appendChild(el('span', 'font-body text-[11px] text-light-on-surface-variant', 'На заказ 3–7 дн.'));
+        const mobCartBtn = el('button', 'w-9 h-9 rounded-full bg-light-primary hover:bg-primary-hover text-white inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer');
+        mobCartBtn.type = 'button';
+        mobCartBtn.setAttribute('aria-label', 'В корзину');
+        mobCartBtn.appendChild(el('span', 'material-symbols-outlined text-[18px]', 'shopping_cart'));
+        mobCartBtn.addEventListener('click', () => addToCart(product.id, vIdx));
+        mobileFooter.appendChild(mobCartBtn);
+        card.appendChild(mobileFooter);
+
+        // Кнопка на ДЕСКТОПЕ: широкая кнопка "В корзину"
+        const cartBtn = el('button', 'hidden sm:inline-flex w-full py-2.5 px-4 rounded-xl border-2 border-light-primary text-light-primary hover:bg-light-primary hover:text-white font-label text-sm font-bold items-center justify-center gap-2 transition-colors cursor-pointer');
+        cartBtn.type = 'button';
+        cartBtn.appendChild(el('span', 'material-symbols-outlined text-[19px]', 'shopping_cart'));
+        cartBtn.appendChild(el('span', '', 'В корзину'));
+        cartBtn.addEventListener('click', () => addToCart(product.id, vIdx));
+        card.appendChild(cartBtn);
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Детальный просмотр товара по клику на фото
+    function openProductDetail(productId, activeCategory) {
+      const product = SHOP_PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const vIdx = selectedVariants[product.id] || 0;
+      const variant = product.variants[vIdx] || product.variants[0];
+      const discountPct = variant.oldPrice ? Math.round((1 - variant.price / variant.oldPrice) * 100) : 0;
+
+      const modal = document.getElementById('product-detail-modal');
+      if (!modal) return;
+
+      document.getElementById('pd-main-img').src = variant.img;
+      document.getElementById('pd-main-img').alt = product.title;
+      document.getElementById('pd-title').textContent = product.title;
+      document.getElementById('pd-variant-label').textContent = variant.label;
+      document.getElementById('pd-price').textContent = formatPrice(variant.price);
+
+      const oldPriceEl = document.getElementById('pd-old-price');
+      if (oldPriceEl) {
+        oldPriceEl.textContent = variant.oldPrice ? formatPrice(variant.oldPrice) : '';
+      }
+
+      const badgeEl = document.getElementById('pd-discount-badge');
+      if (badgeEl) {
+        if (discountPct > 0) {
+          badgeEl.textContent = '-' + discountPct + '%';
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+      }
+
+      // Миниатюры вариантов для переключения
+      const thumbsBox = document.getElementById('pd-thumbs');
+      if (thumbsBox) {
+        thumbsBox.innerHTML = '';
+        if (product.variants.length > 1) {
+          product.variants.forEach((v, idx) => {
+            const borderCls = idx === vIdx ? 'border-light-primary' : 'border-light-outline-variant/60 hover:border-light-outline';
+            const btn = el('button', 'w-14 h-14 sm:w-16 sm:h-16 rounded-xl p-1.5 bg-[#F5F6F8] border-2 shrink-0 transition-all cursor-pointer ' + borderCls);
+            btn.type = 'button';
+            btn.title = v.label;
+            const img = el('img', 'w-full h-full object-contain');
+            img.src = v.img;
+            img.alt = v.label;
+            btn.appendChild(img);
+            btn.addEventListener('click', () => {
+              selectedVariants[product.id] = idx;
+              if (activeCategory) renderCategoryView(activeCategory);
+              openProductDetail(product.id, activeCategory);
+            });
+            thumbsBox.appendChild(btn);
+          });
+        }
+      }
+
+      // Характеристики
+      const specsEl = document.getElementById('pd-specs');
+      if (specsEl) {
+        specsEl.innerHTML = '';
+        Object.entries(variant.specs).forEach(([key, val]) => {
+          const row = el('div', 'flex items-baseline justify-between gap-3 text-sm py-1.5 border-b border-dashed border-light-outline-variant/60 last:border-none');
+          row.appendChild(el('span', 'text-light-on-surface-variant', key));
+          row.appendChild(el('span', 'text-light-on-surface font-semibold text-right', val));
+          specsEl.appendChild(row);
+        });
+      }
+
+      // Кнопка В корзину внутри детального окна
+      const addBtn = document.getElementById('pd-add-to-cart-btn');
+      if (addBtn) {
+        addBtn.onclick = () => {
+          closeProductDetail();
+          addToCart(product.id, vIdx);
+        };
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductDetail() {
+      const modal = document.getElementById('product-detail-modal');
+      if (modal) modal.classList.add('hidden');
+    }
 function addToCart(productId, variantIdx) {
 const product = SHOP_PRODUCTS.find((p) => p.id === productId);
 if (!product) return;
