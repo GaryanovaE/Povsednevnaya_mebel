@@ -10,14 +10,14 @@
       theme: {
         extend: {
           colors: {
-            'warm-off-white': '#FFFFFF',
+            'warm-off-white': '#FFFFFF',id="modal-quiz
             'soft-sand': '#F5F6F8',
             'warm-oak': '#FF5A00',
             'primary-hover': '#E04E00',
             'dark-charcoal': '#1A1A1A',
             'sage-muted': '#5C6066',
             'footer-charcoal': '#1A1A1A',
-            'on-footer': '#FFFFFF',
+            'on-footer': '#FFFFFF',id="modal-quiz
             'footer-muted': '#A1A6AE',
             'success': '#1E7E34',
             'on-success': '#FFFFFF',
@@ -815,263 +815,86 @@
 
   </div>
 
-  <!-- Modal 1: Quick Category Calculation (hidden by default) -->
-  <dialog id="modal-calc" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-calc-title" class="w-[calc(100%-24px)] max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 text-light-on-surface shadow-xl m-auto">
-    <header class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
-      <h2 id="modal-calc-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
-        Расчет стоимости: <span id="modal-calc-category">Столы</span>
-      </h2>
-      <button type="button" onclick="closeModal(&#39;modal-calc&#39;)" aria-label="Закрыть окно" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer shrink-0">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-      </button>
-    </header>
-
-    <form id="modal-calc-form" class="py-4 flex flex-col gap-3">
-      <label class="flex flex-col gap-1">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Ваше имя</span>
-        <input type="text" required placeholder="Например, Алексей" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
-      </label>
-
-      <label class="flex flex-col gap-1">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Телефон</span>
-        <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary tabular-nums">
-      </label>
-
-      <fieldset class="flex flex-col gap-1.5">
-        <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mb-1">Как удобнее связаться?</legend>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-            <input type="radio" name="contactMethod" value="call" checked class="text-light-secondary focus:ring-light-secondary">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Позвонить</span>
-          </label>
-          <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-            <input type="radio" name="contactMethod" value="sms" class="text-light-secondary focus:ring-light-secondary">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Написать в мессенджер/СМС</span>
-          </label>
-        </div>
-      </fieldset>
-
-      <label class="flex items-start gap-2 cursor-pointer pt-1">
-        <input type="checkbox" required checked class="mt-0.5 rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Соглашаюсь с <a href="Privacy.html" target="_blank" rel="noopener noreferrer" class="underline text-light-on-surface hover:text-light-secondary">Политикой конфиденциальности</a> и обработкой данных</span>
-      </label>
-
-      <button type="submit" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-5 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer mt-1">
-        <span data-design-text-token="label-lg">Отправить заявку</span>
-      </button>
-    </form>
-
-    <div id="modal-calc-done" class="hidden py-6 text-center flex flex-col items-center gap-3">
-      <span class="material-symbols-outlined text-[36px] text-success" aria-hidden="true">check_circle</span>
-      <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Заявка отправлена!</p>
-      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Мастер свяжется с вами выбранным способом в течение 15 минут</p>
-      <button type="button" onclick="closeModal(&#39;modal-calc&#39;)" class="bg-light-primary text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Готово</button>
-    </div>
-  </dialog>
-
-  <!-- Modal 2: 4-Step Quiz Modal (hidden by default) -->
-  <dialog id="modal-quiz" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-quiz-title" class="w-[calc(100%-24px)] max-w-2xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 text-light-on-surface shadow-xl m-auto">
-    <header class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
-      <div class="flex items-center gap-2.5">
-        <span id="quiz-step-counter" data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2.5 py-1 rounded-full tabular-nums">1/4</span>
-        <h2 id="modal-quiz-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Подбор и расчёт мебели</h2>
-      </div>
-      <button type="button" onclick="closeModal(&#39;modal-quiz&#39;)" aria-label="Закрыть квиз" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer shrink-0">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-      </button>
-    </header>
-
-    <div class="py-4">
-      <!-- Step 1: 10 selectable category cards with images and checkboxes -->
-      <div id="quiz-step-1" class="flex flex-col gap-3">
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Выберите одну или несколько категорий:</p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/1.jpg" alt="Столы" class="w-full h-full object-cover" data-stitch-original-src="f9dcec1c3d5b2de8===../../images/studio_cat_01_tables.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Столы</span>
-              <input type="checkbox" name="quizCat" value="Столы" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/2.jpg" alt="Стулья" class="w-full h-full object-cover" data-stitch-original-src="e84df30615590876===../../images/studio_cat_02_chairs.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Стулья</span>
-              <input type="checkbox" name="quizCat" value="Стулья" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/3.jpg" alt="Комоды" class="w-full h-full object-cover" data-stitch-original-src="f2bc71f51e50ee11===../../images/studio_cat_03_dressers.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Комоды</span>
-              <input type="checkbox" name="quizCat" value="Комоды" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/4.jpg" alt="Приставные лестницы" class="w-full h-full object-cover" data-stitch-original-src="f163a733e79444ce===../../images/studio_cat_04_ladders.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Приставные лестницы</span>
-              <input type="checkbox" name="quizCat" value="Приставные лестницы" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/5.jpg" alt="Зеркала" class="w-full h-full object-cover" data-stitch-original-src="0737d62472eb7920===../../images/studio_cat_05_mirrors.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Зеркала</span>
-              <input type="checkbox" name="quizCat" value="Зеркала" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/6.jpg" alt="Тумбы ТВ" class="w-full h-full object-cover" data-stitch-original-src="4f43845bd653a99e===../../images/studio_cat_06_tv.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Тумбы ТВ</span>
-              <input type="checkbox" name="quizCat" value="Тумбы ТВ" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/7.jpg" alt="Прихожие" class="w-full h-full object-cover" data-stitch-original-src="1c14aa134cac2bcc===../../images/studio_cat_07_hallway.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Прихожие</span>
-              <input type="checkbox" name="quizCat" value="Прихожие" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/8.jpg" alt="Гардеробные" class="w-full h-full object-cover" data-stitch-original-src="dc1f051e4b20f556===../../images/studio_cat_08_wardrobe.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Гардеробные</span>
-              <input type="checkbox" name="quizCat" value="Гардеробные" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/9.jpg" alt="Тумбы в ванную комнату" class="w-full h-full object-cover" data-stitch-original-src="c6af49928a4988bd===../../images/studio_cat_09_bathroom.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Тумбы в ванную</span>
-              <input type="checkbox" name="quizCat" value="Тумбы в ванную комнату" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-
-          <label class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-col gap-1.5 cursor-pointer has-[:checked]:border-light-secondary has-[:checked]:bg-light-surface-container">
-            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
-              <img src="portfolio/10.jpg" alt="Другое" class="w-full h-full object-cover" data-stitch-original-src="1ce62cdf2cf4969d===../../images/studio_cat_10_custom.jpg">
-            </div>
-            <div class="flex items-center justify-between gap-1">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Другое</span>
-              <input type="checkbox" name="quizCat" value="Другое" class="rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary shrink-0">
-            </div>
-          </label>
-        </div>
-
-        <button type="button" onclick="goToQuizStep(2)" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-5 py-3 rounded-md font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer mt-1">
-          <span data-design-text-token="label-lg">Далее</span>
+    <!-- =====================================================================
+       ЭКРАН КАТЕГОРИИ ТОВАРОВ В СТИЛЕ HOFF (скрыт до выбора категории)
+       ===================================================================== -->
+  <section id="category-catalog-view" class="hidden bg-white min-h-screen pb-16">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-5">
+      <!-- Хлебные крошки и кнопка возврата -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <nav class="flex items-center gap-2 text-sm text-light-on-surface-variant font-body">
+          <button type="button" onclick="closeCategoryCatalog()" class="hover:text-light-primary transition-colors cursor-pointer">Главная</button>
+          <span>/</span>
+          <span class="text-light-on-surface font-semibold" id="cat-view-breadcrumb">Столы</span>
+        </nav>
+        <button type="button" onclick="closeCategoryCatalog()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-light-outline-variant hover:border-light-primary text-sm font-label text-light-on-surface hover:text-light-primary transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>На главную</span>
         </button>
       </div>
 
-      <!-- Step 2 -->
-      <div id="quiz-step-2" class="hidden flex-col gap-3">
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Есть ли примерные размеры?</p>
-        <div class="grid grid-cols-2 gap-2.5">
-          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-            <input type="radio" name="hasDimensions" value="yes" onchange="toggleQuizDimensions(true)" class="text-light-secondary focus:ring-light-secondary">
-            <span class="font-label text-label-sm text-light-on-surface">Да</span>
-          </label>
-          <label class="border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-            <input type="radio" name="hasDimensions" value="no" checked onchange="toggleQuizDimensions(false)" class="text-light-secondary focus:ring-light-secondary">
-            <span class="font-label text-label-sm text-light-on-surface">Нет</span>
-          </label>
-        </div>
-        <div id="quiz-dimensions-wrap" class="hidden flex-col gap-1">
-          <textarea id="quiz-dimensions-input" rows="3" placeholder="Например: ширина 160 см, глубина 80 см, высота 75 см" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="goToQuizStep(1)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
-          <button type="button" onclick="goToQuizStep(3)" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Далее</button>
-        </div>
+      <!-- Заголовок категории + счётчик товаров -->
+      <div class="flex items-baseline gap-3 mb-6">
+        <h1 id="cat-view-title" class="font-headline text-2xl sm:text-3xl font-bold text-light-on-surface">Столы</h1>
+        <span id="cat-view-count" class="font-body text-sm text-light-on-surface-variant">0 товаров</span>
       </div>
 
-      <!-- Step 3 -->
-      <div id="quiz-step-3" class="hidden flex-col gap-3">
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Срочный ли заказ?</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <label class="border border-light-outline-variant rounded-md px-3 py-3 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-            <input type="radio" name="urgency" value="asap" checked class="text-light-secondary focus:ring-light-secondary">
-            <span class="font-label text-label-sm text-light-on-surface">Как можно скорее</span>
-          </label>
-          <label class="border border-light-outline-variant rounded-md px-3 py-3 flex items-center gap-2 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-            <input type="radio" name="urgency" value="wait" class="text-light-secondary focus:ring-light-secondary">
-            <span class="font-label text-label-sm text-light-on-surface">Есть время подождать</span>
-          </label>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="goToQuizStep(2)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
-          <button type="button" onclick="goToQuizStep(4)" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Далее</button>
-        </div>
-      </div>
-
-      <!-- Step 4 -->
-      <form id="quiz-step-4" class="hidden flex-col gap-3">
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Куда отправить расчёт и сроки?</p>
-        <input type="text" required placeholder="Ваше имя" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface">
-        <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface tabular-nums">
-        <fieldset class="flex flex-col gap-1.5">
-          <legend data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface mb-1">Как удобнее связаться?</legend>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-              <input type="radio" name="quizContactMethod" value="call" checked class="text-light-secondary focus:ring-light-secondary">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Позвонить</span>
-            </label>
-            <label class="flex items-center gap-2 border border-light-outline-variant rounded-md px-3 py-2.5 cursor-pointer has-[:checked]:bg-light-surface-container has-[:checked]:border-light-secondary">
-              <input type="radio" name="quizContactMethod" value="messenger" class="text-light-secondary focus:ring-light-secondary">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Написать в мессенджер</span>
-            </label>
+      <!-- Основная сетка: слева список категорий, справа карточки товаров -->
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+        <!-- Левая колонка: список категорий как у Hoff -->
+        <aside class="w-full lg:w-64 shrink-0 bg-white lg:border-r lg:border-light-outline-variant/60 lg:pr-4">
+          <div class="font-title text-sm font-bold text-light-on-surface uppercase tracking-wider mb-3 hidden lg:block">Категории</div>
+          <div id="cat-view-sidebar" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0">
+            <!-- Заполняется скриптом -->
           </div>
-        </fieldset>
-        <label class="flex flex-col gap-1">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Фото или эскиз (необязательно)</span>
-          <input type="file" accept="image/*,.pdf" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 text-label-sm text-light-on-surface file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-light-surface-container file:text-light-on-surface file:font-label file:text-label-sm cursor-pointer">
-        </label>
-        <label class="flex items-start gap-2 cursor-pointer pt-1">
-          <input type="checkbox" required checked class="mt-0.5 rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Соглашаюсь с <a href="Privacy.html" target="_blank" rel="noopener noreferrer" class="underline text-light-on-surface hover:text-light-secondary">Политикой конфиденциальности</a> и обработкой данных</span>
-        </label>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="goToQuizStep(3)" class="inline-flex items-center justify-center bg-light-surface-container text-light-on-surface px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Назад</button>
-          <button type="submit" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Узнать стоимость</button>
-        </div>
-      </form>
+        </aside>
 
-      <div id="quiz-done" class="hidden py-4 text-center flex flex-col items-center gap-3">
-        <span class="material-symbols-outlined text-[36px] text-success" aria-hidden="true">check_circle</span>
-        <p class="font-title text-title-md text-light-on-surface">Спасибо за заявку — мы уже начали считать стоимость и свяжемся с Вами в течение нескольких часов</p>
-        <button type="button" onclick="closeModal(&#39;modal-quiz&#39;)" class="bg-light-primary text-light-on-primary px-5 py-2.5 rounded-md font-label text-label-lg cursor-pointer">Закрыть</button>
+        <!-- Правая колонка: сетка карточек товаров -->
+        <div class="flex-1 w-full">
+          <div id="cat-view-products" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Заполняется скриптом -->
+          </div>
+        </div>
       </div>
     </div>
-  </dialog>
+  </section>
+
+  <!-- =====================================================================
+       ВЫЕЗЖАЮЩАЯ КОРЗИНА (Справа)
+       ===================================================================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div onclick="closeCartModal()" class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <div class="relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-light-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-light-primary">shopping_cart</span>
+          <h3 class="font-title text-lg font-bold text-light-on-surface">Корзина</h3>
+        </div>
+        <button type="button" onclick="closeCartModal()" class="p-1.5 rounded-lg hover:bg-soft-sand text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div id="cart-footer" class="border-t border-light-outline-variant p-5 bg-soft-sand/50 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-base text-light-on-surface-variant">Итого:</span>
+          <span id="cart-total-price" class="font-title text-2xl font-extrabold text-light-on-surface">0 ₽</span>
+        </div>
+        <form id="cart-order-form" class="space-y-2.5">
+          <input type="text" id="cart-user-name" required placeholder="Ваше имя" class="w-full px-3.5 py-2.5 rounded-lg border border-light-outline-variant bg-white text-sm focus:outline-none focus:border-light-primary">
+          <input type="tel" id="cart-user-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-3.5 py-2.5 rounded-lg border border-light-outline-variant bg-white text-sm focus:outline-none focus:border-light-primary">
+          <button type="submit" class="w-full py-3 rounded-lg bg-light-primary hover:bg-primary-hover text-white font-label font-bold text-base transition-colors cursor-pointer">
+            Оформить заказ
+          </button>
+        </form>
+        <div id="cart-order-success" class="hidden p-3.5 rounded-lg bg-success/10 border border-success text-success text-sm font-semibold text-center">
+          Спасибо! Заказ принят. Мы свяжемся с вами в ближайшее время.
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal 3: Category Photo Gallery Modal (Pure gallery, no lead forms) -->
   <dialog id="modal-gallery" aria-labelledby="modal-gallery-title" class="w-[calc(100%-24px)] max-w-5xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-6 text-light-on-surface shadow-xl m-auto">
