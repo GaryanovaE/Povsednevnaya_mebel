@@ -335,11 +335,11 @@
     <main class="flex-1">
 
            <!-- 2. Hero Section -->
-      <section id="hero" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-gutter-md lg:pt-gutter-lg">
-        <div class="relative w-full rounded-xl overflow-hidden border border-light-outline-variant min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center">
-          <img src="hero.jpg" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+            <section id="hero" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-1.5 lg:pt-2">
+        <div class="relative w-full rounded-xl overflow-hidden min-h-[210px] sm:min-h-[220px] lg:min-h-[225px] flex items-center">
+          <img src="hero.jpg" alt="Уютный скандинавский интерьер с деревянным столом и стульями из мастерской" class="absolute inset-0 w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" aria-hidden="true"></div>
-          <div class="relative z-10 w-full px-6 sm:px-10 lg:px-14 py-10 lg:py-14 flex flex-col items-start text-left gap-4 max-w-2xl">
+          <div class="relative z-10 w-full px-6 sm:px-10 lg:px-12 py-4 lg:py-5 flex flex-col items-start text-left gap-2 max-w-2xl">
             <h1 class="font-headline text-2xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
               Мебель под Ваш бюджет напрямую из мастерской
             </h1>
@@ -356,41 +356,41 @@
       </section>
 
                  <!-- 3. Product Categories (Hoff-style compact asymmetric rows: 5 + 4) -->
-    <section id="catalog" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-5 lg:pt-6 pb-8 lg:pb-10">
+    <section id="catalog" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-4 pb-8 lg:pb-10">
 
       <!-- Сетка: на мобильных 2 колонки, на десктопе строго 2 ряда (5 в первом + 4 во втором) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-3 sm:gap-3.5">
 
         <!-- 1 ряд (5 карточек разной ширины) -->
-        <button type="button" onclick="openCategoryCatalog('Столы')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(18%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Столы')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(18%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Столы
           </span>
           <img src="katalog/stol.png" alt="Столы" class="absolute bottom-0 right-0 w-[86%] h-[92%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openCategoryCatalog('Стулья')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(16%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Стулья')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(16%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Стулья
           </span>
           <img src="katalog/stul.png" alt="Стулья" class="absolute bottom-0 right-0 w-[84%] h-[94%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openCategoryCatalog('Комоды')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(19%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Комоды')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(19%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Комоды
           </span>
           <img src="katalog/komod.png" alt="Комоды" class="absolute bottom-0 right-0 w-[84%] h-[92%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openCategoryCatalog('Приставные лестницы')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(25%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Приставные лестницы')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(25%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Приставные лестницы
           </span>
           <img src="katalog/lestnica.png" alt="Приставные лестницы" class="absolute bottom-1 right-1.5 w-[64%] h-[84%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openCategoryCatalog('Зеркала')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(17%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Зеркала')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(17%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Зеркала
           </span>
@@ -398,28 +398,28 @@
         </button>
 
         <!-- 2 ряд (4 карточки разной ширины) -->
-        <button type="button" onclick="openCategoryCatalog('Тумбы ТВ')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(22%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Тумбы ТВ')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(22%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Тумбы ТВ
           </span>
           <img src="katalog/tumbatv.png" alt="Тумбы ТВ" class="absolute bottom-0 right-0 w-[88%] h-[90%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openCategoryCatalog('Прихожие')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(21%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Прихожие')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(21%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Прихожие
           </span>
           <img src="katalog/prihozhie.png" alt="Прихожие" class="absolute bottom-1 right-1.5 w-[66%] h-[86%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openCategoryCatalog('Гардеробные')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(23%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Гардеробные')" class="group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(23%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Гардеробные
           </span>
           <img src="katalog/gardegobe.png" alt="Гардеробные" class="absolute bottom-1 right-1.5 w-[66%] h-[86%] object-contain object-right-bottom transition-transform duration-300 group-hover:scale-105">
         </button>
 
-        <button type="button" onclick="openCategoryCatalog('Тумбы в ванную комнату')" class="col-span-2 sm:col-span-1 group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[144px] sm:h-[160px] lg:w-[calc(28%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
+        <button type="button" onclick="openCategoryCatalog('Тумбы в ванную комнату')" class="col-span-2 sm:col-span-1 group relative flex flex-col items-start justify-start pt-4 pl-4 pr-2 h-[126px] sm:h-[136px] lg:w-[calc(28%-12px)] lg:grow rounded-2xl overflow-hidden bg-[#F5F6F8] hover:bg-[#EBEEF2] transition-colors text-left cursor-pointer">
           <span class="relative z-10 font-title text-[16px] sm:text-[18px] font-bold leading-snug text-dark-charcoal group-hover:text-light-primary transition-colors">
             Тумбы в ванную комнату
           </span>
