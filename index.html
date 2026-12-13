@@ -2005,23 +2005,26 @@ if (drawer) drawer.classList.add('hidden');
           const result = await response.json();
           if (!result.success) throw new Error(result.message || 'Ошибка отправки');
 
-                  shoppingCart = [];
+                          shoppingCart = [];
         updateCartUI();
         cartForm.reset();
         if (cartSubmitBtn) cartSubmitBtn.disabled = true;
 
-        // Показываем красивое сообщение благодарности поверх пустой корзины
-        const emptyBox = document.getElementById('cart-empty-state') || document.querySelector('#cart-modal p.text-center');
-        if (emptyBox) {
-          emptyBox.innerHTML = `
-            <div class="p-6 rounded-2xl bg-green-50 border border-green-200 text-center space-y-2 my-4">
-              <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 mx-auto flex items-center justify-center mb-2">
-                <span class="material-symbols-outlined text-[28px]">check_circle</span>
+        // Находим блок с текстом "В корзине пока пусто" независимо от его id/классов и заменяем на благодарность
+        const allCartEls = document.querySelectorAll('div, p');
+        for (const el of allCartEls) {
+          if (el.children.length <= 2 && el.textContent.includes('В корзине пока пусто')) {
+            el.innerHTML = `
+              <div class="p-6 rounded-2xl bg-green-50 border border-green-200 text-center space-y-2 my-4 mx-auto max-w-sm">
+                <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 mx-auto flex items-center justify-center mb-2">
+                  <span class="material-symbols-outlined text-[28px]">check_circle</span>
+                </div>
+                <p class="font-title text-lg font-bold text-dark-charcoal">Спасибо за заказ!</p>
+                <p class="font-body text-sm text-light-on-surface-variant">Мы получили вашу заявку и свяжемся с вами в ближайшее время для подтверждения деталей.</p>
               </div>
-              <p class="font-title text-lg font-bold text-dark-charcoal">Спасибо за заказ!</p>
-              <p class="font-body text-sm text-light-on-surface-variant">Мы получили вашу заявку и свяжемся с вами в ближайшее время для подтверждения деталей.</p>
-            </div>
-          `;
+            `;
+            break;
+          }
         }
 
         } catch (err) {
